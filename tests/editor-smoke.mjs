@@ -136,7 +136,24 @@ try{
  await check('restore V8 light palette, stage cards, scene thumbnails and photo-first card layout without losing current tasks',async()=>{
  const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+'index.html');await exists(front.locator('.role-card').first());assert.equal(await front.locator('html').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(247, 246, 242)');assert.equal(await front.locator('.role-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');
  await front.goto(base+'index.html#groom');await exists(front.locator('.stage-card').first());assert.equal(await front.locator('.stage-card').count(),7); // Six original stages plus the custom stage created above.
- await front.goto(base+'index.html#groom/groom-morning');await exists(front.locator('.scene-card').first());assert.equal(await front.locator('.scene-card').count(),4);await exists(front.locator('.scene-card .scene-thumb').first());await front.locator('.scene-card').first().click();await exists(front.locator('.shot-card .shot-photo').first());assert.equal(await front.locator('.shot-card').first().evaluate(n=>n.firstElementChild.classList.contains('shot-gallery')),true);assert.equal(await front.locator('.shot-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');assert.ok(await front.getByRole('checkbox',{name:'测试小区门头'}).isChecked());await front.setViewportSize({width:390,height:844});await exists(front.locator('.mobile-directory'));assert.equal(await front.locator('.shot-gallery.multi').first().evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),1);await front.close();
+ await front.goto(base+'index.html#groom/groom-morning');await exists(front.locator('.scene-card').first());assert.equal(await front.locator('.scene-card').count(),4);await exists(front.locator('.scene-card .scene-thumb').first());await front.locator('.scene-card').first().click();await exists(front.locator('.shot-card .shot-photo').first());assert.equal(await front.locator('.shot-card').first().evaluate(n=>n.firstElementChild.classList.contains('shot-gallery')),true);assert.equal(await front.locator('.shot-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');assert.ok(await front.getByRole('checkbox',{name:'测试小区门头'}).isChecked());await front.setViewportSize({width:390,height:844});await exists(front.locator('.mobile-directory'));assert.equal(await front.locator('.shot-gallery.multi').first().evaluate(n=>getComputedStyle(n).display),'flex');await front.close();
+ });
+ await check('mobile compact single and multi image cards, no-image card, full-size viewer and unchanged desktop',async()=>{
+ await page.getByRole('button',{name:'男方摄影组',exact:true}).click();await stage('groom-morning').locator('.tree-scene-row .node-title').filter({hasText:'小区空镜'}).click();
+ const single=page.locator('.photo-editor').nth(1),png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
+ await single.locator('.group-add-input').setInputFiles([{name:'单图.png',mimeType:'image/png',buffer:png}]);await exists(single.locator('.group-photo-cell'));await single.locator('.image-note-input').fill('单图独立备注');await save();
+ const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+'index.html#groom/groom-morning/groom-morning-1');await exists(front.locator('.shot-card .shot-photo').first());
+ const cards=front.locator('.shot-card'),group=cards.nth(0),one=cards.nth(1),empty=cards.nth(2);
+ assert.equal(await group.locator('.shot-gallery').evaluate(n=>getComputedStyle(n).display),'grid');assert.equal(await one.locator('.shot-copy').evaluate(n=>getComputedStyle(n).paddingTop),'23px');
+ await front.setViewportSize({width:390,height:844});
+ assert.equal(await group.locator('.shot-gallery').evaluate(n=>getComputedStyle(n).display),'flex');
+ assert.equal(await group.locator('.shot-photo').first().evaluate(n=>n.getBoundingClientRect().height),84);
+ assert.equal(await one.evaluate(n=>getComputedStyle(n).display),'grid');assert.equal(await one.locator('.shot-photo').evaluate(n=>n.getBoundingClientRect().height),76);
+ assert.equal(await empty.locator('.shot-copy').evaluate(n=>getComputedStyle(n).paddingTop),'10px');assert.ok(await empty.evaluate(n=>n.getBoundingClientRect().height<160));
+ assert.deepEqual(await group.locator('figcaption').allTextContents(),['推镜','横移']);assert.equal(await one.locator('figcaption').textContent(),'单图独立备注');
+ assert.ok(await group.getByRole('checkbox',{name:'测试小区门头'}).isChecked());await one.locator('.photo-button').click();await exists(front.locator('#lightbox'));await front.locator('#close-image').click();
+ for(const width of [320,390,430]){await front.setViewportSize({width,height:844});assert.ok(await front.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+ await front.close();
  });
  assert.deepEqual(errors,[]);console.log('ALL BROWSER CHECKS PASSED');
 }finally{await browser.close()}
