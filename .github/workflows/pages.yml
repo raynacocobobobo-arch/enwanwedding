@@ -24,9 +24,9 @@ jobs:
           node-version: '22'
       - name: Check guide and scripts
         run: |
-          node --check guide-v17.js
-          node --check admin-v17.js
-          node --check app-v17.js
+          node --check guide-v18.js
+          node --check admin-v18.js
+          node --check app-v18.js
           node -e "const d=require('./guide.json'); if(d.roles.length!==3) process.exit(1); console.log('Guide checked')"
       - name: Install browser test dependency
         run: |
@@ -42,7 +42,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html admin.html guide-v17.js guide.json admin-v17.js app-v17.js style-v2.css reader-v17.css .nojekyll _site/
+          cp index.html admin.html guide-v18.js guide.json admin-v18.js app-v18.js style-v2.css reader-v18.css .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:

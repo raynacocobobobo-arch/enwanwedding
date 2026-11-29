@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "title": "恩万婚礼拍摄手册",
   "roles": [
     {
@@ -1884,8 +1884,8 @@
         },
         {
           "id": "groom-hotel-solo",
-          "title": "酒店典礼",
-          "note": "",
+          "title": "赴酒店",
+          "note": "原版阶段：酒店典礼（男方独有的赴酒店环节）",
           "modules": [
             {
               "id": "groom-hotel-1",
@@ -3405,7 +3405,7 @@
     {
       "id": "shared",
       "title": "共同拍摄",
-      "subtitle": "接亲开始 · 两位摄影师协同记录",
+      "subtitle": "原版重合环节 · 未明确分工的共同任务",
       "stages": [
         {
           "id": "groom-meet",
@@ -3448,7 +3448,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-17-2",
@@ -3462,7 +3463,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-17-3",
@@ -3476,7 +3478,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-18-1",
@@ -3490,7 +3493,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-18-2",
@@ -3504,7 +3508,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-18-3",
@@ -3518,16 +3523,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-meet-1"
-              ],
-              "coordination": {
-                "groom": "门外主机位：跟随新郎与伴郎，记录挤门、门缝红包及开门瞬间。",
-                "bride": "门内机位：拍伴娘堵门、新娘反应与新郎进门；避免两机互相入画。"
-              }
+              ]
             },
             {
               "id": "groom-meet-3",
@@ -3565,7 +3567,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-19-2",
@@ -3579,7 +3582,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-19-3",
@@ -3593,7 +3597,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-19-4",
@@ -3607,7 +3612,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-19-1",
@@ -3621,7 +3627,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-19-2",
@@ -3635,16 +3642,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-meet-3"
-              ],
-              "coordination": {
-                "groom": "主拍游戏过程、新郎及伴郎动作，补足正打。",
-                "bride": "从新娘一侧拍游戏中景、伴娘与新娘反应，配合反打。"
-              }
+              ]
             },
             {
               "id": "groom-meet-4",
@@ -3682,7 +3686,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-20-2",
@@ -3696,7 +3701,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-20-3",
@@ -3710,7 +3716,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-20-4",
@@ -3724,7 +3731,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "groom-meet-4-s1",
@@ -3736,8 +3744,8 @@
                   "images": [],
                   "imageNotes": [],
                   "pending": true,
-                  "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "groom-meet-4-s2",
@@ -3749,8 +3757,8 @@
                   "images": [],
                   "imageNotes": [],
                   "pending": true,
-                  "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "legacy-bride-20-1",
@@ -3764,7 +3772,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-20-2",
@@ -3778,7 +3787,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-20-3",
@@ -3792,7 +3802,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-20-4",
@@ -3806,7 +3817,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "bride-meet-4-s1",
@@ -3818,8 +3830,8 @@
                   "images": [],
                   "imageNotes": [],
                   "pending": true,
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "bride-meet-4-s2",
@@ -3831,8 +3843,8 @@
                   "images": [],
                   "imageNotes": [],
                   "pending": true,
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "bride-meet-4-s3",
@@ -3844,17 +3856,13 @@
                   "images": [],
                   "imageNotes": [],
                   "pending": true,
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 }
               ],
               "aliases": [
                 "bride-meet-4"
-              ],
-              "coordination": {
-                "groom": "主机位连续记录献花、亲吻和亲友互动。",
-                "bride": "侧面或反打，拍单膝跪地、亲吻、鼓掌及新娘表情特写。"
-              }
+              ]
             },
             {
               "id": "groom-meet-7",
@@ -3892,7 +3900,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-22-2",
@@ -3906,7 +3915,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-22-3",
@@ -3920,7 +3930,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-22-4",
@@ -3934,7 +3945,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-22-5",
@@ -3948,7 +3960,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-22-6",
@@ -3962,7 +3975,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-22-1",
@@ -3976,7 +3990,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-22-2",
@@ -3990,7 +4005,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-22-3",
@@ -4004,7 +4020,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-22-4",
@@ -4018,16 +4035,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-meet-7"
-              ],
-              "coordination": {
-                "groom": "跟拍出发礼俗及出门上轿过程，保障动作连续。",
-                "bride": "关注盖盖头、上轿饭、母女告别和新娘出门情绪。"
-              }
+              ]
             }
           ],
           "aliases": [
@@ -4075,7 +4089,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-28-2",
@@ -4089,7 +4104,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-28-3",
@@ -4103,7 +4119,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-28-4",
@@ -4117,7 +4134,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-23-1",
@@ -4131,7 +4149,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-23-2",
@@ -4145,7 +4164,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-23-3",
@@ -4159,7 +4179,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-23-4",
@@ -4173,7 +4194,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-23-5",
@@ -4187,16 +4209,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-first-1"
-              ],
-              "coordination": {
-                "groom": "新郎侧机位，等待、回头、新郎反应及双人相拥。",
-                "bride": "新娘侧机位，微表情、裙摆、脚步、搭肩手部及跟随中景。"
-              }
+              ]
             }
           ],
           "aliases": [
@@ -4244,7 +4263,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-31-2",
@@ -4258,7 +4278,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-31-3",
@@ -4272,7 +4293,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-24-1",
@@ -4286,7 +4308,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-24-2",
@@ -4300,7 +4323,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-24-3",
@@ -4314,16 +4338,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-hotel-3"
-              ],
-              "coordination": {
-                "groom": "酒店外景、门头及环境全景，交代空间。",
-                "bride": "酒店大堂、迎宾区及指示牌细节，与男方错开机位。"
-              }
+              ]
             },
             {
               "id": "groom-hotel-4",
@@ -4361,7 +4382,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-32-2",
@@ -4375,7 +4397,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-32-3",
@@ -4389,7 +4412,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-32-4",
@@ -4403,7 +4427,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-32-5",
@@ -4417,7 +4442,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-32-6",
@@ -4431,7 +4457,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-25-1",
@@ -4445,7 +4472,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-25-2",
@@ -4459,7 +4487,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-25-3",
@@ -4473,7 +4502,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-25-4",
@@ -4487,7 +4517,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-25-5",
@@ -4501,16 +4532,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-hotel-4"
-              ],
-              "coordination": {
-                "groom": "主舞台、签到迎宾区及餐桌布置的整体构图。",
-                "bride": "花艺、灯牌、伴手礼等细节，补足局部景别。"
-              }
+              ]
             },
             {
               "id": "groom-ceremony-1",
@@ -4548,7 +4576,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-33-2",
@@ -4562,7 +4591,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-33-3",
@@ -4576,7 +4606,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-33-4",
@@ -4590,7 +4621,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-33-5",
@@ -4604,7 +4636,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-26-1",
@@ -4617,8 +4650,8 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "legacy-bride-26-2",
@@ -4631,8 +4664,8 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "legacy-bride-26-3",
@@ -4645,8 +4678,8 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "legacy-bride-26-4",
@@ -4659,8 +4692,8 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 },
                 {
                   "id": "legacy-bride-26-5",
@@ -4673,17 +4706,13 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "unspecified"
                 }
               ],
               "aliases": [
                 "bride-ceremony-1"
-              ],
-              "coordination": {
-                "groom": "主机位连续记录典礼，固定全景及流程保障。",
-                "bride": "侧机位记录新娘反应、亲友情绪、戒指与誓词特写。"
-              }
+              ]
             },
             {
               "id": "groom-ceremony-6",
@@ -4721,7 +4750,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-34-2",
@@ -4735,7 +4765,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-34-3",
@@ -4749,7 +4780,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-34-4",
@@ -4763,7 +4795,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-groom-34-5",
@@ -4777,7 +4810,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "groom",
-                  "previousRole": "groom"
+                  "previousRole": "groom",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-27-1",
@@ -4791,7 +4825,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-27-2",
@@ -4805,7 +4840,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-27-3",
@@ -4819,7 +4855,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-27-4",
@@ -4833,7 +4870,8 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 },
                 {
                   "id": "legacy-bride-27-5",
@@ -4847,16 +4885,13 @@
                   "images": [],
                   "imageNotes": [],
                   "photographer": "bride",
-                  "previousRole": "bride"
+                  "previousRole": "bride",
+                  "assignmentBasis": "original"
                 }
               ],
               "aliases": [
                 "bride-ceremony-6"
-              ],
-              "coordination": {
-                "groom": "组织并记录完整合影及男方家族合影。",
-                "bride": "女方家族合影、姐妹和亲友反应，协调补拍；共同确认合影名单。"
-              }
+              ]
             }
           ],
           "aliases": [
@@ -4870,10 +4905,10 @@
   "cardsVersion": 1,
   "directoryVersion": 1,
   "migrationReport": {
-    "from": 4,
+    "from": 5,
     "counts": {
       "retained": 270,
-      "moved": 45,
+      "moved": 0,
       "custom": 5
     },
     "preserved": []
