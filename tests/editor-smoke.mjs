@@ -84,5 +84,25 @@ try{
  const href=await page.locator('.preview-link').getAttribute('href');const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href);const group=front.locator('.shot-card').filter({hasText:'双镜头测试'});await exists(group);assert.equal(await group.locator('.shot-photo').count(),2);await group.locator('.photo-button').first().click();await exists(front.locator('#lightbox'));assert.equal(await front.locator('#image-count').textContent(),'1 / 2');await front.locator('#next-image').click();assert.equal(await front.locator('#image-count').textContent(),'2 / 2');await front.locator('#prev-image').click();assert.equal(await front.locator('#image-count').textContent(),'1 / 2');await front.close();
  await page.reload();await page.getByRole('button',{name:'共同拍摄',exact:true}).click();await stage('groom-meet').locator('.tree-scene-row .node-title').filter({hasText:'共用测试场景'}).click();assert.equal(await page.locator('.photo-editor').last().locator('.group-photo-cell').count(),2);
  });
+ await check('per-image notes follow image order, replacement, deletion and reload',async()=>{
+ const card=page.locator('.photo-editor').last();
+ const cells=card.locator('.group-photo-cell');
+ assert.equal(await cells.count(),2);
+ await cells.nth(0).locator('.image-note-input').fill('特写：手部动作');
+ await cells.nth(1).locator('.image-note-input').fill('中景：人物反应');
+ await save();
+ await cells.nth(1).getByRole('button',{name:'组内图片上移'}).click();
+ assert.equal(await cells.nth(0).locator('.image-note-input').inputValue(),'中景：人物反应');
+ assert.equal(await cells.nth(1).locator('.image-note-input').inputValue(),'特写：手部动作');
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
+ await cells.nth(0).locator('input[type=file]').setInputFiles([{name:'替换镜头.png',mimeType:'image/png',buffer:png}]);await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('已自动保存'));
+ assert.equal(await cells.nth(0).locator('.image-note-input').inputValue(),'中景：人物反应');
+ await card.locator('.group-add-input').setInputFiles([{name:'追加.png',mimeType:'image/png',buffer:png}]);await page.waitForFunction(()=>document.querySelector('.photo-editor:last-child')?.querySelectorAll('.group-photo-cell').length===3);
+ assert.equal(await cells.nth(2).locator('.image-note-input').inputValue(),'');
+ await cells.nth(2).locator('.image-note-input').fill('临时备注');await cells.nth(2).getByRole('button',{name:'移除',exact:true}).click();await save();
+ const href=await page.locator('.preview-link').getAttribute('href');
+ const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href);const group=front.locator('.shot-card').filter({hasText:'双镜头测试'});await exists(group);assert.deepEqual(await group.locator('.shot-figure figcaption').allTextContents(),['中景：人物反应','特写：手部动作']);await front.close();
+ await page.reload();await page.getByRole('button',{name:'共同拍摄',exact:true}).click();await stage('groom-meet').locator('.tree-scene-row .node-title').filter({hasText:'共用测试场景'}).click();const saved=page.locator('.photo-editor').last().locator('.image-note-input');assert.deepEqual(await saved.evaluateAll(nodes=>nodes.map(n=>n.value)),['中景：人物反应','特写：手部动作']);
+ });
  assert.deepEqual(errors,[]);console.log('ALL BROWSER CHECKS PASSED');
 }finally{await browser.close()}
