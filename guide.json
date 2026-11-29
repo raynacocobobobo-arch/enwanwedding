@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "title": "恩万婚礼拍摄手册",
   "roles": [
     {
@@ -38,7 +38,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-1-2",
@@ -50,7 +51,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-1-3",
@@ -62,7 +64,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-1-4",
@@ -74,7 +77,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -105,7 +109,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-2-2",
@@ -117,7 +122,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-2-3",
@@ -129,7 +135,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-2-4",
@@ -141,7 +148,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -172,7 +180,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-2",
@@ -184,7 +193,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-3",
@@ -196,7 +206,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-4",
@@ -208,7 +219,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-5",
@@ -220,7 +232,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-6",
@@ -232,7 +245,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-7",
@@ -244,7 +258,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -275,7 +290,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-4-2",
@@ -287,7 +303,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-4-3",
@@ -299,7 +316,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-4-4",
@@ -311,7 +329,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-4-5",
@@ -323,7 +342,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -362,7 +382,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-5-2",
@@ -374,7 +395,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-5-3",
@@ -386,7 +408,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-5-4",
@@ -398,7 +421,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -429,7 +453,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-6-2",
@@ -441,7 +466,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-6-3",
@@ -453,7 +479,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-6-4",
@@ -465,7 +492,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-6-5",
@@ -477,7 +505,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-6-6",
@@ -489,7 +518,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -520,7 +550,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-7-2",
@@ -532,7 +563,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-7-3",
@@ -544,7 +576,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-7-4",
@@ -556,7 +589,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-7-5",
@@ -568,7 +602,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-7-6",
@@ -580,7 +615,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -611,7 +647,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-8-2",
@@ -623,7 +660,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-8-3",
@@ -635,7 +673,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -666,7 +705,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-9-2",
@@ -678,7 +718,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-9-3",
@@ -690,7 +731,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-9-4",
@@ -702,7 +744,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-9-5",
@@ -714,7 +757,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -745,7 +789,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-10-2",
@@ -757,7 +802,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-10-3",
@@ -769,7 +815,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-10-4",
@@ -781,7 +828,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-10-5",
@@ -793,7 +841,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -824,7 +873,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-11-2",
@@ -836,7 +886,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-11-3",
@@ -848,7 +899,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-11-4",
@@ -860,7 +912,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-11-5",
@@ -872,7 +925,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -903,7 +957,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-12-2",
@@ -915,7 +970,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-12-3",
@@ -927,7 +983,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -966,7 +1023,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-13-2",
@@ -978,7 +1036,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-13-3",
@@ -990,7 +1049,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-13-4",
@@ -1002,7 +1062,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -1033,7 +1094,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-14-2",
@@ -1045,7 +1107,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-14-3",
@@ -1057,7 +1120,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-14-4",
@@ -1069,7 +1133,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -1100,7 +1165,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-15-2",
@@ -1112,7 +1178,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-15-3",
@@ -1124,7 +1191,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
@@ -1155,7 +1223,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-2",
@@ -1167,7 +1236,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-3",
@@ -1179,7 +1249,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-4",
@@ -1191,7 +1262,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-5",
@@ -1203,7 +1275,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-6",
@@ -1215,7 +1288,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-7",
@@ -1227,7 +1301,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-16-8",
@@ -1239,13 +1314,782 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "groom"
                 }
               ],
               "aliases": []
             }
           ],
           "aliases": []
+        },
+        {
+          "id": "groom-meet-solo",
+          "title": "接亲·女方家",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-meet-2",
+              "title": "新郎伴郎挤门进门热闹的镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-18",
+                  "role": "groom",
+                  "n": 18,
+                  "title": "新郎伴郎挤门进门热闹的镜头",
+                  "spec": "双机位 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-18-1",
+                  "title": "挤门热闹场面",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-18",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-18-2",
+                  "title": "进门瞬间",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-18",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-18-3",
+                  "title": "打礼花 / 撒红包",
+                  "priority": "选拍",
+                  "note": "礼花抓好爆发瞬间",
+                  "source": "groom-18",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-meet-2"
+              ]
+            },
+            {
+              "id": "groom-meet-6",
+              "title": "女方家接亲仪式",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-21",
+                  "role": "groom",
+                  "n": 21,
+                  "title": "女方家接亲仪式",
+                  "spec": "1组 · 2-5个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-21-1",
+                  "title": "新人吃饭",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-21-2",
+                  "title": "被喂饭镜头",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-21-3",
+                  "title": "敬茶 / 改口",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-21-4",
+                  "title": "长辈祝福",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-meet-6"
+              ]
+            }
+          ],
+          "aliases": [
+            "groom-meet",
+            "bride-meet"
+          ]
+        },
+        {
+          "id": "groom-return-solo",
+          "title": "返程·男方家",
+          "note": "First Look（机动环节）：按当天实际安排插入流程，不要求固定发生时间。",
+          "modules": [
+            {
+              "id": "groom-return-1",
+              "title": "车队镜头（返程）",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-23",
+                  "role": "groom",
+                  "n": 23,
+                  "title": "车队镜头（返程）",
+                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-23-1",
+                  "title": "车辆启动",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-2",
+                  "title": "出发",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-3",
+                  "title": "抵达",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-4",
+                  "title": "头车行驶",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-5",
+                  "title": "车队侧面",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-6",
+                  "title": "车轮行驶",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-7",
+                  "title": "路边行驶空镜",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-23-8",
+                  "title": "航拍（2-5个镜头）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-1"
+              ]
+            },
+            {
+              "id": "groom-return-2",
+              "title": "车内镜头（返程）",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-24",
+                  "role": "groom",
+                  "n": 24,
+                  "title": "车内镜头（返程）",
+                  "spec": "1组 · 2-3个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-24-1",
+                  "title": "新人在车内状态",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-24",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-24-2",
+                  "title": "车内互动 / 牵手细节",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-24",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-24-3",
+                  "title": "车窗外的风景",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-24",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-2"
+              ]
+            },
+            {
+              "id": "groom-return-3",
+              "title": "男方家挤门镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-25",
+                  "role": "groom",
+                  "n": 25,
+                  "title": "男方家挤门镜头",
+                  "spec": "双机位 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-25-1",
+                  "title": "新人挤门",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-25-2",
+                  "title": "发红包",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-25-3",
+                  "title": "进门打礼花",
+                  "priority": "必拍",
+                  "note": "抓好礼花爆发瞬间",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-25-4",
+                  "title": "进门瞬间",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-3"
+              ]
+            },
+            {
+              "id": "groom-return-4",
+              "title": "男方家接亲仪式",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-26",
+                  "role": "groom",
+                  "n": 26,
+                  "title": "男方家接亲仪式",
+                  "spec": "双机位 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-26-1",
+                  "title": "穿裤子",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-26-2",
+                  "title": "洗脸",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-26-3",
+                  "title": "挂窗帘",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-26-4",
+                  "title": "敬茶 / 改口",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-4"
+              ]
+            },
+            {
+              "id": "groom-return-6",
+              "title": "男方家唯美镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-27",
+                  "role": "groom",
+                  "n": 27,
+                  "title": "男方家唯美镜头",
+                  "spec": "2-3组 · 6-7个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-27-1",
+                  "title": "新人唯美摆拍（2-3组）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-27-2",
+                  "title": "光影 / 逆光剪影",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-27-3",
+                  "title": "场地大景 / 小景",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-27-4",
+                  "title": "手部 / 眼神细节",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-6"
+              ]
+            }
+          ],
+          "aliases": [
+            "groom-return",
+            "bride-return"
+          ]
+        },
+        {
+          "id": "groom-hotel-solo",
+          "title": "酒店典礼",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-hotel-1",
+              "title": "去酒店车队",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-29",
+                  "role": "groom",
+                  "n": 29,
+                  "title": "去酒店车队",
+                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-29-1",
+                  "title": "车辆启动",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-2",
+                  "title": "出发",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-3",
+                  "title": "抵达",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-4",
+                  "title": "头车行驶",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-5",
+                  "title": "车队侧面",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-6",
+                  "title": "车轮行驶",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-7",
+                  "title": "路边行驶空镜",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-29-8",
+                  "title": "航拍（2-5个镜头）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-29",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-hotel-1"
+              ]
+            },
+            {
+              "id": "groom-hotel-2",
+              "title": "酒店下车、入门镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-30",
+                  "role": "groom",
+                  "n": 30,
+                  "title": "酒店下车、入门镜头",
+                  "spec": "2-3组 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-30-1",
+                  "title": "下车",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-30-2",
+                  "title": "跟随新人进入酒店",
+                  "priority": "必拍",
+                  "note": "稳定器跟拍，不断机",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-30-3",
+                  "title": "亲友迎接 / 撒花",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-30-4",
+                  "title": "走廊 / 电梯跟拍",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-hotel-2"
+              ]
+            }
+          ],
+          "aliases": [
+            "groom-hotel",
+            "bride-hotel"
+          ]
         }
       ]
     },
@@ -1285,7 +2129,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-1-2",
@@ -1297,7 +2142,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-1-3",
@@ -1309,7 +2155,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-1-4",
@@ -1321,7 +2168,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1352,7 +2200,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-2-2",
@@ -1364,7 +2213,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-2-3",
@@ -1376,7 +2226,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-2-4",
@@ -1388,7 +2239,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1419,7 +2271,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-3-2",
@@ -1431,7 +2284,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-3-3",
@@ -1443,7 +2297,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-3-4",
@@ -1455,7 +2310,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-3-5",
@@ -1467,7 +2323,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-3-6",
@@ -1479,7 +2336,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-3-7",
@@ -1491,7 +2349,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1522,7 +2381,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-4-2",
@@ -1534,7 +2394,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-4-3",
@@ -1546,7 +2407,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-4-4",
@@ -1558,7 +2420,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-4-5",
@@ -1570,7 +2433,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-4-6",
@@ -1582,7 +2446,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1621,7 +2486,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-5-2",
@@ -1633,7 +2499,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-5-3",
@@ -1645,7 +2512,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-5-4",
@@ -1657,7 +2525,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-5-5",
@@ -1669,7 +2538,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1700,7 +2570,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-6-2",
@@ -1712,7 +2583,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-6-3",
@@ -1724,7 +2596,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1755,7 +2628,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-7-2",
@@ -1767,7 +2641,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-7-3",
@@ -1779,7 +2654,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1810,7 +2686,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-8-2",
@@ -1822,7 +2699,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-8-3",
@@ -1834,7 +2712,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-8-4",
@@ -1846,7 +2725,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1877,7 +2757,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-9-2",
@@ -1889,7 +2770,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-9-3",
@@ -1901,7 +2783,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1932,7 +2815,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-10-2",
@@ -1944,7 +2828,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-10-3",
@@ -1956,7 +2841,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-10-4",
@@ -1968,7 +2854,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -1999,7 +2886,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-11-2",
@@ -2011,7 +2899,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-11-3",
@@ -2023,7 +2912,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-11-4",
@@ -2035,7 +2925,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -2066,7 +2957,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-12-2",
@@ -2078,7 +2970,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-12-3",
@@ -2090,7 +2983,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -2121,7 +3015,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-13-2",
@@ -2133,7 +3028,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-13-3",
@@ -2145,7 +3041,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-13-4",
@@ -2157,7 +3054,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -2196,7 +3094,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-14-2",
@@ -2208,7 +3107,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-14-3",
@@ -2220,7 +3120,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -2251,7 +3152,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-15-2",
@@ -2263,7 +3165,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-15-3",
@@ -2275,7 +3178,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-15-4",
@@ -2287,7 +3191,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -2318,7 +3223,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-16-2",
@@ -2330,7 +3236,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-16-3",
@@ -2342,7 +3249,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-16-4",
@@ -2354,7 +3262,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
@@ -2385,7 +3294,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-17-2",
@@ -2397,7 +3307,8 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-17-3",
@@ -2409,13 +3320,85 @@
                   "camera": "",
                   "pending": false,
                   "images": [],
-                  "imageNotes": []
+                  "imageNotes": [],
+                  "previousRole": "bride"
                 }
               ],
               "aliases": []
             }
           ],
           "aliases": []
+        },
+        {
+          "id": "bride-meet-solo",
+          "title": "接亲现场",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-meet-5",
+              "title": "女方家改口仪式",
+              "note": "",
+              "sources": [
+                {
+                  "id": "bride-21",
+                  "role": "bride",
+                  "n": 21,
+                  "title": "女方家改口仪式",
+                  "spec": "中景 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-bride-21-1",
+                  "title": "敬茶 / 改口（中景 · 不断机）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "bride-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "legacy-bride-21-2",
+                  "title": "父母递红包 / 叮嘱",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "bride-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "legacy-bride-21-3",
+                  "title": "新人表情特写",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "bride-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                }
+              ],
+              "aliases": [
+                "bride-meet-5"
+              ]
+            }
+          ],
+          "aliases": [
+            "groom-meet",
+            "bride-meet"
+          ]
         }
       ]
     },
@@ -2540,70 +3523,11 @@
               ],
               "aliases": [
                 "bride-meet-1"
-              ]
-            },
-            {
-              "id": "groom-meet-2",
-              "title": "新郎伴郎挤门进门热闹的镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-18",
-                  "role": "groom",
-                  "n": 18,
-                  "title": "新郎伴郎挤门进门热闹的镜头",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
               ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-18-1",
-                  "title": "挤门热闹场面",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-18",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-18-2",
-                  "title": "进门瞬间",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-18",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-18-3",
-                  "title": "打礼花 / 撒红包",
-                  "priority": "选拍",
-                  "note": "礼花抓好爆发瞬间",
-                  "source": "groom-18",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-meet-2"
-              ]
+              "coordination": {
+                "groom": "门外主机位：跟随新郎与伴郎，记录挤门、门缝红包及开门瞬间。",
+                "bride": "门内机位：拍伴娘堵门、新娘反应与新郎进门；避免两机互相入画。"
+              }
             },
             {
               "id": "groom-meet-3",
@@ -2716,7 +3640,11 @@
               ],
               "aliases": [
                 "bride-meet-3"
-              ]
+              ],
+              "coordination": {
+                "groom": "主拍游戏过程、新郎及伴郎动作，补足正打。",
+                "bride": "从新娘一侧拍游戏中景、伴娘与新娘反应，配合反打。"
+              }
             },
             {
               "id": "groom-meet-4",
@@ -2922,147 +3850,11 @@
               ],
               "aliases": [
                 "bride-meet-4"
-              ]
-            },
-            {
-              "id": "groom-meet-6",
-              "title": "女方家接亲仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-21",
-                  "role": "groom",
-                  "n": 21,
-                  "title": "女方家接亲仪式",
-                  "spec": "1组 · 2-5个镜头",
-                  "tip": ""
-                }
               ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-21-1",
-                  "title": "新人吃饭",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-21-2",
-                  "title": "被喂饭镜头",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-21-3",
-                  "title": "敬茶 / 改口",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-21-4",
-                  "title": "长辈祝福",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-meet-6"
-              ]
-            },
-            {
-              "id": "groom-meet-5",
-              "title": "女方家改口仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "bride-21",
-                  "role": "bride",
-                  "n": 21,
-                  "title": "女方家改口仪式",
-                  "spec": "中景 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-21-1",
-                  "title": "敬茶 / 改口（中景 · 不断机）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "legacy-bride-21-2",
-                  "title": "父母递红包 / 叮嘱",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "legacy-bride-21-3",
-                  "title": "新人表情特写",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "bride",
-                  "previousRole": "bride"
-                }
-              ],
-              "aliases": [
-                "bride-meet-5"
-              ]
+              "coordination": {
+                "groom": "主机位连续记录献花、亲吻和亲友互动。",
+                "bride": "侧面或反打，拍单膝跪地、亲吻、鼓掌及新娘表情特写。"
+              }
             },
             {
               "id": "groom-meet-7",
@@ -3231,7 +4023,11 @@
               ],
               "aliases": [
                 "bride-meet-7"
-              ]
+              ],
+              "coordination": {
+                "groom": "跟拍出发礼俗及出门上轿过程，保障动作连续。",
+                "bride": "关注盖盖头、上轿饭、母女告别和新娘出门情绪。"
+              }
             }
           ],
           "aliases": [
@@ -3243,433 +4039,6 @@
           "title": "返程·男方家",
           "note": "First Look（机动环节）：按当天实际安排插入流程，不要求固定发生时间。",
           "modules": [
-            {
-              "id": "groom-return-1",
-              "title": "车队镜头（返程）",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-23",
-                  "role": "groom",
-                  "n": 23,
-                  "title": "车队镜头（返程）",
-                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-23-1",
-                  "title": "车辆启动",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-2",
-                  "title": "出发",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-3",
-                  "title": "抵达",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-4",
-                  "title": "头车行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-5",
-                  "title": "车队侧面",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-6",
-                  "title": "车轮行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-7",
-                  "title": "路边行驶空镜",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-8",
-                  "title": "航拍（2-5个镜头）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-1"
-              ]
-            },
-            {
-              "id": "groom-return-2",
-              "title": "车内镜头（返程）",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-24",
-                  "role": "groom",
-                  "n": 24,
-                  "title": "车内镜头（返程）",
-                  "spec": "1组 · 2-3个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-24-1",
-                  "title": "新人在车内状态",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-24-2",
-                  "title": "车内互动 / 牵手细节",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-24-3",
-                  "title": "车窗外的风景",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-2"
-              ]
-            },
-            {
-              "id": "groom-return-3",
-              "title": "男方家挤门镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-25",
-                  "role": "groom",
-                  "n": 25,
-                  "title": "男方家挤门镜头",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-25-1",
-                  "title": "新人挤门",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-25-2",
-                  "title": "发红包",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-25-3",
-                  "title": "进门打礼花",
-                  "priority": "必拍",
-                  "note": "抓好礼花爆发瞬间",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-25-4",
-                  "title": "进门瞬间",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-3"
-              ]
-            },
-            {
-              "id": "groom-return-4",
-              "title": "男方家接亲仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-26",
-                  "role": "groom",
-                  "n": 26,
-                  "title": "男方家接亲仪式",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-26-1",
-                  "title": "穿裤子",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-26-2",
-                  "title": "洗脸",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-26-3",
-                  "title": "挂窗帘",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-26-4",
-                  "title": "敬茶 / 改口",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-4"
-              ]
-            },
-            {
-              "id": "groom-return-6",
-              "title": "男方家唯美镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-27",
-                  "role": "groom",
-                  "n": 27,
-                  "title": "男方家唯美镜头",
-                  "spec": "2-3组 · 6-7个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-27-1",
-                  "title": "新人唯美摆拍（2-3组）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-27-2",
-                  "title": "光影 / 逆光剪影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-27-3",
-                  "title": "场地大景 / 小景",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-27-4",
-                  "title": "手部 / 眼神细节",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-6"
-              ]
-            },
             {
               "id": "groom-first-1",
               "title": "有无 first look",
@@ -3823,7 +4192,11 @@
               ],
               "aliases": [
                 "bride-first-1"
-              ]
+              ],
+              "coordination": {
+                "groom": "新郎侧机位，等待、回头、新郎反应及双人相拥。",
+                "bride": "新娘侧机位，微表情、裙摆、脚步、搭肩手部及跟随中景。"
+              }
             }
           ],
           "aliases": [
@@ -3835,216 +4208,6 @@
           "title": "酒店典礼",
           "note": "",
           "modules": [
-            {
-              "id": "groom-hotel-1",
-              "title": "去酒店车队",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-29",
-                  "role": "groom",
-                  "n": 29,
-                  "title": "去酒店车队",
-                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-29-1",
-                  "title": "车辆启动",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-2",
-                  "title": "出发",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-3",
-                  "title": "抵达",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-4",
-                  "title": "头车行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-5",
-                  "title": "车队侧面",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-6",
-                  "title": "车轮行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-7",
-                  "title": "路边行驶空镜",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-8",
-                  "title": "航拍（2-5个镜头）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-hotel-1"
-              ]
-            },
-            {
-              "id": "groom-hotel-2",
-              "title": "酒店下车、入门镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-30",
-                  "role": "groom",
-                  "n": 30,
-                  "title": "酒店下车、入门镜头",
-                  "spec": "2-3组 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-30-1",
-                  "title": "下车",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-30-2",
-                  "title": "跟随新人进入酒店",
-                  "priority": "必拍",
-                  "note": "稳定器跟拍，不断机",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-30-3",
-                  "title": "亲友迎接 / 撒花",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-30-4",
-                  "title": "走廊 / 电梯跟拍",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "photographer": "groom",
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-hotel-2"
-              ]
-            },
             {
               "id": "groom-hotel-3",
               "title": "酒店的空镜",
@@ -4156,7 +4319,11 @@
               ],
               "aliases": [
                 "bride-hotel-3"
-              ]
+              ],
+              "coordination": {
+                "groom": "酒店外景、门头及环境全景，交代空间。",
+                "bride": "酒店大堂、迎宾区及指示牌细节，与男方错开机位。"
+              }
             },
             {
               "id": "groom-hotel-4",
@@ -4339,7 +4506,11 @@
               ],
               "aliases": [
                 "bride-hotel-4"
-              ]
+              ],
+              "coordination": {
+                "groom": "主舞台、签到迎宾区及餐桌布置的整体构图。",
+                "bride": "花艺、灯牌、伴手礼等细节，补足局部景别。"
+              }
             },
             {
               "id": "groom-ceremony-1",
@@ -4508,7 +4679,11 @@
               ],
               "aliases": [
                 "bride-ceremony-1"
-              ]
+              ],
+              "coordination": {
+                "groom": "主机位连续记录典礼，固定全景及流程保障。",
+                "bride": "侧机位记录新娘反应、亲友情绪、戒指与誓词特写。"
+              }
             },
             {
               "id": "groom-ceremony-6",
@@ -4677,7 +4852,11 @@
               ],
               "aliases": [
                 "bride-ceremony-6"
-              ]
+              ],
+              "coordination": {
+                "groom": "组织并记录完整合影及男方家族合影。",
+                "bride": "女方家族合影、姐妹和亲友反应，协调补拍；共同确认合影名单。"
+              }
             }
           ],
           "aliases": [
@@ -4691,11 +4870,11 @@
   "cardsVersion": 1,
   "directoryVersion": 1,
   "migrationReport": {
-    "from": 3,
+    "from": 4,
     "counts": {
-      "moved": 126,
-      "custom": 5,
-      "retained": 270
+      "retained": 270,
+      "moved": 45,
+      "custom": 5
     },
     "preserved": []
   }
