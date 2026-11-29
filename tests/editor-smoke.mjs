@@ -37,7 +37,7 @@ try{
  });
  await check('batch upload two images',async()=>{
   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
-  await page.locator('.upload-zone input[type=file]').setInputFiles([{name:'参考图一.png',mimeType:'image/png',buffer:png},{name:'参考图二.png',mimeType:'image/png',buffer:png}]);
+  await page.locator('.upload-zone input[type=file]').first().setInputFiles([{name:'参考图一.png',mimeType:'image/png',buffer:png},{name:'参考图二.png',mimeType:'image/png',buffer:png}]);
   await page.waitForFunction(()=>document.querySelectorAll('.photo-editor').length===2);
   await save();assert.equal(await page.locator('.photo-editor img').count(),2);
  });
@@ -60,7 +60,7 @@ try{
  const shared=page.locator('.photo-editor').first();assert.equal(await shared.locator('.assignment-select').inputValue(),'groom');
  await meet.getByRole('button',{name:'＋ 新增场景',exact:true}).click();await named('共用测试场景');
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
- await page.locator('.upload-zone input[type=file]').setInputFiles([{name:'共享照片.png',mimeType:'image/png',buffer:png}]);
+ await page.locator('.upload-zone input[type=file]').first().setInputFiles([{name:'共享照片.png',mimeType:'image/png',buffer:png}]);
  await page.waitForFunction(()=>document.querySelectorAll('.photo-editor').length===1);assert.equal(await page.locator('.assignment-select').inputValue(),'both');await save();
  const href=await page.locator('.preview-link').getAttribute('href');
  for(const role of ['groom','bride']){const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href.replace('#groom/','#'+role+'/'));await exists(front.getByRole('heading',{name:'共用测试场景',exact:true}));await exists(front.locator('.shot-photo'));await front.close()}
@@ -70,6 +70,19 @@ try{
  await check('legacy draft migration preserves custom names and photos',async()=>{
  const legacy=await (await fetch(base+'tests/legacy-guide-v1.json')).json();const gm=legacy.roles[0].stages[2].modules[3],bm=legacy.roles[1].stages[2].modules[3];gm.title='自定义献花';bm.shots.push({id:'old-photo',title:'旧图片',priority:'选拍',image:'assets/old.png',note:'',camera:''});
  const actual=await page.evaluate(v=>Guide.validate(v),legacy);assert.equal(actual.version,2);assert.equal(actual.roles[2].stages[0].modules.find(x=>x.id===gm.id).title,'自定义献花');assert.ok(actual.roles[2].stages[0].modules.flatMap(x=>x.shots).some(x=>x.id==='old-photo'&&x.image==='assets/old.png'&&x.assignment==='bride'));
+ });
+ await check('group two images into one card, add, reorder, remove and persist',async()=>{
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
+ const files=['镜头组甲.png','镜头组乙.png'].map(name=>({name,mimeType:'image/png',buffer:png}));
+ const before=await page.locator('.photo-editor').count();await page.locator('.upload-zone').filter({hasText:'上传为一个镜头组'}).locator('input[type=file]').setInputFiles(files);
+ await page.waitForFunction(n=>document.querySelectorAll('.photo-editor').length===n,before+1);
+ const card=page.locator('.photo-editor').last();assert.equal(await card.locator('.group-photo-cell').count(),2);
+ await card.locator('.title-input').fill('双镜头测试');await card.locator('.group-add-input').setInputFiles([{name:'第三张.png',mimeType:'image/png',buffer:png}]);await page.waitForFunction(()=>document.querySelector('.photo-editor:last-child')?.querySelectorAll('.group-photo-cell').length===3);
+ await card.locator('.group-photo-cell').nth(2).getByRole('button',{name:'组内图片上移'}).click();
+ await card.locator('.group-photo-cell').nth(0).getByRole('button',{name:'移除',exact:true}).click();
+ assert.equal(await card.locator('.group-photo-cell').count(),2);await save();
+ const href=await page.locator('.preview-link').getAttribute('href');const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href);const group=front.locator('.shot-card').filter({hasText:'双镜头测试'});await exists(group);assert.equal(await group.locator('.shot-photo').count(),2);await group.locator('.photo-button').first().click();await exists(front.locator('#lightbox'));assert.equal(await front.locator('#image-count').textContent(),'1 / 2');await front.locator('#next-image').click();assert.equal(await front.locator('#image-count').textContent(),'2 / 2');await front.locator('#prev-image').click();assert.equal(await front.locator('#image-count').textContent(),'1 / 2');await front.close();
+ await page.reload();await page.getByRole('button',{name:'共同拍摄',exact:true}).click();await stage('groom-meet').locator('.tree-scene-row .node-title').filter({hasText:'共用测试场景'}).click();assert.equal(await page.locator('.photo-editor').last().locator('.group-photo-cell').count(),2);
  });
  assert.deepEqual(errors,[]);console.log('ALL BROWSER CHECKS PASSED');
 }finally{await browser.close()}
