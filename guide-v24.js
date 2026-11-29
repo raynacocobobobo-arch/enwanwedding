@@ -329,26 +329,7 @@ function splitTaskOwnership(input){
 }
 function sceneViews(data,m){const id=m.canonicalSceneId||m.id;return data.roles.flatMap(r=>r.stages.flatMap(s=>s.modules.filter(x=>(x.canonicalSceneId||x.id)===id).map(x=>({r,s,m:x}))))}
 
-function fieldCards(m,role){
- return m.shots.filter(x=>!x.pending||photoPaths(x).length).map(x=>x.mergedIds?.length?{...x,memberIds:[x.id,...x.mergedIds]}:x);
- /* legacy grouping retained below only for historical reference */
- if(role!=='shared')return m.shots;
- const result=[],groups=new Map(),normalize=t=>t.trim().replace(/\s+/g,'');
- for(const x of m.shots){
-  const original=originalTaskCatalog[x.id],owner=originalTaskOwners[x.id];
-  if(x.pending){if(photoPaths(x).length)result.push(x);continue}
-  const key=original&&owner==='shared'&&normalize(x.title)===normalize(original.title)?original.scene+'|'+normalize(original.title):null;
-  if(!key){result.push(x);continue}
-  const prior=groups.get(key);
-  if(!prior){const task={...x,memberIds:[x.id],memberRoles:[original.role]};groups.set(key,task);result.push(task);continue}
-  if(prior.memberRoles.includes(original.role)){result.push(x);continue}
-  prior.memberIds.push(x.id);prior.memberRoles.push(original.role);
-  const paths=[...photoPaths(prior),...photoPaths(x)],remarks=[...photoNotes(prior),...photoNotes(x)];
-  setPhotos(prior,paths,remarks);prior.priority=prior.priority==='必拍'||x.priority==='必拍'?'必拍':'选拍';
-  prior.note=[...new Set([prior.note,x.note].filter(Boolean))].join('\n');prior.camera=[...new Set([prior.camera,x.camera].filter(Boolean))].join('\n');
- }
- return result
-}
+function fieldCards(m,role){return m.shots.filter(x=>!x.pending||photoPaths(x).length).map(x=>x.mergedIds?.length?{...x,memberIds:[x.id,...x.mergedIds]}:x)}
 function fieldTasks(m,role){return fieldCards(m,role).filter(x=>!x.pending)}
 function fieldStats(r){const raw=routeStats(r),tasks=r.stages.flatMap(s=>s.modules.flatMap(m=>fieldTasks(m,r.id)));return {...raw,tasks:tasks.length,required:tasks.filter(x=>x.priority==='必拍').length,optional:tasks.filter(x=>x.priority==='选拍').length}}
 function sameOriginalDuplicates(data){return data.roles.flatMap(r=>r.stages.flatMap(s=>s.modules.flatMap(m=>fieldTasks(m,r.id).filter(x=>x.memberIds?.length>1).map(x=>({role:r.title,stage:s.title,scene:m.title,title:x.title,ids:x.memberIds})))))}
@@ -383,6 +364,8 @@ function removeEmptySharedDirectories(input){
 function simplifyTimeline(input){
  if(input?.version===9)return input;
  const d=JSON.parse(JSON.stringify(input)),old=d.roles,common=old.find(r=>r.id==='shared'),before=old.flatMap(r=>r.stages.flatMap(s=>s.modules.flatMap(m=>m.shots))),merged=[],archive=d.mergedCardArchive||[],norm=x=>String(x||'').trim().toLowerCase().replace(/[\s·：:、，,（）()]+/g,''),notes=(...v)=>[...new Set(v.filter(Boolean))].join('\n');
+ const pairs=xs=>{const map=new Map();for(const x of xs)photoPaths(x).forEach((p,i)=>{const k=JSON.stringify([p,photoNotes(x)[i]]);map.set(k,(map.get(k)||0)+1)});return map};
+ const oldPairs=pairs(before);
  const phaseDefs=[['groom-meet','接亲·女方家'],['groom-return','返程·男方家'],['groom-hotel','酒店典礼']],post=phaseDefs.map(([id,title])=>({id,title,note:'',modules:[],aliases:[]}));
  const stageMap=new Map(post.map(s=>[s.id,s])),allUsed=new Set(old.flatMap(r=>[r.id,...r.stages.flatMap(s=>[s.id,...s.modules.flatMap(m=>[m.id,...m.shots.map(x=>x.id)])])]));
  const early=new Set(['groom-morning','groom-preparation','groom-departure','bride-morning','bride-preparation','bride-family']);
@@ -453,8 +436,8 @@ function simplifyTimeline(input){
  const after=d.roles.flatMap(r=>r.stages.flatMap(s=>s.modules.flatMap(m=>m.shots))),ids=new Set(after.flatMap(x=>[x.id,...(x.mergedIds||[])]));
  if(before.some(x=>!ids.has(x.id)))throw Error('卡片迁移校验失败');
  // All image references and individual notes must still occur in retained cards.
- const pairs=xs=>{const map=new Map();for(const x of xs)photoPaths(x).forEach((p,i)=>{const k=JSON.stringify([p,photoNotes(x)[i]]);map.set(k,(map.get(k)||0)+1)});return map};
- const oldPairs=pairs(before),newPairs=pairs(after);for(const [k,v] of oldPairs)if((newPairs.get(k)||0)<v)throw Error('图片或逐图备注校验失败');
+ 
+ const newPairs=pairs(after);for(const [k,v] of oldPairs)if((newPairs.get(k)||0)<v)throw Error('图片或逐图备注校验失败');
  d.version=9;d.mergedCardArchive=archive;d.migrationReport={from:8,counts:{retained:after.length,moved:0,custom:0},preserved:[],mergedDuplicates:merged};return d
 }
 function moveScene(data,scene,from,to){
