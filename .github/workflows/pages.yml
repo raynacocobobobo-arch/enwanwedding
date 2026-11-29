@@ -24,11 +24,11 @@ jobs:
           node-version: '22'
       - name: Check guide and scripts
         run: |
-          node --check guide-v21.js
-          node --check admin-v21.js
-          node --check app-v22.js
-          node --check sw-v22.js
-          node --check offline-v22.js
+          node --check guide-v24.js
+          node --check admin-v24.js
+          node --check app-v24.js
+          node --check sw-v24.js
+          node --check offline-v24.js
           node -e "const d=require('./guide.json'); if(d.roles.length!==3) process.exit(1); console.log('Guide checked')"
       - name: Install browser test dependency
         run: |
@@ -37,14 +37,14 @@ jobs:
       - name: Verify real browser editing
         run: |
           python3 -m http.server 8080 > /tmp/enwan-server.log 2>&1 &
-          node tests/editor-smoke.mjs
+          node tests/timeline-v24.mjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html admin.html guide-v21.js guide.json admin-v21.js app-v22.js style-v2.css reader-v22.css sw-v22.js offline-v22.js .nojekyll _site/
+          cp index.html admin.html guide-v24.js guide.json admin-v24.js app-v24.js style-v2.css reader-v22.css sw-v24.js offline-v24.js .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:

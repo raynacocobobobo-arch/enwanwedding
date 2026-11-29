@@ -15,3 +15,5 @@ body.field-reader{--line:#303238;--paper:#121316;--white:#1b1d20;--ink:#f2f1f0;-
 .task-filterbar button{flex:none;white-space:nowrap}.field-reader .task-filterbar{justify-content:flex-start}.task-filterbar button:last-child{font-size:12px}
 
 .assignment-group-heading{grid-column:1/-1;font-size:15px;font-weight:600;color:#34463b;margin:8px 0 0;padding:10px 0;border-bottom:1px solid var(--line)}
+
+#move-scene-form{display:grid;gap:8px}#move-scene-target{width:100%;min-height:44px}.tree-move{font-size:12px;padding:4px 6px;min-width:36px;white-space:nowrap}.directory-title-row{flex-wrap:wrap}.move-scene-button{min-height:40px}

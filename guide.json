@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "title": "恩万婚礼拍摄手册",
   "roles": [
     {
@@ -1322,1307 +1322,6 @@
             }
           ],
           "aliases": []
-        },
-        {
-          "id": "groom-meet-solo",
-          "title": "接亲·女方家",
-          "note": "",
-          "modules": [
-            {
-              "id": "groom-view-groom-meet-1",
-              "canonicalSceneId": "groom-meet-1",
-              "title": "挤门镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-17",
-                  "role": "groom",
-                  "n": 17,
-                  "title": "挤门镜头",
-                  "spec": "1主一侧 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-17-1",
-                  "title": "门外挤门（主机位）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-17",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-17-2",
-                  "title": "门缝塞红包（侧机位）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-17",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-17-3",
-                  "title": "开门瞬间",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-17",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": [
-                "groom-meet-1",
-                "bride-meet-1"
-              ]
-            },
-            {
-              "id": "groom-meet-2",
-              "title": "新郎伴郎挤门进门热闹的镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-18",
-                  "role": "groom",
-                  "n": 18,
-                  "title": "新郎伴郎挤门进门热闹的镜头",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-18-1",
-                  "title": "挤门热闹场面",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-18",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-18-2",
-                  "title": "进门瞬间",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-18",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-18-3",
-                  "title": "打礼花 / 撒红包",
-                  "priority": "选拍",
-                  "note": "礼花抓好爆发瞬间",
-                  "source": "groom-18",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-meet-2"
-              ]
-            },
-            {
-              "id": "groom-view-groom-meet-3",
-              "canonicalSceneId": "groom-meet-3",
-              "title": "游戏镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-19",
-                  "role": "groom",
-                  "n": 19,
-                  "title": "游戏镜头",
-                  "spec": "1主2侧 · 主机位与新郎新娘正反打不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-19-1",
-                  "title": "游戏过程（主机位）",
-                  "priority": "必拍",
-                  "note": "不断机",
-                  "source": "groom-19",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-19-2",
-                  "title": "新郎视角（正打）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-19",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-19-3",
-                  "title": "新娘视角（反打）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-19",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-19-4",
-                  "title": "伴郎伴娘互动",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-19",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": [
-                "groom-meet-3",
-                "bride-meet-3"
-              ]
-            },
-            {
-              "id": "groom-view-groom-meet-4",
-              "canonicalSceneId": "groom-meet-4",
-              "title": "献花、亲吻",
-              "note": "示例拍摄要求，可在后台替换。男方纪实保障，女方核心创作。",
-              "sources": [
-                {
-                  "id": "groom-20",
-                  "role": "groom",
-                  "n": 20,
-                  "title": "献花、亲吻",
-                  "spec": "1主一侧 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-20-1",
-                  "title": "献花全过程（主机位 · 不断机）",
-                  "priority": "必拍",
-                  "note": "全片最不能漏的镜头之一",
-                  "source": "groom-20",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-20-2",
-                  "title": "献花（侧机位）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-20",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-20-3",
-                  "title": "亲吻瞬间",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-20",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-20-4",
-                  "title": "新人与父母 / 亲友互动",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-20",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            },
-            {
-              "id": "groom-meet-6",
-              "title": "女方家接亲仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-21",
-                  "role": "groom",
-                  "n": 21,
-                  "title": "女方家接亲仪式",
-                  "spec": "1组 · 2-5个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-21-1",
-                  "title": "新人吃饭",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-21-2",
-                  "title": "被喂饭镜头",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-21-3",
-                  "title": "敬茶 / 改口",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-21-4",
-                  "title": "长辈祝福",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-21",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-meet-6"
-              ]
-            },
-            {
-              "id": "groom-view-groom-meet-7",
-              "canonicalSceneId": "groom-meet-7",
-              "title": "女方出发仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-22",
-                  "role": "groom",
-                  "n": 22,
-                  "title": "女方出发仪式",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-22-3",
-                  "title": "送苹果",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-22-4",
-                  "title": "穿婚鞋",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-22-5",
-                  "title": "出门 / 上轿",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            }
-          ],
-          "aliases": [
-            "groom-meet",
-            "bride-meet"
-          ]
-        },
-        {
-          "id": "groom-return-solo",
-          "title": "返程·男方家",
-          "note": "First Look（机动环节）：按当天实际安排插入流程，不要求固定发生时间。",
-          "modules": [
-            {
-              "id": "groom-return-1",
-              "title": "车队镜头（返程）",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-23",
-                  "role": "groom",
-                  "n": 23,
-                  "title": "车队镜头（返程）",
-                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-23-1",
-                  "title": "车辆启动",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-2",
-                  "title": "出发",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-3",
-                  "title": "抵达",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-4",
-                  "title": "头车行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-5",
-                  "title": "车队侧面",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-6",
-                  "title": "车轮行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-7",
-                  "title": "路边行驶空镜",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-23-8",
-                  "title": "航拍（2-5个镜头）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-1"
-              ]
-            },
-            {
-              "id": "groom-return-2",
-              "title": "车内镜头（返程）",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-24",
-                  "role": "groom",
-                  "n": 24,
-                  "title": "车内镜头（返程）",
-                  "spec": "1组 · 2-3个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-24-1",
-                  "title": "新人在车内状态",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-24-2",
-                  "title": "车内互动 / 牵手细节",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-24-3",
-                  "title": "车窗外的风景",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-2"
-              ]
-            },
-            {
-              "id": "groom-return-3",
-              "title": "男方家挤门镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-25",
-                  "role": "groom",
-                  "n": 25,
-                  "title": "男方家挤门镜头",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-25-1",
-                  "title": "新人挤门",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-25-2",
-                  "title": "发红包",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-25-3",
-                  "title": "进门打礼花",
-                  "priority": "必拍",
-                  "note": "抓好礼花爆发瞬间",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-25-4",
-                  "title": "进门瞬间",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-3"
-              ]
-            },
-            {
-              "id": "groom-return-4",
-              "title": "男方家接亲仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-26",
-                  "role": "groom",
-                  "n": 26,
-                  "title": "男方家接亲仪式",
-                  "spec": "双机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-26-1",
-                  "title": "穿裤子",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-26-2",
-                  "title": "洗脸",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-26-3",
-                  "title": "挂窗帘",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-26-4",
-                  "title": "敬茶 / 改口",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-4"
-              ]
-            },
-            {
-              "id": "groom-return-6",
-              "title": "男方家唯美镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-27",
-                  "role": "groom",
-                  "n": 27,
-                  "title": "男方家唯美镜头",
-                  "spec": "2-3组 · 6-7个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-27-1",
-                  "title": "新人唯美摆拍（2-3组）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-27-2",
-                  "title": "光影 / 逆光剪影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-27-3",
-                  "title": "场地大景 / 小景",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-27-4",
-                  "title": "手部 / 眼神细节",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-return-6"
-              ]
-            },
-            {
-              "id": "groom-view-groom-first-1",
-              "canonicalSceneId": "groom-first-1",
-              "title": "有无 first look",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-28",
-                  "role": "groom",
-                  "n": 28,
-                  "title": "有无 first look",
-                  "spec": "3-4个机位 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-28-1",
-                  "title": "first look（新郎等待 → 回头）",
-                  "priority": "必拍",
-                  "note": "多机位同时记录，不要喊口令",
-                  "source": "groom-28",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-28-2",
-                  "title": "反应特写（新郎）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-28",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-28-3",
-                  "title": "反应特写（新娘）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-28",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-28-4",
-                  "title": "相拥 / 亲吻",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-28",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": [
-                "groom-first-1",
-                "bride-first-1"
-              ]
-            }
-          ],
-          "aliases": [
-            "groom-return",
-            "bride-return"
-          ]
-        },
-        {
-          "id": "groom-hotel-solo",
-          "title": "赴酒店及酒店拍摄",
-          "note": "原版阶段：酒店典礼（男方独有的赴酒店环节）\n原版阶段：酒店典礼\n原版阶段：酒店典礼\n原版阶段：酒店典礼",
-          "modules": [
-            {
-              "id": "groom-hotel-1",
-              "title": "去酒店车队",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-29",
-                  "role": "groom",
-                  "n": 29,
-                  "title": "去酒店车队",
-                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-29-1",
-                  "title": "车辆启动",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-2",
-                  "title": "出发",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-3",
-                  "title": "抵达",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-4",
-                  "title": "头车行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-5",
-                  "title": "车队侧面",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-6",
-                  "title": "车轮行驶",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-7",
-                  "title": "路边行驶空镜",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-29-8",
-                  "title": "航拍（2-5个镜头）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-29",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-hotel-1"
-              ]
-            },
-            {
-              "id": "groom-hotel-2",
-              "title": "酒店下车、入门镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-30",
-                  "role": "groom",
-                  "n": 30,
-                  "title": "酒店下车、入门镜头",
-                  "spec": "2-3组 · 不断机",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-30-1",
-                  "title": "下车",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-30-2",
-                  "title": "跟随新人进入酒店",
-                  "priority": "必拍",
-                  "note": "稳定器跟拍，不断机",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-30-3",
-                  "title": "亲友迎接 / 撒花",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-30-4",
-                  "title": "走廊 / 电梯跟拍",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-30",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [
-                "bride-hotel-2"
-              ]
-            },
-            {
-              "id": "groom-view-groom-hotel-4",
-              "canonicalSceneId": "groom-hotel-4",
-              "title": "酒店场布空镜",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-32",
-                  "role": "groom",
-                  "n": 32,
-                  "title": "酒店场布空镜",
-                  "spec": "5-9个镜头",
-                  "tip": "客人入场前拍完，避免画面里有人"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-32-5",
-                  "title": "餐桌布置",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-32",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-32-6",
-                  "title": "喜糖 / 伴手礼",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-32",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            },
-            {
-              "id": "groom-view-groom-ceremony-1",
-              "canonicalSceneId": "groom-ceremony-1",
-              "title": "酒店典礼",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-33",
-                  "role": "groom",
-                  "n": 33,
-                  "title": "酒店典礼",
-                  "spec": "3-4个机位 · 不断机",
-                  "tip": "典礼全程不断机，提前确认机位与走位"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-33-1",
-                  "title": "典礼全景（固定大景机位）",
-                  "priority": "必拍",
-                  "note": "全程不断机，用于保底",
-                  "source": "groom-33",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-33-2",
-                  "title": "典礼主机位（不断机）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-33",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-33-3",
-                  "title": "侧机位（新人反应）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-33",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-33-4",
-                  "title": "亲友反应 / 宾客席",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-33",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-groom-33-5",
-                  "title": "交换戒指 / 誓词特写",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-33",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            },
-            {
-              "id": "groom-view-groom-ceremony-6",
-              "canonicalSceneId": "groom-ceremony-6",
-              "title": "大合影",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-34",
-                  "role": "groom",
-                  "n": 34,
-                  "title": "大合影",
-                  "spec": "根据拍摄合影数量拍摄",
-                  "tip": "提前让司仪组织，分组合影效率最高"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-34-4",
-                  "title": "伴郎伴娘团合影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-34",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            }
-          ],
-          "aliases": [
-            "groom-hotel",
-            "bride-hotel"
-          ]
         }
       ]
     },
@@ -3861,18 +2560,40 @@
             }
           ],
           "aliases": []
-        },
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "title": "共同拍摄",
+      "subtitle": "接亲开始 · 至婚礼结束",
+      "stages": [
         {
-          "id": "bride-meet-solo",
-          "title": "接亲现场",
+          "id": "groom-meet",
+          "title": "接亲·女方家",
           "note": "",
           "modules": [
             {
-              "id": "bride-view-groom-meet-1",
-              "canonicalSceneId": "groom-meet-1",
-              "title": "挤门镜头",
+              "id": "groom-meet-1",
+              "title": "挤门、进门镜头",
               "note": "",
               "sources": [
+                {
+                  "id": "groom-17",
+                  "role": "groom",
+                  "n": 17,
+                  "title": "挤门镜头",
+                  "spec": "1主一侧 · 不断机",
+                  "tip": ""
+                },
+                {
+                  "id": "groom-18",
+                  "role": "groom",
+                  "n": 18,
+                  "title": "新郎伴郎挤门进门热闹的镜头",
+                  "spec": "双机位 · 不断机",
+                  "tip": ""
+                },
                 {
                   "id": "bride-18",
                   "role": "bride",
@@ -3885,6 +2606,84 @@
               "tasks": [],
               "shots": [
                 {
+                  "id": "legacy-groom-17-1",
+                  "title": "门外挤门（主机位）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-17",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-17-2",
+                  "title": "门缝塞红包（侧机位）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-17",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-17-3",
+                  "title": "开门瞬间",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-17",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-18-1",
+                  "title": "挤门热闹场面",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-18",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-18-2",
+                  "title": "进门瞬间",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-18",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-18-3",
+                  "title": "打礼花 / 撒红包",
+                  "priority": "选拍",
+                  "note": "礼花抓好爆发瞬间",
+                  "source": "groom-18",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
                   "id": "legacy-bride-18-1",
                   "title": "伴娘及亲朋好友堵门（1组 · 2-3镜头）",
                   "priority": "必拍",
@@ -3895,8 +2694,7 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-18-2",
@@ -3909,8 +2707,7 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-18-3",
@@ -3923,21 +2720,30 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 }
               ],
               "aliases": [
-                "groom-meet-1",
-                "bride-meet-1"
+                "groom-view-groom-meet-1",
+                "bride-meet-1",
+                "groom-meet-2",
+                "bride-meet-2",
+                "bride-view-groom-meet-1"
               ]
             },
             {
-              "id": "bride-view-groom-meet-3",
-              "canonicalSceneId": "groom-meet-3",
+              "id": "groom-meet-3",
               "title": "游戏镜头",
               "note": "",
               "sources": [
+                {
+                  "id": "groom-19",
+                  "role": "groom",
+                  "n": 19,
+                  "title": "游戏镜头",
+                  "spec": "1主2侧 · 主机位与新郎新娘正反打不断机",
+                  "tip": ""
+                },
                 {
                   "id": "bride-19",
                   "role": "bride",
@@ -3950,6 +2756,58 @@
               "tasks": [],
               "shots": [
                 {
+                  "id": "legacy-groom-19-1",
+                  "title": "游戏过程（主机位）",
+                  "priority": "必拍",
+                  "note": "不断机",
+                  "source": "groom-19",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-19-2",
+                  "title": "新郎视角（正打）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-19",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-19-3",
+                  "title": "新娘视角（反打）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-19",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-19-4",
+                  "title": "伴郎伴娘互动",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-19",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
                   "id": "legacy-bride-19-1",
                   "title": "新郎伴郎做游戏（中景）",
                   "priority": "必拍",
@@ -3960,8 +2818,7 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-19-2",
@@ -3974,21 +2831,28 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 }
               ],
               "aliases": [
-                "groom-meet-3",
-                "bride-meet-3"
+                "groom-view-groom-meet-3",
+                "bride-meet-3",
+                "bride-view-groom-meet-3"
               ]
             },
             {
-              "id": "bride-view-groom-meet-4",
-              "canonicalSceneId": "groom-meet-4",
+              "id": "groom-meet-4",
               "title": "献花、亲吻",
               "note": "示例拍摄要求，可在后台替换。男方纪实保障，女方核心创作。",
               "sources": [
+                {
+                  "id": "groom-20",
+                  "role": "groom",
+                  "n": 20,
+                  "title": "献花、亲吻",
+                  "spec": "1主一侧 · 不断机",
+                  "tip": ""
+                },
                 {
                   "id": "bride-20",
                   "role": "bride",
@@ -4001,6 +2865,58 @@
               "tasks": [],
               "shots": [
                 {
+                  "id": "legacy-groom-20-1",
+                  "title": "献花全过程（主机位 · 不断机）",
+                  "priority": "必拍",
+                  "note": "全片最不能漏的镜头之一",
+                  "source": "groom-20",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-20-2",
+                  "title": "献花（侧机位）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-20",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-20-3",
+                  "title": "亲吻瞬间",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-20",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-20-4",
+                  "title": "新人与父母 / 亲友互动",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-20",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
                   "id": "legacy-bride-20-1",
                   "title": "新郎单膝跪地（中景）",
                   "priority": "必拍",
@@ -4011,8 +2927,7 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-20-2",
@@ -4025,8 +2940,7 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-20-3",
@@ -4039,8 +2953,7 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
                 },
                 {
                   "id": "legacy-bride-20-4",
@@ -4053,11 +2966,147 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "groom-meet-4-s1",
+                  "title": "献花及亲吻完整过程",
+                  "priority": "必拍",
+                  "camera": "中景 · 不断机",
+                  "note": "记录单膝跪地至接花、亲吻的完整过程。",
+                  "image": "",
+                  "images": [],
+                  "imageNotes": [],
+                  "pending": true,
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "groom-meet-4-s2",
+                  "title": "伴郎伴娘欢呼",
+                  "priority": "选拍",
+                  "camera": "中景",
+                  "note": "确保主记录不中断后再补拍。",
+                  "image": "",
+                  "images": [],
+                  "imageNotes": [],
+                  "pending": true,
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "bride-meet-4-s1",
+                  "title": "新娘接花反应",
+                  "priority": "必拍",
+                  "camera": "中近景 · 情绪",
+                  "note": "保留接花前后的情绪变化，避开记录机位。",
+                  "image": "",
+                  "images": [],
+                  "imageNotes": [],
+                  "pending": true,
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "bride-meet-4-s2",
+                  "title": "新人亲吻核心画面",
+                  "priority": "必拍",
+                  "camera": "双人中近景",
+                  "note": "与记录机位形成不同角度。",
+                  "image": "",
+                  "images": [],
+                  "imageNotes": [],
+                  "pending": true,
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "bride-meet-4-s3",
+                  "title": "手捧花与手部细节",
+                  "priority": "选拍",
+                  "camera": "特写",
+                  "note": "在不干扰仪式的情况下补拍。",
+                  "image": "",
+                  "images": [],
+                  "imageNotes": [],
+                  "pending": true,
+                  "previousRole": "bride"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-view-groom-meet-4",
+                "bride-view-groom-meet-4",
+                "bride-meet-4"
+              ]
+            },
+            {
+              "id": "groom-meet-6",
+              "title": "女方家接亲仪式",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-21",
+                  "role": "groom",
+                  "n": 21,
+                  "title": "女方家接亲仪式",
+                  "spec": "1组 · 2-5个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-21-1",
+                  "title": "新人吃饭",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-21-2",
+                  "title": "被喂饭镜头",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-21-3",
+                  "title": "敬茶 / 改口",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-21-4",
+                  "title": "长辈祝福",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-21",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-meet-6"
+              ]
             },
             {
               "id": "groom-meet-5",
@@ -4120,323 +3169,6 @@
               ]
             },
             {
-              "id": "bride-view-groom-meet-7",
-              "canonicalSceneId": "groom-meet-7",
-              "title": "女方出发仪式",
-              "note": "",
-              "sources": [
-                {
-                  "id": "bride-22",
-                  "role": "bride",
-                  "n": 22,
-                  "title": "女方出发仪式",
-                  "spec": "中景跟拍 · 视主家席情况定",
-                  "tip": "具体流程视主家席情况定，提前跟主家确认"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-22-3",
-                  "title": "出门 / 上轿 跟拍",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            },
-            {
-              "id": "bride-view-groom-first-1",
-              "canonicalSceneId": "groom-first-1",
-              "title": "有无 first look",
-              "note": "",
-              "sources": [
-                {
-                  "id": "bride-23",
-                  "role": "bride",
-                  "n": 23,
-                  "title": "有无 first look",
-                  "spec": "特写 + 中景跟随",
-                  "tip": "原文写明拍新娘这一侧的反应，别只盯着新郎"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-23-1",
-                  "title": "新娘反应镜头（微表情与动作）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-bride-23-2",
-                  "title": "裙摆特写",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-bride-23-3",
-                  "title": "脚步特写",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-bride-23-4",
-                  "title": "搭在新郎肩上的手（特写）",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                },
-                {
-                  "id": "legacy-bride-23-5",
-                  "title": "中景跟随镜头",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-23",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": [
-                "groom-first-1",
-                "bride-first-1"
-              ]
-            }
-          ],
-          "aliases": [
-            "groom-meet",
-            "bride-meet"
-          ]
-        },
-        {
-          "id": "bride-hotel-solo",
-          "title": "酒店拍摄",
-          "note": "",
-          "modules": [
-            {
-              "id": "bride-view-groom-hotel-4",
-              "canonicalSceneId": "groom-hotel-4",
-              "title": "酒店场布空镜",
-              "note": "",
-              "sources": [
-                {
-                  "id": "bride-25",
-                  "role": "bride",
-                  "n": 25,
-                  "title": "酒店场布空镜",
-                  "spec": "3-5组 · 每组3-5个镜头",
-                  "tip": "客人入场前拍完，避免画面里有人。本环节原文未附参考图"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-25-5",
-                  "title": "餐桌布置 / 喜糖伴手礼",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            },
-            {
-              "id": "bride-view-groom-ceremony-6",
-              "canonicalSceneId": "groom-ceremony-6",
-              "title": "大合影",
-              "note": "",
-              "sources": [
-                {
-                  "id": "bride-27",
-                  "role": "bride",
-                  "n": 27,
-                  "title": "大合影",
-                  "spec": "根据拍摄合影数量拍摄",
-                  "tip": "提前让司仪组织，分组合影效率最高"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-27-4",
-                  "title": "伴娘伴郎团合影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "original"
-                }
-              ],
-              "aliases": []
-            }
-          ],
-          "canonicalStageId": "groom-hotel"
-        }
-      ]
-    },
-    {
-      "id": "shared",
-      "title": "共同拍摄",
-      "subtitle": "原版重合环节 · 未明确分工的共同任务",
-      "stages": [
-        {
-          "id": "groom-meet",
-          "title": "接亲·女方家",
-          "note": "",
-          "modules": [
-            {
-              "id": "groom-meet-4",
-              "title": "献花、亲吻",
-              "note": "示例拍摄要求，可在后台替换。男方纪实保障，女方核心创作。",
-              "sources": [
-                {
-                  "id": "groom-20",
-                  "role": "groom",
-                  "n": 20,
-                  "title": "献花、亲吻",
-                  "spec": "1主一侧 · 不断机",
-                  "tip": ""
-                },
-                {
-                  "id": "bride-20",
-                  "role": "bride",
-                  "n": 20,
-                  "title": "献花、亲吻",
-                  "spec": "中景",
-                  "tip": "本环节原文未附参考图"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "groom-meet-4-s1",
-                  "title": "献花及亲吻完整过程",
-                  "priority": "必拍",
-                  "camera": "中景 · 不断机",
-                  "note": "记录单膝跪地至接花、亲吻的完整过程。",
-                  "image": "",
-                  "images": [],
-                  "imageNotes": [],
-                  "pending": true,
-                  "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "groom-meet-4-s2",
-                  "title": "伴郎伴娘欢呼",
-                  "priority": "选拍",
-                  "camera": "中景",
-                  "note": "确保主记录不中断后再补拍。",
-                  "image": "",
-                  "images": [],
-                  "imageNotes": [],
-                  "pending": true,
-                  "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "bride-meet-4-s1",
-                  "title": "新娘接花反应",
-                  "priority": "必拍",
-                  "camera": "中近景 · 情绪",
-                  "note": "保留接花前后的情绪变化，避开记录机位。",
-                  "image": "",
-                  "images": [],
-                  "imageNotes": [],
-                  "pending": true,
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "bride-meet-4-s2",
-                  "title": "新人亲吻核心画面",
-                  "priority": "必拍",
-                  "camera": "双人中近景",
-                  "note": "与记录机位形成不同角度。",
-                  "image": "",
-                  "images": [],
-                  "imageNotes": [],
-                  "pending": true,
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "bride-meet-4-s3",
-                  "title": "手捧花与手部细节",
-                  "priority": "选拍",
-                  "camera": "特写",
-                  "note": "在不干扰仪式的情况下补拍。",
-                  "image": "",
-                  "images": [],
-                  "imageNotes": [],
-                  "pending": true,
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                }
-              ],
-              "aliases": [
-                "bride-meet-4"
-              ],
-              "canonicalSceneId": "groom-meet-4",
-              "sharedDirectory": true
-            },
-            {
               "id": "groom-meet-7",
               "title": "女方出发仪式",
               "note": "",
@@ -4461,6 +3193,58 @@
               "tasks": [],
               "shots": [
                 {
+                  "id": "legacy-groom-22-3",
+                  "title": "送苹果",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-22",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-22-4",
+                  "title": "穿婚鞋",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-22",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-22-5",
+                  "title": "出门 / 上轿",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-22",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-bride-22-3",
+                  "title": "出门 / 上轿 跟拍",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "bride-22",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
                   "id": "legacy-groom-22-1",
                   "title": "盖盖头",
                   "priority": "必拍",
@@ -4472,7 +3256,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-22-2"
+                  ]
                 },
                 {
                   "id": "legacy-groom-22-2",
@@ -4486,7 +3272,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-22-1"
+                  ]
                 },
                 {
                   "id": "legacy-groom-22-6",
@@ -4500,67 +3288,705 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-22-1",
-                  "title": "上轿饭",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-22-2",
-                  "title": "盖盖头",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-22-4",
-                  "title": "母女告别",
-                  "priority": "选拍",
-                  "note": "情绪高点，务必留机位",
-                  "source": "bride-22",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-22-4"
+                  ]
                 }
               ],
               "aliases": [
+                "groom-view-groom-meet-7",
+                "bride-view-groom-meet-7",
                 "bride-meet-7"
-              ],
-              "canonicalSceneId": "groom-meet-7",
-              "sharedDirectory": true
+              ]
             }
           ],
           "aliases": [
+            "groom-meet-solo",
+            "bride-meet",
+            "bride-meet-solo"
+          ]
+        },
+        {
+          "id": "groom-return",
+          "title": "返程·男方家",
+          "note": "First Look（机动环节）：按当天实际安排插入流程，不要求固定发生时间。\n原版阶段：酒店典礼（男方独有的赴酒店环节）\n原版阶段：酒店典礼\n原版阶段：酒店典礼\n原版阶段：酒店典礼",
+          "modules": [
+            {
+              "id": "groom-return-1",
+              "title": "车队镜头（返程及赴酒店）",
+              "note": "返程、赴酒店两个路段均可使用本组镜头要求；不重复建立车队模板。",
+              "sources": [
+                {
+                  "id": "groom-23",
+                  "role": "groom",
+                  "n": 23,
+                  "title": "车队镜头（返程）",
+                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
+                  "tip": ""
+                },
+                {
+                  "id": "groom-29",
+                  "role": "groom",
+                  "n": 29,
+                  "title": "去酒店车队",
+                  "spec": "1组 · 3-5个镜头 + 航拍2-5个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-23-1",
+                  "title": "车辆启动",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-1"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-2",
+                  "title": "出发",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-2"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-3",
+                  "title": "抵达",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-3"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-4",
+                  "title": "头车行驶",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-4"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-5",
+                  "title": "车队侧面",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-5"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-6",
+                  "title": "车轮行驶",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-6"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-7",
+                  "title": "路边行驶空镜",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-7"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-23-8",
+                  "title": "航拍（2-5个镜头）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-groom-29-8"
+                  ]
+                }
+              ],
+              "aliases": [
+                "bride-return-1",
+                "groom-hotel-1",
+                "bride-hotel-1"
+              ]
+            },
+            {
+              "id": "groom-return-2",
+              "title": "车内镜头（返程）",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-24",
+                  "role": "groom",
+                  "n": 24,
+                  "title": "车内镜头（返程）",
+                  "spec": "1组 · 2-3个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-24-1",
+                  "title": "新人在车内状态",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-24",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-24-2",
+                  "title": "车内互动 / 牵手细节",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-24",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-24-3",
+                  "title": "车窗外的风景",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-24",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-2"
+              ]
+            },
+            {
+              "id": "groom-return-3",
+              "title": "男方家挤门镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-25",
+                  "role": "groom",
+                  "n": 25,
+                  "title": "男方家挤门镜头",
+                  "spec": "双机位 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-25-1",
+                  "title": "新人挤门",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-25-2",
+                  "title": "发红包",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-25-3",
+                  "title": "进门打礼花",
+                  "priority": "必拍",
+                  "note": "抓好礼花爆发瞬间",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-25-4",
+                  "title": "进门瞬间",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-3"
+              ]
+            },
+            {
+              "id": "groom-return-4",
+              "title": "男方家接亲仪式",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-26",
+                  "role": "groom",
+                  "n": 26,
+                  "title": "男方家接亲仪式",
+                  "spec": "双机位 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-26-1",
+                  "title": "穿裤子",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-26-2",
+                  "title": "洗脸",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-26-3",
+                  "title": "挂窗帘",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-26-4",
+                  "title": "敬茶 / 改口",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-26",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-4"
+              ]
+            },
+            {
+              "id": "groom-return-6",
+              "title": "男方家唯美镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-27",
+                  "role": "groom",
+                  "n": 27,
+                  "title": "男方家唯美镜头",
+                  "spec": "2-3组 · 6-7个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-27-1",
+                  "title": "新人唯美摆拍（2-3组）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-27-2",
+                  "title": "光影 / 逆光剪影",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-27-3",
+                  "title": "场地大景 / 小景",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-27-4",
+                  "title": "手部 / 眼神细节",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-return-6"
+              ]
+            },
+            {
+              "id": "groom-first-1",
+              "title": "First Look",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-28",
+                  "role": "groom",
+                  "n": 28,
+                  "title": "有无 first look",
+                  "spec": "3-4个机位 · 不断机",
+                  "tip": ""
+                },
+                {
+                  "id": "bride-23",
+                  "role": "bride",
+                  "n": 23,
+                  "title": "有无 first look",
+                  "spec": "特写 + 中景跟随",
+                  "tip": "原文写明拍新娘这一侧的反应，别只盯着新郎"
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-28-1",
+                  "title": "first look（新郎等待 → 回头）",
+                  "priority": "必拍",
+                  "note": "多机位同时记录，不要喊口令",
+                  "source": "groom-28",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-28-2",
+                  "title": "反应特写（新郎）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-28",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-28-3",
+                  "title": "反应特写（新娘）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-28",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-28-4",
+                  "title": "相拥 / 亲吻",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-28",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-bride-23-1",
+                  "title": "新娘反应镜头（微表情与动作）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "bride-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "legacy-bride-23-2",
+                  "title": "裙摆特写",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "bride-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "legacy-bride-23-3",
+                  "title": "脚步特写",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "bride-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "legacy-bride-23-4",
+                  "title": "搭在新郎肩上的手（特写）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "bride-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
+                  "id": "legacy-bride-23-5",
+                  "title": "中景跟随镜头",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "bride-23",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                }
+              ],
+              "aliases": [
+                "groom-view-groom-first-1",
+                "bride-first-1",
+                "bride-view-groom-first-1"
+              ]
+            }
+          ],
+          "aliases": [
+            "groom-return-solo",
+            "bride-return",
+            "groom-hotel-solo",
+            "groom-hotel",
+            "bride-hotel",
+            "bride-meet-solo",
+            "groom-meet",
             "bride-meet"
           ]
         },
         {
           "id": "groom-hotel",
           "title": "酒店典礼",
-          "note": "",
+          "note": "原版阶段：酒店典礼（男方独有的赴酒店环节）\n原版阶段：酒店典礼\n原版阶段：酒店典礼\n原版阶段：酒店典礼",
           "modules": [
+            {
+              "id": "groom-hotel-2",
+              "title": "酒店下车、入门镜头",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-30",
+                  "role": "groom",
+                  "n": 30,
+                  "title": "酒店下车、入门镜头",
+                  "spec": "2-3组 · 不断机",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-30-1",
+                  "title": "下车",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-30-2",
+                  "title": "跟随新人进入酒店",
+                  "priority": "必拍",
+                  "note": "稳定器跟拍，不断机",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-30-3",
+                  "title": "亲友迎接 / 撒花",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-30-4",
+                  "title": "走廊 / 电梯跟拍",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-30",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                }
+              ],
+              "aliases": [
+                "bride-hotel-2"
+              ]
+            },
             {
               "id": "groom-hotel-3",
               "title": "酒店的空镜",
@@ -4597,7 +4023,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-24-1"
+                  ]
                 },
                 {
                   "id": "legacy-groom-31-2",
@@ -4611,7 +4039,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-24-2"
+                  ]
                 },
                 {
                   "id": "legacy-groom-31-3",
@@ -4625,56 +4055,14 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-24-1",
-                  "title": "酒店外景 / 门头",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-24-2",
-                  "title": "酒店大堂环境",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-24-3",
-                  "title": "指示牌 / 迎宾区",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-24",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-24-3"
+                  ]
                 }
               ],
               "aliases": [
                 "bride-hotel-3"
-              ],
-              "canonicalSceneId": "groom-hotel-3",
-              "sharedDirectory": true
+              ]
             },
             {
               "id": "groom-hotel-4",
@@ -4701,6 +4089,45 @@
               "tasks": [],
               "shots": [
                 {
+                  "id": "legacy-groom-32-5",
+                  "title": "餐桌布置",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-32",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-32-6",
+                  "title": "喜糖 / 伴手礼",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-32",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-bride-25-5",
+                  "title": "餐桌布置 / 喜糖伴手礼",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "bride-25",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
                   "id": "legacy-groom-32-1",
                   "title": "签到台 / 迎宾区",
                   "priority": "必拍",
@@ -4712,7 +4139,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-25-1"
+                  ]
                 },
                 {
                   "id": "legacy-groom-32-2",
@@ -4726,7 +4155,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-25-2"
+                  ]
                 },
                 {
                   "id": "legacy-groom-32-3",
@@ -4740,7 +4171,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-25-3"
+                  ]
                 },
                 {
                   "id": "legacy-groom-32-4",
@@ -4754,70 +4187,16 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-25-1",
-                  "title": "签到台 / 迎宾区",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-25-2",
-                  "title": "主舞台布置",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-25-3",
-                  "title": "花艺 / 桌花细节",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-25-4",
-                  "title": "灯牌 / LOGO 细节",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-25",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-25-4"
+                  ]
                 }
               ],
               "aliases": [
+                "groom-view-groom-hotel-4",
+                "bride-view-groom-hotel-4",
                 "bride-hotel-4"
-              ],
-              "canonicalSceneId": "groom-hotel-4",
-              "sharedDirectory": true
+              ]
             },
             {
               "id": "groom-ceremony-1",
@@ -4844,32 +4223,81 @@
               "tasks": [],
               "shots": [
                 {
-                  "id": "legacy-bride-26-1",
+                  "id": "legacy-groom-33-1",
                   "title": "典礼全景（固定大景机位）",
-                  "priority": "选拍",
+                  "priority": "必拍",
                   "note": "全程不断机，用于保底",
-                  "source": "bride-26",
+                  "source": "groom-33",
                   "image": "",
                   "camera": "",
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-26-1"
+                  ]
                 },
                 {
-                  "id": "legacy-bride-26-2",
+                  "id": "legacy-groom-33-2",
                   "title": "典礼主机位（不断机）",
-                  "priority": "选拍",
+                  "priority": "必拍",
                   "note": "",
-                  "source": "bride-26",
+                  "source": "groom-33",
                   "image": "",
                   "camera": "",
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-26-2"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-33-3",
+                  "title": "侧机位（新人反应）",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-33",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-33-4",
+                  "title": "亲友反应 / 宾客席",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-33",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-26-4"
+                  ]
+                },
+                {
+                  "id": "legacy-groom-33-5",
+                  "title": "交换戒指 / 誓词特写",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-33",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-26-5"
+                  ]
                 },
                 {
                   "id": "legacy-bride-26-3",
@@ -4882,43 +4310,13 @@
                   "pending": false,
                   "images": [],
                   "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-26-4",
-                  "title": "亲友反应 / 宾客席",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-26-5",
-                  "title": "交换戒指 / 誓词特写",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-26",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "previousRole": "bride"
                 }
               ],
               "aliases": [
+                "groom-view-groom-ceremony-1",
                 "bride-ceremony-1"
-              ],
-              "canonicalSceneId": "groom-ceremony-1",
-              "sharedDirectory": true
+              ]
             },
             {
               "id": "groom-ceremony-6",
@@ -4945,6 +4343,32 @@
               "tasks": [],
               "shots": [
                 {
+                  "id": "legacy-groom-34-4",
+                  "title": "伴郎伴娘团合影",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-34",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-bride-27-4",
+                  "title": "伴娘伴郎团合影",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "bride-27",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "bride"
+                },
+                {
                   "id": "legacy-groom-34-1",
                   "title": "全家福大合影",
                   "priority": "必拍",
@@ -4956,7 +4380,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-27-1"
+                  ]
                 },
                 {
                   "id": "legacy-groom-34-2",
@@ -4970,7 +4396,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-27-3"
+                  ]
                 },
                 {
                   "id": "legacy-groom-34-3",
@@ -4984,7 +4412,9 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-27-2"
+                  ]
                 },
                 {
                   "id": "legacy-groom-34-5",
@@ -4998,74 +4428,22 @@
                   "images": [],
                   "imageNotes": [],
                   "previousRole": "groom",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-27-1",
-                  "title": "全家福大合影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-27-2",
-                  "title": "女方家族合影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-27-3",
-                  "title": "男方家族合影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
-                },
-                {
-                  "id": "legacy-bride-27-5",
-                  "title": "朋友 / 同事合影",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-27",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "bride",
-                  "assignmentBasis": "unspecified"
+                  "mergedIds": [
+                    "legacy-bride-27-5"
+                  ]
                 }
               ],
               "aliases": [
+                "groom-view-groom-ceremony-6",
+                "bride-view-groom-ceremony-6",
                 "bride-ceremony-6"
-              ],
-              "canonicalSceneId": "groom-ceremony-6",
-              "sharedDirectory": true
+              ]
             }
           ],
           "aliases": [
-            "bride-hotel"
+            "groom-hotel-solo",
+            "bride-hotel",
+            "bride-hotel-solo"
           ]
         }
       ]
@@ -5075,25 +4453,169 @@
   "cardsVersion": 1,
   "directoryVersion": 1,
   "migrationReport": {
-    "from": 7,
+    "from": 8,
     "counts": {
-      "retained": 270,
+      "retained": 244,
       "moved": 0,
       "custom": 0
     },
     "preserved": [],
-    "removedEmptyShared": [
+    "mergedDuplicates": [
       {
-        "stage": "接亲·女方家",
-        "title": "挤门镜头"
+        "scene": "女方出发仪式",
+        "title": "上轿饭",
+        "removedId": "legacy-bride-22-1",
+        "retainedId": "legacy-groom-22-2"
       },
       {
-        "stage": "接亲·女方家",
-        "title": "游戏镜头"
+        "scene": "女方出发仪式",
+        "title": "盖盖头",
+        "removedId": "legacy-bride-22-2",
+        "retainedId": "legacy-groom-22-1"
       },
       {
-        "stage": "返程·男方家",
-        "title": "有无 first look"
+        "scene": "女方出发仪式",
+        "title": "母女告别",
+        "removedId": "legacy-bride-22-4",
+        "retainedId": "legacy-groom-22-6"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "车辆启动",
+        "removedId": "legacy-groom-29-1",
+        "retainedId": "legacy-groom-23-1"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "出发",
+        "removedId": "legacy-groom-29-2",
+        "retainedId": "legacy-groom-23-2"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "抵达",
+        "removedId": "legacy-groom-29-3",
+        "retainedId": "legacy-groom-23-3"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "头车行驶",
+        "removedId": "legacy-groom-29-4",
+        "retainedId": "legacy-groom-23-4"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "车队侧面",
+        "removedId": "legacy-groom-29-5",
+        "retainedId": "legacy-groom-23-5"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "车轮行驶",
+        "removedId": "legacy-groom-29-6",
+        "retainedId": "legacy-groom-23-6"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "路边行驶空镜",
+        "removedId": "legacy-groom-29-7",
+        "retainedId": "legacy-groom-23-7"
+      },
+      {
+        "scene": "车队镜头（返程及赴酒店）",
+        "title": "航拍（2-5个镜头）",
+        "removedId": "legacy-groom-29-8",
+        "retainedId": "legacy-groom-23-8"
+      },
+      {
+        "scene": "酒店的空镜",
+        "title": "酒店外景 / 门头",
+        "removedId": "legacy-bride-24-1",
+        "retainedId": "legacy-groom-31-1"
+      },
+      {
+        "scene": "酒店的空镜",
+        "title": "酒店大堂环境",
+        "removedId": "legacy-bride-24-2",
+        "retainedId": "legacy-groom-31-2"
+      },
+      {
+        "scene": "酒店的空镜",
+        "title": "指示牌 / 迎宾区",
+        "removedId": "legacy-bride-24-3",
+        "retainedId": "legacy-groom-31-3"
+      },
+      {
+        "scene": "酒店场布空镜",
+        "title": "签到台 / 迎宾区",
+        "removedId": "legacy-bride-25-1",
+        "retainedId": "legacy-groom-32-1"
+      },
+      {
+        "scene": "酒店场布空镜",
+        "title": "主舞台布置",
+        "removedId": "legacy-bride-25-2",
+        "retainedId": "legacy-groom-32-2"
+      },
+      {
+        "scene": "酒店场布空镜",
+        "title": "花艺 / 桌花细节",
+        "removedId": "legacy-bride-25-3",
+        "retainedId": "legacy-groom-32-3"
+      },
+      {
+        "scene": "酒店场布空镜",
+        "title": "灯牌 / LOGO 细节",
+        "removedId": "legacy-bride-25-4",
+        "retainedId": "legacy-groom-32-4"
+      },
+      {
+        "scene": "酒店典礼",
+        "title": "典礼全景（固定大景机位）",
+        "removedId": "legacy-bride-26-1",
+        "retainedId": "legacy-groom-33-1"
+      },
+      {
+        "scene": "酒店典礼",
+        "title": "典礼主机位（不断机）",
+        "removedId": "legacy-bride-26-2",
+        "retainedId": "legacy-groom-33-2"
+      },
+      {
+        "scene": "酒店典礼",
+        "title": "亲友反应 / 宾客席",
+        "removedId": "legacy-bride-26-4",
+        "retainedId": "legacy-groom-33-4"
+      },
+      {
+        "scene": "酒店典礼",
+        "title": "交换戒指 / 誓词特写",
+        "removedId": "legacy-bride-26-5",
+        "retainedId": "legacy-groom-33-5"
+      },
+      {
+        "scene": "大合影",
+        "title": "全家福大合影",
+        "removedId": "legacy-bride-27-1",
+        "retainedId": "legacy-groom-34-1"
+      },
+      {
+        "scene": "大合影",
+        "title": "女方家族合影",
+        "removedId": "legacy-bride-27-2",
+        "retainedId": "legacy-groom-34-3"
+      },
+      {
+        "scene": "大合影",
+        "title": "男方家族合影",
+        "removedId": "legacy-bride-27-3",
+        "retainedId": "legacy-groom-34-2"
+      },
+      {
+        "scene": "大合影",
+        "title": "朋友 / 同事合影",
+        "removedId": "legacy-bride-27-5",
+        "retainedId": "legacy-groom-34-5"
       }
     ]
   },
@@ -5216,6 +4738,450 @@
         ],
         "canonicalSceneId": "groom-first-1",
         "sharedDirectory": true
+      }
+    }
+  ],
+  "mergedCardArchive": [
+    {
+      "scene": "groom-meet-7",
+      "retainedId": "legacy-groom-22-2",
+      "card": {
+        "id": "legacy-bride-22-1",
+        "title": "上轿饭",
+        "priority": "必拍",
+        "note": "",
+        "source": "bride-22",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-meet-7",
+      "retainedId": "legacy-groom-22-1",
+      "card": {
+        "id": "legacy-bride-22-2",
+        "title": "盖盖头",
+        "priority": "必拍",
+        "note": "",
+        "source": "bride-22",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-meet-7",
+      "retainedId": "legacy-groom-22-6",
+      "card": {
+        "id": "legacy-bride-22-4",
+        "title": "母女告别",
+        "priority": "选拍",
+        "note": "情绪高点，务必留机位",
+        "source": "bride-22",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-1",
+      "card": {
+        "id": "legacy-groom-29-1",
+        "title": "车辆启动",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-2",
+      "card": {
+        "id": "legacy-groom-29-2",
+        "title": "出发",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-3",
+      "card": {
+        "id": "legacy-groom-29-3",
+        "title": "抵达",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-4",
+      "card": {
+        "id": "legacy-groom-29-4",
+        "title": "头车行驶",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-5",
+      "card": {
+        "id": "legacy-groom-29-5",
+        "title": "车队侧面",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-6",
+      "card": {
+        "id": "legacy-groom-29-6",
+        "title": "车轮行驶",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-7",
+      "card": {
+        "id": "legacy-groom-29-7",
+        "title": "路边行驶空镜",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-return-1",
+      "retainedId": "legacy-groom-23-8",
+      "card": {
+        "id": "legacy-groom-29-8",
+        "title": "航拍（2-5个镜头）",
+        "priority": "必拍",
+        "note": "",
+        "source": "groom-29",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "groom"
+      }
+    },
+    {
+      "scene": "groom-hotel-3",
+      "retainedId": "legacy-groom-31-1",
+      "card": {
+        "id": "legacy-bride-24-1",
+        "title": "酒店外景 / 门头",
+        "priority": "必拍",
+        "note": "",
+        "source": "bride-24",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-hotel-3",
+      "retainedId": "legacy-groom-31-2",
+      "card": {
+        "id": "legacy-bride-24-2",
+        "title": "酒店大堂环境",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-24",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-hotel-3",
+      "retainedId": "legacy-groom-31-3",
+      "card": {
+        "id": "legacy-bride-24-3",
+        "title": "指示牌 / 迎宾区",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-24",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-hotel-4",
+      "retainedId": "legacy-groom-32-1",
+      "card": {
+        "id": "legacy-bride-25-1",
+        "title": "签到台 / 迎宾区",
+        "priority": "必拍",
+        "note": "",
+        "source": "bride-25",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-hotel-4",
+      "retainedId": "legacy-groom-32-2",
+      "card": {
+        "id": "legacy-bride-25-2",
+        "title": "主舞台布置",
+        "priority": "必拍",
+        "note": "",
+        "source": "bride-25",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-hotel-4",
+      "retainedId": "legacy-groom-32-3",
+      "card": {
+        "id": "legacy-bride-25-3",
+        "title": "花艺 / 桌花细节",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-25",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-hotel-4",
+      "retainedId": "legacy-groom-32-4",
+      "card": {
+        "id": "legacy-bride-25-4",
+        "title": "灯牌 / LOGO 细节",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-25",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-1",
+      "retainedId": "legacy-groom-33-1",
+      "card": {
+        "id": "legacy-bride-26-1",
+        "title": "典礼全景（固定大景机位）",
+        "priority": "选拍",
+        "note": "全程不断机，用于保底",
+        "source": "bride-26",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-1",
+      "retainedId": "legacy-groom-33-2",
+      "card": {
+        "id": "legacy-bride-26-2",
+        "title": "典礼主机位（不断机）",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-26",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-1",
+      "retainedId": "legacy-groom-33-4",
+      "card": {
+        "id": "legacy-bride-26-4",
+        "title": "亲友反应 / 宾客席",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-26",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-1",
+      "retainedId": "legacy-groom-33-5",
+      "card": {
+        "id": "legacy-bride-26-5",
+        "title": "交换戒指 / 誓词特写",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-26",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-6",
+      "retainedId": "legacy-groom-34-1",
+      "card": {
+        "id": "legacy-bride-27-1",
+        "title": "全家福大合影",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-27",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-6",
+      "retainedId": "legacy-groom-34-3",
+      "card": {
+        "id": "legacy-bride-27-2",
+        "title": "女方家族合影",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-27",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-6",
+      "retainedId": "legacy-groom-34-2",
+      "card": {
+        "id": "legacy-bride-27-3",
+        "title": "男方家族合影",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-27",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
+      }
+    },
+    {
+      "scene": "groom-ceremony-6",
+      "retainedId": "legacy-groom-34-5",
+      "card": {
+        "id": "legacy-bride-27-5",
+        "title": "朋友 / 同事合影",
+        "priority": "选拍",
+        "note": "",
+        "source": "bride-27",
+        "image": "",
+        "camera": "",
+        "pending": false,
+        "images": [],
+        "imageNotes": [],
+        "previousRole": "bride"
       }
     }
   ]
