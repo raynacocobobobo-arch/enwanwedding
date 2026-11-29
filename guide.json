@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "title": "恩万婚礼拍摄手册",
   "roles": [
     {
@@ -1388,7 +1388,10 @@
                   "assignmentBasis": "original"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-meet-1",
+                "bride-meet-1"
+              ]
             },
             {
               "id": "groom-meet-2",
@@ -1524,7 +1527,10 @@
                   "assignmentBasis": "original"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-meet-3",
+                "bride-meet-3"
+              ]
             },
             {
               "id": "groom-view-groom-meet-4",
@@ -2226,7 +2232,10 @@
                   "assignmentBasis": "original"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-first-1",
+                "bride-first-1"
+              ]
             }
           ],
           "aliases": [
@@ -3918,7 +3927,10 @@
                   "assignmentBasis": "original"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-meet-1",
+                "bride-meet-1"
+              ]
             },
             {
               "id": "bride-view-groom-meet-3",
@@ -3966,7 +3978,10 @@
                   "assignmentBasis": "original"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-meet-3",
+                "bride-meet-3"
+              ]
             },
             {
               "id": "bride-view-groom-meet-4",
@@ -4226,7 +4241,10 @@
                   "assignmentBasis": "original"
                 }
               ],
-              "aliases": []
+              "aliases": [
+                "groom-first-1",
+                "bride-first-1"
+              ]
             }
           ],
           "aliases": [
@@ -4322,66 +4340,6 @@
           "title": "接亲·女方家",
           "note": "",
           "modules": [
-            {
-              "id": "groom-meet-1",
-              "title": "挤门镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-17",
-                  "role": "groom",
-                  "n": 17,
-                  "title": "挤门镜头",
-                  "spec": "1主一侧 · 不断机",
-                  "tip": ""
-                },
-                {
-                  "id": "bride-18",
-                  "role": "bride",
-                  "n": 18,
-                  "title": "挤门镜头",
-                  "spec": "3组 · 共4-7个镜头",
-                  "tip": "本环节原文未附参考图"
-                }
-              ],
-              "tasks": [],
-              "shots": [],
-              "aliases": [
-                "bride-meet-1"
-              ],
-              "canonicalSceneId": "groom-meet-1",
-              "sharedDirectory": true
-            },
-            {
-              "id": "groom-meet-3",
-              "title": "游戏镜头",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-19",
-                  "role": "groom",
-                  "n": 19,
-                  "title": "游戏镜头",
-                  "spec": "1主2侧 · 主机位与新郎新娘正反打不断机",
-                  "tip": ""
-                },
-                {
-                  "id": "bride-19",
-                  "role": "bride",
-                  "n": 19,
-                  "title": "游戏镜头",
-                  "spec": "数量不限 · 中景",
-                  "tip": "数量不限，但别漏了新娘这一侧的反应"
-                }
-              ],
-              "tasks": [],
-              "shots": [],
-              "aliases": [
-                "bride-meet-3"
-              ],
-              "canonicalSceneId": "groom-meet-3",
-              "sharedDirectory": true
-            },
             {
               "id": "groom-meet-4",
               "title": "献花、亲吻",
@@ -4596,46 +4554,6 @@
           ],
           "aliases": [
             "bride-meet"
-          ]
-        },
-        {
-          "id": "groom-return",
-          "title": "返程·男方家",
-          "note": "First Look（机动环节）：按当天实际安排插入流程，不要求固定发生时间。",
-          "modules": [
-            {
-              "id": "groom-first-1",
-              "title": "有无 first look",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-28",
-                  "role": "groom",
-                  "n": 28,
-                  "title": "有无 first look",
-                  "spec": "3-4个机位 · 不断机",
-                  "tip": ""
-                },
-                {
-                  "id": "bride-23",
-                  "role": "bride",
-                  "n": 23,
-                  "title": "有无 first look",
-                  "spec": "特写 + 中景跟随",
-                  "tip": "原文写明拍新娘这一侧的反应，别只盯着新郎"
-                }
-              ],
-              "tasks": [],
-              "shots": [],
-              "aliases": [
-                "bride-first-1"
-              ],
-              "canonicalSceneId": "groom-first-1",
-              "sharedDirectory": true
-            }
-          ],
-          "aliases": [
-            "bride-return"
           ]
         },
         {
@@ -5157,12 +5075,148 @@
   "cardsVersion": 1,
   "directoryVersion": 1,
   "migrationReport": {
-    "from": 6,
+    "from": 7,
     "counts": {
       "retained": 270,
-      "moved": 43,
+      "moved": 0,
       "custom": 0
     },
-    "preserved": []
-  }
+    "preserved": [],
+    "removedEmptyShared": [
+      {
+        "stage": "接亲·女方家",
+        "title": "挤门镜头"
+      },
+      {
+        "stage": "接亲·女方家",
+        "title": "游戏镜头"
+      },
+      {
+        "stage": "返程·男方家",
+        "title": "有无 first look"
+      }
+    ]
+  },
+  "hiddenSharedDirectories": [
+    {
+      "stage": {
+        "id": "groom-meet",
+        "title": "接亲·女方家",
+        "note": "",
+        "aliases": [
+          "bride-meet"
+        ]
+      },
+      "module": {
+        "id": "groom-meet-1",
+        "title": "挤门镜头",
+        "note": "",
+        "sources": [
+          {
+            "id": "groom-17",
+            "role": "groom",
+            "n": 17,
+            "title": "挤门镜头",
+            "spec": "1主一侧 · 不断机",
+            "tip": ""
+          },
+          {
+            "id": "bride-18",
+            "role": "bride",
+            "n": 18,
+            "title": "挤门镜头",
+            "spec": "3组 · 共4-7个镜头",
+            "tip": "本环节原文未附参考图"
+          }
+        ],
+        "tasks": [],
+        "shots": [],
+        "aliases": [
+          "bride-meet-1"
+        ],
+        "canonicalSceneId": "groom-meet-1",
+        "sharedDirectory": true
+      }
+    },
+    {
+      "stage": {
+        "id": "groom-meet",
+        "title": "接亲·女方家",
+        "note": "",
+        "aliases": [
+          "bride-meet"
+        ]
+      },
+      "module": {
+        "id": "groom-meet-3",
+        "title": "游戏镜头",
+        "note": "",
+        "sources": [
+          {
+            "id": "groom-19",
+            "role": "groom",
+            "n": 19,
+            "title": "游戏镜头",
+            "spec": "1主2侧 · 主机位与新郎新娘正反打不断机",
+            "tip": ""
+          },
+          {
+            "id": "bride-19",
+            "role": "bride",
+            "n": 19,
+            "title": "游戏镜头",
+            "spec": "数量不限 · 中景",
+            "tip": "数量不限，但别漏了新娘这一侧的反应"
+          }
+        ],
+        "tasks": [],
+        "shots": [],
+        "aliases": [
+          "bride-meet-3"
+        ],
+        "canonicalSceneId": "groom-meet-3",
+        "sharedDirectory": true
+      }
+    },
+    {
+      "stage": {
+        "id": "groom-return",
+        "title": "返程·男方家",
+        "note": "First Look（机动环节）：按当天实际安排插入流程，不要求固定发生时间。",
+        "aliases": [
+          "bride-return"
+        ]
+      },
+      "module": {
+        "id": "groom-first-1",
+        "title": "有无 first look",
+        "note": "",
+        "sources": [
+          {
+            "id": "groom-28",
+            "role": "groom",
+            "n": 28,
+            "title": "有无 first look",
+            "spec": "3-4个机位 · 不断机",
+            "tip": ""
+          },
+          {
+            "id": "bride-23",
+            "role": "bride",
+            "n": 23,
+            "title": "有无 first look",
+            "spec": "特写 + 中景跟随",
+            "tip": "原文写明拍新娘这一侧的反应，别只盯着新郎"
+          }
+        ],
+        "tasks": [],
+        "shots": [],
+        "aliases": [
+          "bride-first-1"
+        ],
+        "canonicalSceneId": "groom-first-1",
+        "sharedDirectory": true
+      }
+    }
+  ]
 }
