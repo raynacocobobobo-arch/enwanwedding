@@ -23,10 +23,10 @@ jobs:
           node-version: '22'
       - name: Check guide and scripts
         run: |
-          node --check guide-v11.js
-          node --check admin-v14.js
-          node --check app-v12.js
-          node -e "const d=require('./guide.json'); if(d.roles.length!==3) process.exit(1); console.log('Guide checked')"
+          node --check guide-v15.js
+          node --check admin-v15.js
+          node --check app-v15.js
+          node -e "const d=require('./guide.json'); if(d.roles.length!==2) process.exit(1); console.log('Guide checked')"
       - name: Install browser test dependency
         run: |
           npm install --no-save --no-package-lock playwright
@@ -41,7 +41,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html admin.html guide-v11.js guide.json admin-v14.js app-v12.js style-v2.css reader-v13.css .nojekyll _site/
+          cp index.html admin.html guide-v15.js guide.json admin-v15.js app-v15.js style-v2.css reader-v13.css .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
