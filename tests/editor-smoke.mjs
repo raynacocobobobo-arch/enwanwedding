@@ -1,0 +1,55 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
+const page=await context.newPage(),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('dialog',d=>d.accept());
+const base='http://127.0.0.1:8080/';
+const check=async(label,fn)=>{await fn();console.log('PASS '+label)};
+const exists=async(sel)=>{await sel.waitFor({state:'visible'})};
+const absent=async(sel)=>{assert.equal(await sel.count(),0)};
+const stage=(id)=>page.locator('[data-stage-id="'+id+'"]');
+const save=async()=>{await page.locator('#save').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('已自动保存'))};
+const named=async(name)=>{await page.locator('#directory-name').fill(name);await page.getByRole('button',{name:'确认保存',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('目录已保存'))};
+try{
+ await page.goto(base+'admin.html');
+ await exists(page.locator('.tree-stage').first());
+ await check('current stage minus collapses and plus expands',async()=>{
+  const first=stage('groom-morning');const toggle=first.locator('.tree-toggle');
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  await toggle.click();await absent(first.locator('.tree-children'));assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  await toggle.click();await exists(first.locator('.tree-children'));assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+ });
+ await check('inactive stage plus and minus',async()=>{
+  const other=stage('groom-departure');const toggle=other.locator('.tree-toggle');
+  await toggle.click();await exists(other.locator('.tree-children'));await toggle.click();await absent(other.locator('.tree-children'));
+ });
+ await check('add named stage',async()=>{await page.getByRole('button',{name:'＋ 阶段',exact:true}).click();await named('测试阶段');await exists(page.locator('.tree-stage-head .node-title').getByText('测试阶段',{exact:false}));});
+ const custom=page.locator('.tree-stage').filter({has:page.locator('.tree-stage-head .node-title').filter({hasText:'测试阶段'})});
+ await check('rename stage',async()=>{await custom.locator('.tree-stage-head .tree-rename').click();await named('新阶段已改名');await exists(page.locator('.tree-stage-head .node-title').filter({hasText:'新阶段已改名'}));});
+ const edited=page.locator('.tree-stage').filter({has:page.locator('.tree-stage-head .node-title').filter({hasText:'新阶段已改名'})});
+ await check('add scene, rename and edit title directly',async()=>{
+   await edited.getByRole('button',{name:'＋ 新增场景',exact:true}).click();await named('测试场景');
+   await edited.locator('.tree-scene-row .tree-rename').click();await named('场景已改名');
+   await page.locator('.directory-title-row input').fill('场景直接改名');
+   await exists(edited.locator('.tree-scene-row .node-title').filter({hasText:'场景直接改名'}));await save();
+ });
+ await check('batch upload two images',async()=>{
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
+  await page.locator('.upload-zone input[type=file]').setInputFiles([{name:'参考图一.png',mimeType:'image/png',buffer:png},{name:'参考图二.png',mimeType:'image/png',buffer:png}]);
+  await page.waitForFunction(()=>document.querySelectorAll('.photo-editor').length===2);
+  await save();assert.equal(await page.locator('.photo-editor img').count(),2);
+ });
+ await check('photo order and priority',async()=>{
+  await page.locator('.photo-editor').nth(1).getByRole('button',{name:'↑ 上移',exact:true}).click();
+  assert.equal(await page.locator('.photo-editor').first().locator('.title-input').inputValue(),'参考图二');
+  await page.locator('.photo-editor').first().locator('select').selectOption('必拍');await save();
+ });
+ await check('delete photo and save',async()=>{await page.locator('.photo-editor').nth(1).getByRole('button',{name:'删除',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.photo-editor').length===1);await save()});
+ await check('reload keeps edit',async()=>{await page.reload();await exists(page.locator('.tree-stage-head .node-title').filter({hasText:'新阶段已改名'}));await page.locator('.tree-stage').filter({has:page.locator('.tree-stage-head .node-title').filter({hasText:'新阶段已改名'})}).locator('.tree-toggle').click();await page.locator('.tree-scene-row .node-title').filter({hasText:'场景直接改名'}).click();assert.equal(await page.locator('.photo-editor').count(),1);assert.equal(await page.locator('.photo-editor select').inputValue(),'必拍')});
+ await check('front end reads edited directory and uploaded photo',async()=>{const href=await page.locator('.preview-link').getAttribute('href');const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href);await exists(front.getByRole('heading',{name:'场景直接改名',exact:true}));await exists(front.locator('.shot-photo'));assert.equal(await front.locator('.shot-copy h2').textContent(),'参考图二');await front.close()});
+ await check('move scene across stage and delete it',async()=>{await page.locator('.scene-settings summary').click();await page.locator('.scene-settings select').selectOption('groom-departure');await exists(stage('groom-departure').locator('.node-title').filter({hasText:'场景直接改名'}));await page.locator('.scene-settings summary').click();await page.locator('.scene-settings').getByRole('button',{name:'删除',exact:true}).click();await absent(stage('groom-departure').locator('.node-title').filter({hasText:'场景直接改名'}));await save()});
+ await check('switch bride group and mobile collapse',async()=>{await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'女方摄影组',exact:true}).click();const first=stage('bride-morning');await exists(first.locator('.tree-children'));await first.locator('.tree-toggle').click();await absent(first.locator('.tree-children'));await first.locator('.tree-toggle').click();await exists(first.locator('.tree-children'))});
+ assert.deepEqual(errors,[]);console.log('ALL BROWSER CHECKS PASSED');
+}finally{await browser.close()}
