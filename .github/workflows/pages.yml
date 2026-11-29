@@ -24,7 +24,7 @@ jobs:
       - name: Check guide and scripts
         run: |
           node --check guide.js
-          node --check admin-v2.js
+          node --check admin-v3.js
           node --check app-v2.js
           node -e "const d=require('./guide.json'); if(d.roles.length!==2) process.exit(1); console.log('Guide checked')"
       - uses: actions/configure-pages@v5
@@ -33,7 +33,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html admin.html guide.js guide.json admin-v2.js app-v2.js style-v2.css .nojekyll _site/
+          cp index.html admin.html guide.js guide.json admin-v3.js app-v2.js style-v2.css .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
