@@ -1,0 +1,646 @@
+{
+  "version": 1,
+  "title": "恩万婚礼拍摄手册",
+  "roles": [
+    {
+      "id": "groom",
+      "title": "男方摄影组",
+      "subtitle": "纪实保障 · 新郎跟拍",
+      "stages": [
+        {
+          "id": "groom-morning",
+          "title": "男方家 · 晨间准备",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-morning-1",
+              "title": "住宅外部环境",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-2",
+              "title": "室内布置与道具",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-3",
+              "title": "新郎化妆与造型",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-4",
+              "title": "新郎换装与变装",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-5",
+              "title": "新郎单人摆拍",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-6",
+              "title": "新郎情感采访",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-7",
+              "title": "新郎与伴郎",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-morning-8",
+              "title": "家人及亲友筹备",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "groom-departure",
+          "title": "出发迎亲",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-departure-1",
+              "title": "出发仪式",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-departure-2",
+              "title": "出门与上车",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-departure-3",
+              "title": "车内跟拍",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-departure-4",
+              "title": "迎亲车队",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "groom-meet",
+          "title": "女方家 · 接亲",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-meet-1",
+              "title": "新郎抵达与堵门",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-2",
+              "title": "开门与进门",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-3",
+              "title": "接亲游戏",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-4",
+              "title": "献花与亲吻",
+              "note": "示例拍摄要求，可在后台替换。男方纪实保障，女方核心创作。",
+              "shots": [
+                {
+                  "id": "groom-meet-4-s1",
+                  "title": "献花及亲吻完整过程",
+                  "priority": "必拍",
+                  "camera": "中景 · 不断机",
+                  "note": "记录单膝跪地至接花、亲吻的完整过程。",
+                  "image": ""
+                },
+                {
+                  "id": "groom-meet-4-s2",
+                  "title": "伴郎伴娘欢呼",
+                  "priority": "选拍",
+                  "camera": "中景",
+                  "note": "确保主记录不中断后再补拍。",
+                  "image": ""
+                }
+              ]
+            },
+            {
+              "id": "groom-meet-5",
+              "title": "敬茶与改口",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-6",
+              "title": "女方家民俗仪式",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-7",
+              "title": "新娘出门前礼俗",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-8",
+              "title": "新娘出门与告别",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-meet-9",
+              "title": "新人上车",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "groom-return",
+          "title": "迎亲返程 · 男方家",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-return-1",
+              "title": "返程车队",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-return-2",
+              "title": "新人车内互动",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-return-3",
+              "title": "抵达与进门",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-return-4",
+              "title": "男方家民俗仪式",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-return-5",
+              "title": "敬茶与改口",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-return-6",
+              "title": "新人双人摆拍",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "groom-first",
+          "title": "First Look（机动环节）",
+          "note": "按当天实际安排插入流程，不要求固定发生时间。",
+          "modules": [
+            {
+              "id": "groom-first-1",
+              "title": "First Look（按实际安排）",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "groom-hotel",
+          "title": "前往酒店 · 典礼前",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-hotel-1",
+              "title": "前往酒店车队",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-hotel-2",
+              "title": "下车与进入酒店",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-hotel-3",
+              "title": "酒店建筑及环境",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-hotel-4",
+              "title": "酒店场布及道具",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-hotel-5",
+              "title": "新人候场与迎宾",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "groom-ceremony",
+          "title": "酒店 · 正式典礼",
+          "note": "",
+          "modules": [
+            {
+              "id": "groom-ceremony-1",
+              "title": "典礼全程记录",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-ceremony-2",
+              "title": "新人入场",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-ceremony-3",
+              "title": "誓词与交换戒指",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-ceremony-4",
+              "title": "父母及亲友反应",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-ceremony-5",
+              "title": "典礼结束与退场",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "groom-ceremony-6",
+              "title": "家族及亲友合影",
+              "note": "",
+              "shots": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bride",
+      "title": "女方摄影组",
+      "subtitle": "核心创作 · 新娘跟拍",
+      "stages": [
+        {
+          "id": "bride-morning",
+          "title": "女方家 · 晨间准备",
+          "note": "",
+          "modules": [
+            {
+              "id": "bride-morning-1",
+              "title": "住宅外部环境",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-2",
+              "title": "室内布置与道具",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-3",
+              "title": "新娘晨袍化妆",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-4",
+              "title": "新娘情感采访",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-5",
+              "title": "新娘晨袍单人摆拍",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-6",
+              "title": "晨袍伴娘合拍",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-7",
+              "title": "晨袍阶段父母互动",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-8",
+              "title": "秀禾换装与变装",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-9",
+              "title": "秀禾单人摆拍",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-10",
+              "title": "秀禾伴娘合拍",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-11",
+              "title": "秀禾阶段父母互动",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-morning-12",
+              "title": "家人及亲友筹备",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "bride-waiting",
+          "title": "等待接亲",
+          "note": "",
+          "modules": [
+            {
+              "id": "bride-waiting-1",
+              "title": "伴娘堵门准备",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-waiting-2",
+              "title": "新娘等待迎亲",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-waiting-3",
+              "title": "接亲道具与现场准备",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "bride-meet",
+          "title": "女方家 · 接亲",
+          "note": "",
+          "modules": [
+            {
+              "id": "bride-meet-1",
+              "title": "新郎抵达与堵门",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-2",
+              "title": "开门与进门",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-3",
+              "title": "接亲游戏",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-4",
+              "title": "献花与亲吻",
+              "note": "示例拍摄要求，可在后台替换。男方纪实保障，女方核心创作。",
+              "shots": [
+                {
+                  "id": "bride-meet-4-s1",
+                  "title": "新娘接花反应",
+                  "priority": "必拍",
+                  "camera": "中近景 · 情绪",
+                  "note": "保留接花前后的情绪变化，避开记录机位。",
+                  "image": ""
+                },
+                {
+                  "id": "bride-meet-4-s2",
+                  "title": "新人亲吻核心画面",
+                  "priority": "必拍",
+                  "camera": "双人中近景",
+                  "note": "与记录机位形成不同角度。",
+                  "image": ""
+                },
+                {
+                  "id": "bride-meet-4-s3",
+                  "title": "手捧花与手部细节",
+                  "priority": "选拍",
+                  "camera": "特写",
+                  "note": "在不干扰仪式的情况下补拍。",
+                  "image": ""
+                }
+              ]
+            },
+            {
+              "id": "bride-meet-5",
+              "title": "敬茶与改口",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-6",
+              "title": "女方家民俗仪式",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-7",
+              "title": "新娘出门前礼俗",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-8",
+              "title": "新娘出门与告别",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-meet-9",
+              "title": "新人上车",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "bride-return",
+          "title": "迎亲返程 · 男方家",
+          "note": "",
+          "modules": [
+            {
+              "id": "bride-return-1",
+              "title": "返程车队",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-return-2",
+              "title": "新人车内互动",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-return-3",
+              "title": "抵达与进门",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-return-4",
+              "title": "男方家民俗仪式",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-return-5",
+              "title": "敬茶与改口",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-return-6",
+              "title": "新人双人摆拍",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "bride-first",
+          "title": "First Look（机动环节）",
+          "note": "按当天实际安排插入流程，不要求固定发生时间。",
+          "modules": [
+            {
+              "id": "bride-first-1",
+              "title": "First Look（按实际安排）",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "bride-hotel",
+          "title": "前往酒店 · 典礼前",
+          "note": "",
+          "modules": [
+            {
+              "id": "bride-hotel-1",
+              "title": "前往酒店车队",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-hotel-2",
+              "title": "下车与进入酒店",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-hotel-3",
+              "title": "酒店建筑及环境",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-hotel-4",
+              "title": "酒店场布及道具",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-hotel-5",
+              "title": "新人候场与迎宾",
+              "note": "",
+              "shots": []
+            }
+          ]
+        },
+        {
+          "id": "bride-ceremony",
+          "title": "酒店 · 正式典礼",
+          "note": "",
+          "modules": [
+            {
+              "id": "bride-ceremony-1",
+              "title": "典礼全程记录",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-ceremony-2",
+              "title": "新人入场",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-ceremony-3",
+              "title": "誓词与交换戒指",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-ceremony-4",
+              "title": "父母及亲友反应",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-ceremony-5",
+              "title": "典礼结束与退场",
+              "note": "",
+              "shots": []
+            },
+            {
+              "id": "bride-ceremony-6",
+              "title": "家族及亲友合影",
+              "note": "",
+              "shots": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

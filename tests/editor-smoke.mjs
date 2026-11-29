@@ -51,5 +51,25 @@ try{
  await check('front end reads edited directory and uploaded photo',async()=>{const href=await page.locator('.preview-link').getAttribute('href');const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href);await exists(front.getByRole('heading',{name:'场景直接改名',exact:true}));await exists(front.locator('.shot-photo'));assert.equal(await front.locator('.shot-copy h2').textContent(),'参考图二');await front.close()});
  await check('move scene across stage and delete it',async()=>{await page.locator('.scene-settings summary').click();await page.locator('.scene-settings select').selectOption('groom-departure');await exists(stage('groom-departure').locator('.node-title').filter({hasText:'场景直接改名'}));await page.locator('.scene-settings summary').click();await page.locator('.scene-settings').getByRole('button',{name:'删除',exact:true}).click();await absent(stage('groom-departure').locator('.node-title').filter({hasText:'场景直接改名'}));await save()});
  await check('switch bride group and mobile collapse',async()=>{await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'女方摄影组',exact:true}).click();const first=stage('bride-morning');await exists(first.locator('.tree-children'));await first.locator('.tree-toggle').click();await absent(first.locator('.tree-children'));await first.locator('.tree-toggle').click();await exists(first.locator('.tree-children'))});
+ await check('one shared directory serves both roles; assignment works',async()=>{
+ await page.setViewportSize({width:1280,height:900});await page.getByRole('button',{name:'共同拍摄',exact:true}).click();
+ assert.equal(await page.locator('.tree-stage').count(),5);
+ const meet=stage('groom-meet');await exists(meet.locator('.tree-children'));
+ await meet.locator('.tree-scene-row .node-title').filter({hasText:'献花与亲吻'}).click();
+ assert.equal(await page.locator('.photo-editor').count(),5);
+ const shared=page.locator('.photo-editor').first();assert.equal(await shared.locator('.assignment-select').inputValue(),'groom');
+ await meet.getByRole('button',{name:'＋ 新增场景',exact:true}).click();await named('共用测试场景');
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jD1sAAAAASUVORK5CYII=','base64');
+ await page.locator('.upload-zone input[type=file]').setInputFiles([{name:'共享照片.png',mimeType:'image/png',buffer:png}]);
+ await page.waitForFunction(()=>document.querySelectorAll('.photo-editor').length===1);assert.equal(await page.locator('.assignment-select').inputValue(),'both');await save();
+ const href=await page.locator('.preview-link').getAttribute('href');
+ for(const role of ['groom','bride']){const front=await context.newPage();front.on('pageerror',e=>errors.push(e.message));await front.goto(base+href.replace('#groom/','#'+role+'/'));await exists(front.getByRole('heading',{name:'共用测试场景',exact:true}));await exists(front.locator('.shot-photo'));await front.close()}
+ await page.locator('.assignment-select').selectOption('bride');await save();
+ for(const role of ['groom','bride']){const front=await context.newPage();await front.goto(base+href.replace('#groom/','#'+role+'/'));await exists(front.getByRole('heading',{name:'共用测试场景',exact:true}));if(role==='bride')await exists(front.locator('.shot-photo'));else assert.equal(await front.locator('.shot-photo').count(),0);await front.close()}
+ });
+ await check('legacy draft migration preserves custom names and photos',async()=>{
+ const legacy=await (await fetch(base+'tests/legacy-guide-v1.json')).json();const gm=legacy.roles[0].stages[2].modules[3],bm=legacy.roles[1].stages[2].modules[3];gm.title='自定义献花';bm.shots.push({id:'old-photo',title:'旧图片',priority:'选拍',image:'assets/old.png',note:'',camera:''});
+ const actual=await page.evaluate(v=>Guide.validate(v),legacy);assert.equal(actual.version,2);assert.equal(actual.roles[2].stages[0].modules.find(x=>x.id===gm.id).title,'自定义献花');assert.ok(actual.roles[2].stages[0].modules.flatMap(x=>x.shots).some(x=>x.id==='old-photo'&&x.image==='assets/old.png'&&x.assignment==='bride'));
+ });
  assert.deepEqual(errors,[]);console.log('ALL BROWSER CHECKS PASSED');
 }finally{await browser.close()}
