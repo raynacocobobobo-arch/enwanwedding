@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 198,
+  "reviewed": 218,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -5792,7 +5792,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "五人坐在喜床上互看横幅",
+      "technique": "中景 · 正面 · 新娘居中 · 固定",
+      "direction": "“举好横幅，先互相看看，再一起看镜头笑。”",
+      "shotGroupId": "shot-199",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "200",
@@ -5814,7 +5821,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一机位及人物，集体转向镜头",
+      "technique": "中景 · 正面 · 新娘居中 · 固定",
+      "direction": "“举好横幅，先互相看看，再一起看镜头笑。”",
+      "shotGroupId": "shot-199",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "201",
@@ -5836,7 +5850,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女子抱戴红帽的猫",
+      "technique": "近景 · 正面 · 人宠贴近 · 固定",
+      "direction": "抱稳宠物，靠近它的脸，自然微笑。",
+      "shotGroupId": "shot-201",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "202",
@@ -5858,7 +5879,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "猫爪与人手相触",
+      "technique": "特写 · 侧面 · 手与猫爪居中 · 固定",
+      "direction": "轻轻伸手与宠物碰爪，不强迫。",
+      "shotGroupId": "shot-202",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "203",
@@ -5880,7 +5908,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女性受访者半身，工作室背景",
+      "technique": "中景 · 侧前方 · 视线留白 · 固定",
+      "direction": "“讲讲你们相识的过程，最难忘的事和未来的期待。”",
+      "shotGroupId": "shot-203",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "204",
@@ -5902,7 +5937,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同受访者较紧景别侧脸",
+      "technique": "近景 · 侧前方 · 面部居右 · 固定",
+      "direction": "自然倾听，保留停顿、眼神和同期声。",
+      "shotGroupId": "shot-204",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "205",
@@ -5924,7 +5966,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "伴娘持彩色布料与纸张讨论",
+      "technique": "中景 · 正面 · 多人横向构图 · 固定",
+      "direction": "记录伴娘分发道具、讨论游戏的过程。",
+      "shotGroupId": "shot-205",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "206",
@@ -5946,7 +5995,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女子持红卡片笑，左侧人物前景",
+      "technique": "中近景 · 正面 · 人物偏右 · 固定",
+      "direction": "“把红包举起来，给镜头看看。”",
+      "shotGroupId": "shot-206",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "207",
@@ -5968,7 +6024,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "男子抬手调整红色墙饰",
+      "technique": "中景 · 侧面 · 喜字虚化前景 · 固定",
+      "direction": "记录父亲整理墙面装饰的动作。",
+      "shotGroupId": "shot-207",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "208",
@@ -5990,7 +6053,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女子俯身整理桌上果品",
+      "technique": "中景 · 侧前方 · 果盘作前景 · 固定",
+      "direction": "保持原有准备节奏，拍摆放水果的动作。",
+      "shotGroupId": "shot-208",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "209",
@@ -6012,7 +6082,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "四名男子坐沙发聊天，前方果盘",
+      "technique": "中全景 · 正面 · 喜字背景、果盘前景 · 固定",
+      "direction": "自然记录亲友交谈和笑容。",
+      "shotGroupId": "shot-209",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "210",
@@ -6034,7 +6111,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "三位女性围谈，中间人物微笑",
+      "technique": "中景 · 越肩 · 双侧人物框景 · 固定",
+      "direction": "抓住见面招呼、笑容与手势。",
+      "shotGroupId": "shot-210",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "211",
@@ -6056,7 +6140,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "手贴圆形喜字窗花",
+      "technique": "特写 · 侧面 · 喜字与双手 · 固定",
+      "direction": "“把喜字贴平，手沿边缘慢慢抚一圈。”",
+      "shotGroupId": "shot-211",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "212",
@@ -6078,7 +6169,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣女子站于窗前贴窗花",
+      "technique": "中景 · 背面 · 窗框与虚化前景 · 固定",
+      "direction": "完整拍下贴窗花的动作。",
+      "shotGroupId": "shot-212",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "213",
@@ -6100,7 +6198,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女子持圆形喜字从门口走出",
+      "technique": "中景至中近景 · 正面转侧面 · 门框与墙面 · 跟拍",
+      "direction": "拿着喜字走进房间，再贴到墙上。",
+      "shotGroupId": "shot-213",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "214",
@@ -6122,7 +6227,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一女子在墙上抚平喜字",
+      "technique": "中景至中近景 · 正面转侧面 · 门框与墙面 · 跟拍",
+      "direction": "拿着喜字走进房间，再贴到墙上。",
+      "shotGroupId": "shot-213",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "215",
@@ -6144,7 +6256,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "门外观察两位家人整理红色婚床",
+      "technique": "中全景 · 门口斜侧 · 门框前景 · 固定",
+      "direction": "记录家人铺平喜被、摆放喜庆物品。",
+      "shotGroupId": "shot-215",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "216",
@@ -6166,7 +6285,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣新娘身侧母亲整理袖口，父亲站后方",
+      "technique": "中景 · 侧前方 · 新娘居中、父母分列 · 固定",
+      "direction": "请父母自然帮女儿整理衣服，保留互动。",
+      "shotGroupId": "shot-216",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "217",
@@ -6188,7 +6314,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "母亲和红衣新娘相对，双手整理领口",
+      "technique": "中景 · 侧面 · 母女相对 · 固定",
+      "direction": "“帮女儿把领口整理好，看看她。”",
+      "shotGroupId": "shot-217",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "218",
@@ -6210,7 +6343,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一母亲面部近景，手仍伸向新娘",
+      "technique": "近景 · 侧前方 · 面部居中 · 固定",
+      "direction": "不打断整理动作，捕捉母亲的表情。",
+      "shotGroupId": "shot-218",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "219",
@@ -8859,11 +8999,11 @@
       "status": "pending"
     }
   ],
-  "next": "199",
+  "next": "219",
   "checkpoint": {
-    "last": "198",
-    "next": "199",
-    "notes": "179–198共20张；凤凰团扇、宠物群像、姐妹互动、堵门及自拍合组。"
+    "last": "218",
+    "next": "219",
+    "notes": "199–218共20张；姐妹横幅、母亲布置喜字合组。219已预览，母女拥抱另设镜头。"
   },
   "shotGroups": [
     {
@@ -11663,8 +11803,308 @@
         }
       ],
       "taskId": "8e00ab49-2679-40eb-9773-727c8e44582a"
+    },
+    {
+      "id": "shot-199",
+      "type": "continuous",
+      "title": "姐妹举祝福横幅",
+      "technique": "中景 · 正面 · 新娘居中 · 固定",
+      "direction": "“举好横幅，先互相看看，再一起看镜头笑。”",
+      "frames": [
+        {
+          "imageId": "199",
+          "path": "assets/e33a793d-f5d7-421c-9a7c-c578f2627ed9.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "200",
+          "path": "assets/cd94f13a-2fc2-41b3-9804-e54b6787a038.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "b63d5795-2bba-4fd5-b6c3-62be915a3186"
+    },
+    {
+      "id": "shot-201",
+      "type": "single",
+      "title": "新娘抱宠物",
+      "technique": "近景 · 正面 · 人宠贴近 · 固定",
+      "direction": "抱稳宠物，靠近它的脸，自然微笑。",
+      "frames": [
+        {
+          "imageId": "201",
+          "path": "assets/87feb811-ed19-412d-8c40-4f43a395e439.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "81a79a6a-f6ba-42ae-858a-2472bf169f45"
+    },
+    {
+      "id": "shot-202",
+      "type": "single",
+      "title": "宠物击掌",
+      "technique": "特写 · 侧面 · 手与猫爪居中 · 固定",
+      "direction": "轻轻伸手与宠物碰爪，不强迫。",
+      "frames": [
+        {
+          "imageId": "202",
+          "path": "assets/eef32ca7-4215-42c3-9114-04755f4094fd.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "81a79a6a-f6ba-42ae-858a-2472bf169f45"
+    },
+    {
+      "id": "shot-203",
+      "type": "single",
+      "title": "新娘采访主机位",
+      "technique": "中景 · 侧前方 · 视线留白 · 固定",
+      "direction": "“讲讲你们相识的过程，最难忘的事和未来的期待。”",
+      "frames": [
+        {
+          "imageId": "203",
+          "path": "assets/f41bfe6c-d3af-47fe-9a0c-e13069a01361.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-13-1"
+    },
+    {
+      "id": "shot-204",
+      "type": "single",
+      "title": "采访情绪特写",
+      "technique": "近景 · 侧前方 · 面部居右 · 固定",
+      "direction": "自然倾听，保留停顿、眼神和同期声。",
+      "frames": [
+        {
+          "imageId": "204",
+          "path": "assets/0606fe65-d263-40fb-b159-b3a86fdf5899.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-13-4"
+    },
+    {
+      "id": "shot-205",
+      "type": "single",
+      "title": "伴娘准备游戏道具",
+      "technique": "中景 · 正面 · 多人横向构图 · 固定",
+      "direction": "记录伴娘分发道具、讨论游戏的过程。",
+      "frames": [
+        {
+          "imageId": "205",
+          "path": "assets/4dd509e5-8ec6-46b4-9194-66c39a1dec58.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-14-2"
+    },
+    {
+      "id": "shot-206",
+      "type": "single",
+      "title": "伴娘展示红包",
+      "technique": "中近景 · 正面 · 人物偏右 · 固定",
+      "direction": "“把红包举起来，给镜头看看。”",
+      "frames": [
+        {
+          "imageId": "206",
+          "path": "assets/68d50b4c-36fa-48f6-9f94-6fb807b5782b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-14-2"
+    },
+    {
+      "id": "shot-207",
+      "type": "single",
+      "title": "父亲布置婚房",
+      "technique": "中景 · 侧面 · 喜字虚化前景 · 固定",
+      "direction": "记录父亲整理墙面装饰的动作。",
+      "frames": [
+        {
+          "imageId": "207",
+          "path": "assets/7ebd5f17-d1d0-419e-9b2b-ec72e5f1cca6.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-1"
+    },
+    {
+      "id": "shot-208",
+      "type": "single",
+      "title": "家人摆放果盘",
+      "technique": "中景 · 侧前方 · 果盘作前景 · 固定",
+      "direction": "保持原有准备节奏，拍摆放水果的动作。",
+      "frames": [
+        {
+          "imageId": "208",
+          "path": "assets/546a8c42-487b-4b97-a3c8-46397aa0d49b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-1"
+    },
+    {
+      "id": "shot-209",
+      "type": "single",
+      "title": "亲友围坐聊天",
+      "technique": "中全景 · 正面 · 喜字背景、果盘前景 · 固定",
+      "direction": "自然记录亲友交谈和笑容。",
+      "frames": [
+        {
+          "imageId": "209",
+          "path": "assets/be3d4188-e7f1-49fc-9414-38cec28b1c71.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-2"
+    },
+    {
+      "id": "shot-210",
+      "type": "single",
+      "title": "亲友见面寒暄",
+      "technique": "中景 · 越肩 · 双侧人物框景 · 固定",
+      "direction": "抓住见面招呼、笑容与手势。",
+      "frames": [
+        {
+          "imageId": "210",
+          "path": "assets/09ad876b-426a-46fb-9b7f-c7a3c7da8043.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-2"
+    },
+    {
+      "id": "shot-211",
+      "type": "single",
+      "title": "贴窗花手部",
+      "technique": "特写 · 侧面 · 喜字与双手 · 固定",
+      "direction": "“把喜字贴平，手沿边缘慢慢抚一圈。”",
+      "frames": [
+        {
+          "imageId": "211",
+          "path": "assets/202c5035-0574-49b7-8e1f-154a486e3ea3.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-3"
+    },
+    {
+      "id": "shot-212",
+      "type": "single",
+      "title": "家人贴窗花背影",
+      "technique": "中景 · 背面 · 窗框与虚化前景 · 固定",
+      "direction": "完整拍下贴窗花的动作。",
+      "frames": [
+        {
+          "imageId": "212",
+          "path": "assets/f5a5b7aa-1f20-450b-9499-b88ed2605482.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-3"
+    },
+    {
+      "id": "shot-213",
+      "type": "continuous",
+      "title": "母亲布置喜字",
+      "technique": "中景至中近景 · 正面转侧面 · 门框与墙面 · 跟拍",
+      "direction": "拿着喜字走进房间，再贴到墙上。",
+      "frames": [
+        {
+          "imageId": "213",
+          "path": "assets/a637d160-e0ca-42b6-abe8-3af0e639db43.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "214",
+          "path": "assets/c5823d77-b5e7-4cdd-a5c2-ae9cd9b94e82.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-15-3"
+    },
+    {
+      "id": "shot-215",
+      "type": "single",
+      "title": "整理婚床",
+      "technique": "中全景 · 门口斜侧 · 门框前景 · 固定",
+      "direction": "记录家人铺平喜被、摆放喜庆物品。",
+      "frames": [
+        {
+          "imageId": "215",
+          "path": "assets/c0cbcb16-6073-493e-8811-9d216d6f633f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-15-4"
+    },
+    {
+      "id": "shot-216",
+      "type": "single",
+      "title": "父母整理新娘礼服",
+      "technique": "中景 · 侧前方 · 新娘居中、父母分列 · 固定",
+      "direction": "请父母自然帮女儿整理衣服，保留互动。",
+      "frames": [
+        {
+          "imageId": "216",
+          "path": "assets/327f0c14-2ac3-46af-8fa5-15ae554b0230.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-3"
+    },
+    {
+      "id": "shot-217",
+      "type": "single",
+      "title": "母亲整理新娘衣领",
+      "technique": "中景 · 侧面 · 母女相对 · 固定",
+      "direction": "“帮女儿把领口整理好，看看她。”",
+      "frames": [
+        {
+          "imageId": "217",
+          "path": "assets/e65ead20-ca9a-4891-a9d8-c87dd0adc2b6.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-3"
+    },
+    {
+      "id": "shot-218",
+      "type": "single",
+      "title": "母亲神情",
+      "technique": "近景 · 侧前方 · 面部居中 · 固定",
+      "direction": "不打断整理动作，捕捉母亲的表情。",
+      "frames": [
+        {
+          "imageId": "218",
+          "path": "assets/9cf1e97b-4529-4911-833e-bdac879a84ac.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-3"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 161
+  "displayShotCount": 179
 }
