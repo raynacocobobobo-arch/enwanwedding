@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 298,
+  "reviewed": 318,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -8697,7 +8697,7 @@
       "direction": "先拍门饰，随后记录门被打开。",
       "shotGroupId": "shot-298",
       "frameOrder": 1,
-      "frameCount": 1,
+      "frameCount": 2,
       "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
@@ -8720,7 +8720,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "福字门饰随深色门开启，右侧露出室内人物",
+      "technique": "近景 · 正面 · 福字居中至门侧 · 固定",
+      "direction": "先拍福字，再自然开门露出迎接者。",
+      "shotGroupId": "shot-298",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "300",
@@ -8742,7 +8749,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "背向镜头的红衣新娘在红伞下向楼门移动，两侧亲友放礼花",
+      "technique": "全景 · 背面 · 门口居中、亲友两侧 · 跟拍",
+      "direction": "从后方跟随新人进门，保留礼花与门口关系。",
+      "shotGroupId": "shot-300",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "301",
@@ -8764,7 +8778,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎背红衣新娘向镜头走来，红伞与礼花在上方",
+      "technique": "全景 · 正面 · 新人居中、亲友夹道 · 后退跟拍",
+      "direction": "保持安全距离，新郎稳步前行，亲友朝上放礼花。",
+      "shotGroupId": "shot-301",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "302",
@@ -8786,7 +8807,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红伞下中式礼服新人并肩站立，亲友和礼花在两侧",
+      "technique": "中全景 · 正面 · 新人居中、礼花前后层次 · 固定",
+      "direction": "新人并肩缓步前行，亲友从两侧安全朝上放礼花。",
+      "shotGroupId": "shot-302",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "303",
@@ -8808,7 +8836,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱新娘在西装新郎身后用手指戳脸，新郎噘嘴；白色花艺背景",
+      "technique": "中近景 · 正面 · 双人前后叠置 · 固定",
+      "direction": "“从后面轻轻戳他的脸，两人做个俏皮表情。”",
+      "shotGroupId": "shot-303",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "304",
@@ -8830,7 +8865,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "中式礼服新人侧脸靠近，额头相抵，画面主体失焦",
+      "technique": "特写 · 斜侧 · 双人脸部紧凑 · 固定",
+      "direction": "“额头轻轻碰在一起，闭眼微笑。”现场对准近侧眼睛。",
+      "shotGroupId": "shot-304",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "305",
@@ -8852,7 +8894,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人并肩坐在红色婚床前，牵手面向镜头",
+      "technique": "中景 · 正面 · 双人居中、床头背景 · 固定",
+      "direction": "“并肩坐好，牵手看镜头微笑。”",
+      "shotGroupId": "shot-305",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "306",
@@ -8874,7 +8923,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "橙色刺绣衣襟、玉镯与黑衣新郎托住新娘的手",
+      "technique": "特写 · 斜俯 · 手部偏右、服饰填充 · 固定",
+      "direction": "“轻轻托住她的手，露出手镯和衣服细节。”",
+      "shotGroupId": "shot-306",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "307",
@@ -8896,7 +8952,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑金色宴会厅，水晶吊灯、花艺、镜面通道与舞台对称",
+      "technique": "大全景 · 正面 · 中轴对称、通道引导线 · 缓慢推进",
+      "direction": "宾客入场前从通道中轴拍完整场布，保留吊灯及舞台。",
+      "shotGroupId": "shot-307",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "308",
@@ -8918,7 +8981,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "暖色花艺、金色垂幔及近处灯具形成纵深",
+      "technique": "中近景 · 斜侧 · 灯具前景、花艺层次 · 横移",
+      "direction": "沿花艺缓慢横移，保留灯具前景与花材细节。",
+      "shotGroupId": "shot-308",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "309",
@@ -8940,7 +9010,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "暖金色水晶吊灯、斜垂幕布及底部花艺",
+      "technique": "近景 · 斜侧 · 垂幔对角线、灯具层次 · 缓慢横移",
+      "direction": "控制高光，拍清灯具轮廓与布幔质感。",
+      "shotGroupId": "shot-309",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "310",
@@ -8962,7 +9039,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "电竞商业活动红黑海报近幅，车把作为前景；非婚礼迎宾牌",
+      "technique": "近景至中景 · 正面 · 标牌居中、前景层次 · 缓慢拉远",
+      "direction": "用婚礼实际迎宾牌替代画面中的商业海报，从文字细节拉出整体环境。",
+      "shotGroupId": "shot-310",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "311",
@@ -8984,7 +9068,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一红黑电竞海报较宽画幅，露出两侧展区及前景车辆；非婚礼迎宾牌",
+      "technique": "中景 · 正面 · 标牌居中、环境前景 · 缓慢拉远",
+      "direction": "用实际迎宾牌拍出完整牌面与周边场布。",
+      "shotGroupId": "shot-310",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "312",
@@ -9006,7 +9097,14 @@
           "camera": "全景"
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎持话筒及誓词卡，新娘侧身面对他，舞台花艺与双人全身关系",
+      "technique": "全景 · 正面 · 双人分居两侧、花艺居中 · 固定不断机",
+      "direction": "主机位全程记录誓词，不切断仪式及同期声。",
+      "shotGroupId": "shot-312",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "313",
@@ -9028,7 +9126,14 @@
           "camera": "全景"
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一婚礼誓词场景的较近双人构图，新郎持话筒读卡，新娘背侧",
+      "technique": "中景 · 斜侧 · 双人分居两侧、花艺背景 · 固定",
+      "direction": "辅助机位保留朗读及新娘反应；主机位继续不断机。",
+      "shotGroupId": "shot-313",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "314",
@@ -9050,7 +9155,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱新娘持誓词及话筒、手掩嘴，新郎背影占右侧",
+      "technique": "中近景 · 越肩 · 新郎背影前景、新娘为焦点 · 固定",
+      "direction": "保留新娘朗读停顿、表情及自然反应，不打断仪式。",
+      "shotGroupId": "shot-314",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "315",
@@ -9072,7 +9184,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "宾客席多人手持婚礼卡片，前排儿童举卡与成人互动",
+      "technique": "中景 · 正面偏侧 · 前后排层次 · 固定",
+      "direction": "观察宾客席，抓拍举卡、笑容与自然互动。",
+      "shotGroupId": "shot-315",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "316",
@@ -9094,7 +9213,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "室内接亲场景，新郎读纸条，伴郎伴娘围在两侧；非典礼宾客席",
+      "technique": "中景 · 正面 · 多人横向层次 · 固定",
+      "direction": "作为多人反应构图参考；典礼时拍宾客的笑容、鼓掌及交流。",
+      "shotGroupId": "shot-316",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "317",
@@ -9116,7 +9242,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "浅色西装新郎持麦克风读誓词，新娘背影及白花在左侧",
+      "technique": "中近景 · 越肩 · 新娘背影前景、新郎为焦点 · 固定",
+      "direction": "保留新郎朗读、抬眼与停顿，避免遮挡面部。",
+      "shotGroupId": "shot-317",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "318",
@@ -9138,7 +9271,14 @@
           "camera": "中景或中近景"
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱新娘挽蓝衣长辈从宴会厅门口走来，通道两侧花艺",
+      "technique": "全景 · 正面 · 双人居中、花艺夹道 · 后退跟拍",
+      "direction": "提前占好通道侧边机位，记录父女入场，勿挡主机位。",
+      "shotGroupId": "shot-318",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "319",
@@ -9559,11 +9699,11 @@
       "status": "pending"
     }
   ],
-  "next": "299",
+  "next": "319",
   "checkpoint": {
-    "last": "298",
-    "next": "299",
-    "notes": "279–298共20张完成；298与299为门饰开门连续幅，下一批合组；各车内外独立机位分别展示。"
+    "last": "318",
+    "next": "319",
+    "notes": "299–318逐张视觉及SHA核验完成；298–299合并，310–311为非婚礼商业海报构图参考，316为接亲多人反应构图参考；保留原图和任务；319需与318检查动作差异。"
   },
   "shotGroups": [
     {
@@ -13920,21 +14060,321 @@
     },
     {
       "id": "shot-298",
-      "type": "single",
+      "type": "continuous",
       "title": "福字门饰与开门",
-      "technique": "近景 · 正面 · 福字居中 · 固定",
-      "direction": "先拍门饰，随后记录门被打开。",
+      "technique": "近景 · 正面 · 福字居中至门侧 · 固定",
+      "direction": "先对准福字门饰，保持机位，记录门开启及迎接者露出。",
       "frames": [
         {
           "imageId": "298",
           "path": "assets/3a97a000-c448-4f7e-8db9-cce27fa57453.webp",
           "order": 1,
-          "label": ""
+          "label": "起幅"
+        },
+        {
+          "imageId": "299",
+          "path": "assets/fc736146-ae9a-4300-a551-a4610699998d.webp",
+          "order": 2,
+          "label": "落幅"
         }
       ],
       "taskId": "bc93ed0c-b2ad-4202-928f-21704759a59c"
+    },
+    {
+      "id": "shot-300",
+      "type": "single",
+      "title": "背新娘进门·背面",
+      "technique": "全景 · 背面 · 门口居中、亲友两侧 · 跟拍",
+      "direction": "从后方跟随新人进门，保留礼花与门口关系。",
+      "frames": [
+        {
+          "imageId": "300",
+          "path": "assets/f4e2ef10-e55c-4eaf-9340-51b35fa9c20a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "6ad56cb6-a69b-4699-a839-7eba0226df61"
+    },
+    {
+      "id": "shot-301",
+      "type": "single",
+      "title": "背新娘进门·正面",
+      "technique": "全景 · 正面 · 新人居中、亲友夹道 · 后退跟拍",
+      "direction": "保持安全距离，新郎稳步前行，亲友朝上放礼花。",
+      "frames": [
+        {
+          "imageId": "301",
+          "path": "assets/7cb0c4e2-78a5-44dd-916e-2f6b192c8392.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "6ad56cb6-a69b-4699-a839-7eba0226df61"
+    },
+    {
+      "id": "shot-302",
+      "type": "single",
+      "title": "新人经过礼花",
+      "technique": "中全景 · 正面 · 新人居中、礼花前后层次 · 固定",
+      "direction": "新人并肩缓步前行，亲友从两侧安全朝上放礼花。",
+      "frames": [
+        {
+          "imageId": "302",
+          "path": "assets/b1f05f35-019a-4a91-bd44-74a9fc493ec8.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "30421d3c-551e-4477-a0ac-4af95e3855f8"
+    },
+    {
+      "id": "shot-303",
+      "type": "single",
+      "title": "俏皮戳脸",
+      "technique": "中近景 · 正面 · 双人前后叠置 · 固定",
+      "direction": "“从后面轻轻戳他的脸，两人做个俏皮表情。”",
+      "frames": [
+        {
+          "imageId": "303",
+          "path": "assets/3991b2ff-bdfe-4448-a236-d633efa8ed4b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-27-1"
+    },
+    {
+      "id": "shot-304",
+      "type": "single",
+      "title": "额头相抵",
+      "technique": "特写 · 斜侧 · 双人脸部紧凑 · 固定",
+      "direction": "“额头轻轻碰在一起，闭眼微笑。”现场对准近侧眼睛。",
+      "frames": [
+        {
+          "imageId": "304",
+          "path": "assets/6bf62715-39b7-4078-89c6-786aca1c9e9e.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "56faadc8-c71c-43b9-b239-e76ed6db18de"
+    },
+    {
+      "id": "shot-305",
+      "type": "single",
+      "title": "婚床并肩合影",
+      "technique": "中景 · 正面 · 双人居中、床头背景 · 固定",
+      "direction": "“并肩坐好，牵手看镜头微笑。”",
+      "frames": [
+        {
+          "imageId": "305",
+          "path": "assets/891fb9b3-6577-4dd5-9b84-8ea820401fbf.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "56faadc8-c71c-43b9-b239-e76ed6db18de"
+    },
+    {
+      "id": "shot-306",
+      "type": "single",
+      "title": "婚床牵手细节",
+      "technique": "特写 · 斜俯 · 手部偏右、服饰填充 · 固定",
+      "direction": "“轻轻托住她的手，露出手镯和衣服细节。”",
+      "frames": [
+        {
+          "imageId": "306",
+          "path": "assets/e854a2cb-efc9-490d-82ae-3a3b43f8dcb0.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "56faadc8-c71c-43b9-b239-e76ed6db18de"
+    },
+    {
+      "id": "shot-307",
+      "type": "single",
+      "title": "宴会厅主舞台空镜",
+      "technique": "大全景 · 正面 · 中轴对称、通道引导线 · 缓慢推进",
+      "direction": "宾客入场前从通道中轴拍完整场布，保留吊灯及舞台。",
+      "frames": [
+        {
+          "imageId": "307",
+          "path": "assets/17f8b087-098d-4640-8920-c0b4fcba1f01.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-32-2"
+    },
+    {
+      "id": "shot-308",
+      "type": "single",
+      "title": "花艺与灯具",
+      "technique": "中近景 · 斜侧 · 灯具前景、花艺层次 · 横移",
+      "direction": "沿花艺缓慢横移，保留灯具前景与花材细节。",
+      "frames": [
+        {
+          "imageId": "308",
+          "path": "assets/156ffb8c-3ee8-4d1d-a7ce-521329cafde0.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-32-3"
+    },
+    {
+      "id": "shot-309",
+      "type": "single",
+      "title": "水晶吊灯与布幔",
+      "technique": "近景 · 斜侧 · 垂幔对角线、灯具层次 · 缓慢横移",
+      "direction": "控制高光，拍清灯具轮廓与布幔质感。",
+      "frames": [
+        {
+          "imageId": "309",
+          "path": "assets/71ee8d7e-7326-4fac-a176-f8896a4b3b85.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-32-3"
+    },
+    {
+      "id": "shot-310",
+      "type": "continuous",
+      "title": "迎宾牌构图参考（拉远）",
+      "technique": "近景至中景 · 正面 · 标牌居中、前景层次 · 缓慢拉远",
+      "direction": "用婚礼实际迎宾牌替代画面中的商业海报，从文字细节拉出整体环境。",
+      "frames": [
+        {
+          "imageId": "310",
+          "path": "assets/0f6a9b7f-6761-431e-92fc-e7b12ae74b47.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "311",
+          "path": "assets/12f2dde3-c59d-4480-bcea-9091a68afd1e.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "34f67344-ef19-4500-b66d-9de3e1cb17c8"
+    },
+    {
+      "id": "shot-312",
+      "type": "single",
+      "title": "誓词双人主机位",
+      "technique": "全景 · 正面 · 双人分居两侧、花艺居中 · 固定不断机",
+      "direction": "主机位全程记录誓词，不切断仪式及同期声。",
+      "frames": [
+        {
+          "imageId": "312",
+          "path": "assets/d23ac4e0-0900-49e5-a6f9-6c3f3dc5166d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-33-1"
+    },
+    {
+      "id": "shot-313",
+      "type": "single",
+      "title": "誓词双人中景",
+      "technique": "中景 · 斜侧 · 双人分居两侧、花艺背景 · 固定",
+      "direction": "辅助机位保留朗读及新娘反应；主机位继续不断机。",
+      "frames": [
+        {
+          "imageId": "313",
+          "path": "assets/9ef11886-aaad-48e4-aec3-696c72a43664.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-33-1"
+    },
+    {
+      "id": "shot-314",
+      "type": "single",
+      "title": "新娘誓词反应",
+      "technique": "中近景 · 越肩 · 新郎背影前景、新娘为焦点 · 固定",
+      "direction": "保留新娘朗读停顿、表情及自然反应，不打断仪式。",
+      "frames": [
+        {
+          "imageId": "314",
+          "path": "assets/ae8c6c90-a345-40e4-8519-79e7029d827f.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-26-3"
+    },
+    {
+      "id": "shot-315",
+      "type": "single",
+      "title": "宾客席反应",
+      "technique": "中景 · 正面偏侧 · 前后排层次 · 固定",
+      "direction": "观察宾客席，抓拍举卡、笑容与自然互动。",
+      "frames": [
+        {
+          "imageId": "315",
+          "path": "assets/78cea3c9-0529-48f9-9e2c-47e9a2d7b6b4.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-33-4"
+    },
+    {
+      "id": "shot-316",
+      "type": "single",
+      "title": "多人反应构图参考",
+      "technique": "中景 · 正面 · 多人横向层次 · 固定",
+      "direction": "作为多人反应构图参考；典礼时拍宾客的笑容、鼓掌及交流。",
+      "frames": [
+        {
+          "imageId": "316",
+          "path": "assets/3d303124-3011-4232-aaa2-b7fca9566a53.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-33-4"
+    },
+    {
+      "id": "shot-317",
+      "type": "single",
+      "title": "新郎誓词反应",
+      "technique": "中近景 · 越肩 · 新娘背影前景、新郎为焦点 · 固定",
+      "direction": "保留新郎朗读、抬眼与停顿，避免遮挡面部。",
+      "frames": [
+        {
+          "imageId": "317",
+          "path": "assets/dbc3089e-ef78-4cc9-bd73-b345615e8d27.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "e3554ee0-e9e6-40de-9bff-951d2312d47e"
+    },
+    {
+      "id": "shot-318",
+      "type": "single",
+      "title": "父亲陪新娘入场",
+      "technique": "全景 · 正面 · 双人居中、花艺夹道 · 后退跟拍",
+      "direction": "提前占好通道侧边机位，记录父女入场，勿挡主机位。",
+      "frames": [
+        {
+          "imageId": "318",
+          "path": "assets/e63adc8b-26ed-4d4d-b1b5-a1733574fb5e.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "3a410014-b1d7-4c17-afd0-0b52ba28c2d3"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 258
+  "displayShotCount": 276
 }
