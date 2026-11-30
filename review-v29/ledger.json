@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 38,
+  "reviewed": 58,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -1152,7 +1152,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "灯火背景，背面肩部及后脑居中",
+      "technique": "中近景至中景 · 背面转侧面 · 人物居中 · 绕拍",
+      "direction": "“背对镜头，听到提示再慢慢回头。”",
+      "shotGroupId": "shot-039",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "040",
@@ -1174,7 +1181,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同人物和灯火，侧面回头，景别拉宽",
+      "technique": "中近景至中景 · 背面转侧面 · 人物居中 · 绕拍",
+      "direction": "“背对镜头，听到提示再慢慢回头。”",
+      "shotGroupId": "shot-039",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "041",
@@ -1196,7 +1210,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "园林背景，中式礼服男子侧身背手",
+      "technique": "中远景 · 侧后方 · 人物与园林平衡 · 固定",
+      "direction": "“身体不动，慢慢抬头看向远处。”",
+      "shotGroupId": "shot-041",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "042",
@@ -1218,7 +1239,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同机位和背景，男子微抬头转脸",
+      "technique": "中远景 · 侧后方 · 人物与园林平衡 · 固定",
+      "direction": "“身体不动，慢慢抬头看向远处。”",
+      "shotGroupId": "shot-041",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "043",
@@ -1240,7 +1268,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑衣男子镜像，左侧本人前景，手在领口",
+      "technique": "中近景 · 越肩 · 镜像与虚化前景 · 固定",
+      "direction": "“看镜子，轻轻整理衣领。”",
+      "shotGroupId": "shot-043",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "044",
@@ -1262,7 +1297,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑衣男子立于红色对联前，右手扶领口",
+      "technique": "中景 · 正面 · 人物居中、喜字入画 · 固定",
+      "direction": "“拉一下衣领，抬头看前方。”",
+      "shotGroupId": "shot-044",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "045",
@@ -1284,7 +1326,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗外楼体清楚，前景领结及手部虚焦；作为焦点转换参考",
+      "technique": "特写 · 侧面 · 人物虚化、背景清晰 · 转移焦点",
+      "direction": "“手放在领口，保持动作慢一点。”",
+      "shotGroupId": "shot-045",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "046",
@@ -1306,7 +1355,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蓝色西服下摆与手插袋的近距离画面",
+      "technique": "特写 · 侧前方 · 手与衣摆居中 · 固定",
+      "direction": "“手慢慢插进口袋，停一下。”",
+      "shotGroupId": "shot-046",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "047",
@@ -1328,7 +1384,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "浅色西服男子窗边侧脸，手扶领结",
+      "technique": "中近景 · 侧前方 · 窗侧光、人物偏左 · 固定",
+      "direction": "“看窗外，轻轻扶正领结。”",
+      "shotGroupId": "shot-047",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "048",
@@ -1350,7 +1413,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "灰马甲男子窗边低头整理袖口，窗花在右",
+      "technique": "中景至中近景 · 侧前方 · 人物与窗花并置 · 缓慢推进",
+      "direction": "“先整理袖口，再扶领带，最后抬头看我。”",
+      "shotGroupId": "shot-048",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "049",
@@ -1372,7 +1442,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一场景与服装，人物扶领带并抬眼，景别略紧",
+      "technique": "中景至中近景 · 侧前方 · 人物与窗花并置 · 缓慢推进",
+      "direction": "“先整理袖口，再扶领带，最后抬头看我。”",
+      "shotGroupId": "shot-048",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "050",
@@ -1394,7 +1471,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑衣男子与右侧镜中倒影，头略低",
+      "technique": "中景 · 侧前方 · 人物与镜像并置 · 固定",
+      "direction": "“靠近镜子，低头看向一侧。”",
+      "shotGroupId": "shot-050",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "051",
@@ -1416,7 +1500,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红对联前黑衣男子双手入袋，视线朝右",
+      "technique": "中景 · 侧前方 · 人物偏右、喜字衬景 · 固定",
+      "direction": "“双手插袋，身体侧一点，看远处。”",
+      "shotGroupId": "shot-051",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "052",
@@ -1438,7 +1529,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "家具虚化占左侧，皮鞋及地面倒影在右",
+      "technique": "特写 · 贴地侧面 · 家具虚化前景 · 固定",
+      "direction": "“从画面后方自然走过，步子放慢。”",
+      "shotGroupId": "shot-052",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "053",
@@ -1460,7 +1558,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白衣男子站在窗前整理袖口，并未行走",
+      "technique": "中远景 · 侧面 · 门框前景、人物偏左 · 固定",
+      "direction": "“站在窗边低头整理袖口。”",
+      "shotGroupId": "shot-053",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "054",
@@ -1482,7 +1587,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蓝色中式衣袖与手表，手指伸展",
+      "technique": "特写 · 侧前方 · 手表与双手居中 · 固定",
+      "direction": "“双手轻轻交握，放松一点。”",
+      "shotGroupId": "shot-054",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "055",
@@ -1504,7 +1616,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同蓝衣男子俯视面部，视线向下",
+      "technique": "近景 · 斜俯 · 面部偏右、窗景虚化 · 固定",
+      "direction": "“低头想一会儿，不用看镜头。”",
+      "shotGroupId": "shot-055",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "056",
@@ -1526,7 +1645,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同蓝衣男子坐在窗前，喜字与环境完整入画",
+      "technique": "全景 · 侧前方 · 人物偏右、窗景留白 · 固定",
+      "direction": "“坐在窗边，双手交握，看向窗外。”",
+      "shotGroupId": "shot-056",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "057",
@@ -1548,7 +1674,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "非婚礼采访示范，白衣受访者正面中景",
+      "technique": "中景 · 正面 · 人物居中、背景简洁 · 固定",
+      "direction": "“说说新娘的优点和你们最难忘的事。”",
+      "shotGroupId": "shot-057",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "058",
@@ -1570,7 +1703,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同受访者侧前方近机位，背景虚化，非婚礼采访示范",
+      "technique": "中近景 · 侧前方 · 人物偏右、视线留白 · 固定",
+      "direction": "“自然回答问题，不用看镜头。”",
+      "shotGroupId": "shot-058",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "059",
@@ -7739,11 +7879,11 @@
       "status": "pending"
     }
   ],
-  "next": "039",
+  "next": "059",
   "checkpoint": {
-    "last": "038",
-    "next": "039",
-    "notes": "38张已审，归为34个独立展示镜头；4组双幅连续镜头（020–021、022–023、032–033、036–037）。026与027、030与031分别为独立机位。后续继续直接归类并维护shotGroups。"
+    "last": "058",
+    "next": "059",
+    "notes": "第039–058张20张完成，新增17个展示镜头；039–040、041–042、048–049连续组。053标题归属为走路但实际整理袖口，展示名已按图修正；采访示范采用独立机位。"
   },
   "shotGroups": [
     {
@@ -8313,8 +8453,298 @@
         }
       ],
       "taskId": "58a9da83-b88f-4be8-add0-5a6b559bbfe1"
+    },
+    {
+      "id": "shot-039",
+      "type": "continuous",
+      "title": "灯火中回眸",
+      "technique": "中近景至中景 · 背面转侧面 · 人物居中 · 绕拍",
+      "direction": "“背对镜头，听到提示再慢慢回头。”",
+      "frames": [
+        {
+          "imageId": "039",
+          "path": "assets/cb471bf6-9858-4a75-af79-8a9d2906d5eb.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "040",
+          "path": "assets/e018a02a-5d57-449c-8105-c33fee0bad2e.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-7-2"
+    },
+    {
+      "id": "shot-041",
+      "type": "continuous",
+      "title": "园林侧身回头",
+      "technique": "中远景 · 侧后方 · 人物与园林平衡 · 固定",
+      "direction": "“身体不动，慢慢抬头看向远处。”",
+      "frames": [
+        {
+          "imageId": "041",
+          "path": "assets/70d18cea-c040-4a96-abbc-78db4bce13db.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "042",
+          "path": "assets/b1024ab7-7ef5-442b-b4d7-570f63de8031.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-7-2"
+    },
+    {
+      "id": "shot-043",
+      "type": "single",
+      "title": "镜前整理衣领",
+      "technique": "中近景 · 越肩 · 镜像与虚化前景 · 固定",
+      "direction": "“看镜子，轻轻整理衣领。”",
+      "frames": [
+        {
+          "imageId": "043",
+          "path": "assets/e6017536-745e-4c00-8181-2960b2e28e90.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-7-5"
+    },
+    {
+      "id": "shot-044",
+      "type": "single",
+      "title": "喜字前整理衣领",
+      "technique": "中景 · 正面 · 人物居中、喜字入画 · 固定",
+      "direction": "“拉一下衣领，抬头看前方。”",
+      "frames": [
+        {
+          "imageId": "044",
+          "path": "assets/4187460c-ebd8-4686-b16e-ce5c12d337aa.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-7-5"
+    },
+    {
+      "id": "shot-045",
+      "type": "single",
+      "title": "窗边虚实转换",
+      "technique": "特写 · 侧面 · 人物虚化、背景清晰 · 转移焦点",
+      "direction": "“手放在领口，保持动作慢一点。”",
+      "frames": [
+        {
+          "imageId": "045",
+          "path": "assets/616718a7-6841-4456-91a3-37f0e318bb14.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-7-5"
+    },
+    {
+      "id": "shot-046",
+      "type": "single",
+      "title": "手插裤袋",
+      "technique": "特写 · 侧前方 · 手与衣摆居中 · 固定",
+      "direction": "“手慢慢插进口袋，停一下。”",
+      "frames": [
+        {
+          "imageId": "046",
+          "path": "assets/3d4b4beb-fa74-4432-9d3b-8855b902e161.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-7-5"
+    },
+    {
+      "id": "shot-047",
+      "type": "single",
+      "title": "窗边整理领结",
+      "technique": "中近景 · 侧前方 · 窗侧光、人物偏左 · 固定",
+      "direction": "“看窗外，轻轻扶正领结。”",
+      "frames": [
+        {
+          "imageId": "047",
+          "path": "assets/85692f90-d2fa-47aa-8f7f-52df75db56b3.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-7-5"
+    },
+    {
+      "id": "shot-048",
+      "type": "continuous",
+      "title": "窗边整理袖口与领带",
+      "technique": "中景至中近景 · 侧前方 · 人物与窗花并置 · 缓慢推进",
+      "direction": "“先整理袖口，再扶领带，最后抬头看我。”",
+      "frames": [
+        {
+          "imageId": "048",
+          "path": "assets/9180baf3-dc12-4861-84fd-5dd34db0eac5.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "049",
+          "path": "assets/a90f900c-933b-4bbd-97e2-62a840101a96.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-7-5"
+    },
+    {
+      "id": "shot-050",
+      "type": "single",
+      "title": "镜旁站姿",
+      "technique": "中景 · 侧前方 · 人物与镜像并置 · 固定",
+      "direction": "“靠近镜子，低头看向一侧。”",
+      "frames": [
+        {
+          "imageId": "050",
+          "path": "assets/53aa8474-920b-4fe5-81a3-78e04c38619d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "d90002f6-6387-4374-9bf3-a0f5ec884618"
+    },
+    {
+      "id": "shot-051",
+      "type": "single",
+      "title": "喜字前站姿",
+      "technique": "中景 · 侧前方 · 人物偏右、喜字衬景 · 固定",
+      "direction": "“双手插袋，身体侧一点，看远处。”",
+      "frames": [
+        {
+          "imageId": "051",
+          "path": "assets/63138156-b94a-4c8d-9ff7-5961461c628b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "0e27884d-d817-44d9-b2ad-ee652f4a5d85"
+    },
+    {
+      "id": "shot-052",
+      "type": "single",
+      "title": "低机位脚步",
+      "technique": "特写 · 贴地侧面 · 家具虚化前景 · 固定",
+      "direction": "“从画面后方自然走过，步子放慢。”",
+      "frames": [
+        {
+          "imageId": "052",
+          "path": "assets/761deb75-0879-412d-9506-580234f2019a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "9ca7d02b-3773-43e8-95eb-0896a6d0fd16"
+    },
+    {
+      "id": "shot-053",
+      "type": "single",
+      "title": "窗边站姿整理袖口",
+      "technique": "中远景 · 侧面 · 门框前景、人物偏左 · 固定",
+      "direction": "“站在窗边低头整理袖口。”",
+      "frames": [
+        {
+          "imageId": "053",
+          "path": "assets/e0150f41-976d-45b8-86cf-c162c6cf4d3c.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "9ca7d02b-3773-43e8-95eb-0896a6d0fd16"
+    },
+    {
+      "id": "shot-054",
+      "type": "single",
+      "title": "等待时手部动作",
+      "technique": "特写 · 侧前方 · 手表与双手居中 · 固定",
+      "direction": "“双手轻轻交握，放松一点。”",
+      "frames": [
+        {
+          "imageId": "054",
+          "path": "assets/ca44d568-0dc1-40a2-a4d4-5da6b6edea99.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "06cabf2e-3c46-4ab7-a192-4621367ae0c8"
+    },
+    {
+      "id": "shot-055",
+      "type": "single",
+      "title": "等待时神情",
+      "technique": "近景 · 斜俯 · 面部偏右、窗景虚化 · 固定",
+      "direction": "“低头想一会儿，不用看镜头。”",
+      "frames": [
+        {
+          "imageId": "055",
+          "path": "assets/3ad8f035-a872-4c37-952c-5bc3acf0b681.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "06cabf2e-3c46-4ab7-a192-4621367ae0c8"
+    },
+    {
+      "id": "shot-056",
+      "type": "single",
+      "title": "窗边等待",
+      "technique": "全景 · 侧前方 · 人物偏右、窗景留白 · 固定",
+      "direction": "“坐在窗边，双手交握，看向窗外。”",
+      "frames": [
+        {
+          "imageId": "056",
+          "path": "assets/c24a926a-54a5-4c6a-8bc5-b2728c5f77e4.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "06cabf2e-3c46-4ab7-a192-4621367ae0c8"
+    },
+    {
+      "id": "shot-057",
+      "type": "single",
+      "title": "正面采访",
+      "technique": "中景 · 正面 · 人物居中、背景简洁 · 固定",
+      "direction": "“说说新娘的优点和你们最难忘的事。”",
+      "frames": [
+        {
+          "imageId": "057",
+          "path": "assets/e6ca5838-7723-4b5a-a873-49820873bb29.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-9-1"
+    },
+    {
+      "id": "shot-058",
+      "type": "single",
+      "title": "侧前方采访",
+      "technique": "中近景 · 侧前方 · 人物偏右、视线留白 · 固定",
+      "direction": "“自然回答问题，不用看镜头。”",
+      "frames": [
+        {
+          "imageId": "058",
+          "path": "assets/68b8b244-7a8a-480d-8abd-87ec61ff8efb.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-9-1"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 34
+  "displayShotCount": 51
 }
