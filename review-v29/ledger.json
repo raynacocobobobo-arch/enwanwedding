@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 118,
+  "reviewed": 138,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -3391,7 +3391,7 @@
       "direction": "车辆停稳后对准轮毂中心。",
       "shotGroupId": "shot-116",
       "frameOrder": 1,
-      "frameCount": 1,
+      "frameCount": 2,
       "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
@@ -3472,7 +3472,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑色引擎盖上的翼形徽标，天空倒影",
+      "technique": "特写·低角度斜侧·标志居中·轻推",
+      "direction": "车停稳，保留车漆的天空倒影。",
+      "shotGroupId": "shot-119",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "120",
@@ -3494,7 +3501,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "与116相同轮毂中央徽标及构图的近似画面",
+      "technique": "特写 · 斜侧 · 标志居中、轮辐放射 · 固定",
+      "direction": "车辆停稳后对准轮毂中心。",
+      "shotGroupId": "shot-116",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "121",
@@ -3516,7 +3530,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "米色玫瑰与银色立标",
+      "technique": "近景·斜俯·花饰与车标错落·轻移",
+      "direction": "让花饰与立标同时入画。",
+      "shotGroupId": "shot-121",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "122",
@@ -3538,7 +3559,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红玫瑰花饰与中央立标",
+      "technique": "近景·正面·对称构图·轻推",
+      "direction": "保持车头花饰完整。",
+      "shotGroupId": "shot-122",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "123",
@@ -3560,7 +3588,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "中式礼服新郎持白花，伴郎迎面走来",
+      "technique": "中全景·正面·新郎居中·后退跟拍",
+      "direction": "自然向前走，新郎持花，伴郎跟在两侧。",
+      "shotGroupId": "shot-123",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "124",
@@ -3582,7 +3617,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一行进队伍侧面，新郎回看",
+      "technique": "中景·侧面·人物横向排列·平移跟拍",
+      "direction": "继续走，新郎自然看向镜头。",
+      "shotGroupId": "shot-124",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "125",
@@ -3604,7 +3646,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "户外门前群像，有人举拳",
+      "technique": "全景·正面·横向群像·固定",
+      "direction": "大家看镜头，一起举手欢呼。",
+      "shotGroupId": "shot-125",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "126",
@@ -3626,7 +3675,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一门前群像，更多人举手欢呼",
+      "technique": "全景·正面·横向群像·固定",
+      "direction": "大家看镜头，一起举手欢呼。",
+      "shotGroupId": "shot-125",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "127",
@@ -3648,7 +3704,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "道路上头车正面驶来，车队纵向排列",
+      "technique": "远景·正面·道路纵深·车载跟拍",
+      "direction": "保持安全距离，完整记录头车及后车队列。",
+      "shotGroupId": "shot-127",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "128",
@@ -3670,7 +3733,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "倾斜低角度拍摄头车及连续车队",
+      "technique": "全景·侧前方低角度·斜线纵深·平行跟拍",
+      "direction": "保持安全车距，记录车队顺序。",
+      "shotGroupId": "shot-128",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "129",
@@ -3692,7 +3762,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "行驶车辆前灯、车标与红花",
+      "technique": "近景·侧前方·车头与花饰·平行跟拍",
+      "direction": "保持车速平稳，突出车头花饰。",
+      "shotGroupId": "shot-129",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "130",
@@ -3714,7 +3791,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "数位男士张口欢呼",
+      "technique": "中近景·侧前方·人物层次·固定",
+      "direction": "大家朝前喊祝福，保留同期声。",
+      "shotGroupId": "shot-130",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "131",
@@ -3736,7 +3820,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色亮片婚鞋、花饰与戒指盒",
+      "technique": "特写·俯拍·鞋尖与花饰对称·慢移",
+      "direction": "将婚鞋、花饰、戒指盒摆放整齐。",
+      "shotGroupId": "shot-131",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "132",
@@ -3758,7 +3849,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "银色婚鞋、红色婚书和双戒",
+      "technique": "特写·斜俯·对角线构图·轻移",
+      "direction": "婚鞋与婚书、戒指错落摆放。",
+      "shotGroupId": "shot-132",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "133",
@@ -3780,7 +3878,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "银色婚鞋放置黑色托盘与木桌",
+      "technique": "近景·低角度平拍·主体居中·轻推",
+      "direction": "鞋子摆正，保留托盘和装饰细节。",
+      "shotGroupId": "shot-133",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "134",
@@ -3802,7 +3907,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蕾丝衣架、银鞋和手提配饰",
+      "technique": "近景·斜俯·前后层次·慢移",
+      "direction": "衣架、鞋和配饰分层陈列。",
+      "shotGroupId": "shot-134",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "135",
@@ -3824,7 +3936,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "银色亮片婚鞋俯视细节",
+      "technique": "特写·俯拍·对角线·轻推",
+      "direction": "突出鞋面亮片与鞋尖。",
+      "shotGroupId": "shot-135",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "136",
@@ -3846,7 +3965,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "双戒与红色喜字婚书",
+      "technique": "特写·斜俯·双戒居中·轻推",
+      "direction": "两枚戒指并排摆在红色婚书上。",
+      "shotGroupId": "shot-136",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "137",
@@ -3868,7 +3994,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "柔光下女子低头抱红色婚书",
+      "technique": "近景·侧面·逆光柔焦·固定",
+      "direction": "靠近窗边，低头轻抱婚书。",
+      "shotGroupId": "shot-137",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "138",
@@ -3890,7 +4023,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "手写信件、红色封套与戒指",
+      "technique": "特写·斜俯·文字与戒指错落·慢移",
+      "direction": "将戒指置于展开的婚书旁。",
+      "shotGroupId": "shot-138",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "139",
@@ -8299,11 +8439,11 @@
       "status": "pending"
     }
   ],
-  "next": "119",
+  "next": "139",
   "checkpoint": {
-    "last": "118",
-    "next": "119",
-    "notes": "099–118共20张完成；119和120已用于相似画面预览。119不同角度车标独立；120与116为相同轮毂极相似帧，下一批归入116同镜头参考，不当独立机位。"
+    "last": "138",
+    "next": "139",
+    "notes": "119–138共20张已审，120与116跨组合并，125–126合组，进入女方细节空镜。"
   },
   "shotGroups": [
     {
@@ -9928,7 +10068,7 @@
     },
     {
       "id": "shot-116",
-      "type": "single",
+      "type": "continuous",
       "title": "轮毂车标",
       "technique": "特写 · 斜侧 · 标志居中、轮辐放射 · 固定",
       "direction": "车辆停稳后对准轮毂中心。",
@@ -9937,7 +10077,13 @@
           "imageId": "116",
           "path": "assets/ba630457-326a-47e4-8920-d07ef7606b6e.webp",
           "order": 1,
-          "label": ""
+          "label": "参考幅1"
+        },
+        {
+          "imageId": "120",
+          "path": "assets/cc8ba69e-61bf-4ef1-9edf-034ac086dc57.webp",
+          "order": 2,
+          "label": "参考幅2"
         }
       ],
       "taskId": "e0044c2b-de23-40b3-8942-daa173aa04e1"
@@ -9963,8 +10109,302 @@
         }
       ],
       "taskId": "e0044c2b-de23-40b3-8942-daa173aa04e1"
+    },
+    {
+      "id": "shot-119",
+      "type": "single",
+      "title": "车头徽标",
+      "technique": "特写·低角度斜侧·标志居中·轻推",
+      "direction": "车停稳，保留车漆的天空倒影。",
+      "frames": [
+        {
+          "imageId": "119",
+          "path": "assets/c4bc2551-523b-431f-9d98-170f13cdecfc.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "e0044c2b-de23-40b3-8942-daa173aa04e1"
+    },
+    {
+      "id": "shot-121",
+      "type": "single",
+      "title": "车头花饰与立标",
+      "technique": "近景·斜俯·花饰与车标错落·轻移",
+      "direction": "让花饰与立标同时入画。",
+      "frames": [
+        {
+          "imageId": "121",
+          "path": "assets/097290ff-27fb-4cd6-b9af-483f9454607a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "836f5f5b-08ec-4f5c-9fcf-4863b958f1e1"
+    },
+    {
+      "id": "shot-122",
+      "type": "single",
+      "title": "红色车头花饰",
+      "technique": "近景·正面·对称构图·轻推",
+      "direction": "保持车头花饰完整。",
+      "frames": [
+        {
+          "imageId": "122",
+          "path": "assets/e5087138-1e44-4e16-a9e7-51517ea2ca96.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "836f5f5b-08ec-4f5c-9fcf-4863b958f1e1"
+    },
+    {
+      "id": "shot-123",
+      "type": "single",
+      "title": "新郎伴郎团迎面行进",
+      "technique": "中全景·正面·新郎居中·后退跟拍",
+      "direction": "自然向前走，新郎持花，伴郎跟在两侧。",
+      "frames": [
+        {
+          "imageId": "123",
+          "path": "assets/9a82e28f-0d5f-404f-8240-1978473867d7.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "e74abf66-0dff-4b3d-b50a-0cc159d21f05"
+    },
+    {
+      "id": "shot-124",
+      "type": "single",
+      "title": "新郎伴郎团侧向行进",
+      "technique": "中景·侧面·人物横向排列·平移跟拍",
+      "direction": "继续走，新郎自然看向镜头。",
+      "frames": [
+        {
+          "imageId": "124",
+          "path": "assets/caee8ebd-57e7-44be-9362-f23d25cf8364.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "e74abf66-0dff-4b3d-b50a-0cc159d21f05"
+    },
+    {
+      "id": "shot-125",
+      "type": "continuous",
+      "title": "男方亲友集体欢呼",
+      "technique": "全景·正面·横向群像·固定",
+      "direction": "大家看镜头，一起举手欢呼。",
+      "frames": [
+        {
+          "imageId": "125",
+          "path": "assets/7c060b2f-7351-4fb4-a11f-cbe782cb2702.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "126",
+          "path": "assets/873f3ad5-74e4-408b-a458-ca08d3d08518.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "f38bd1c2-362e-46a1-9d96-d92ef230f865"
+    },
+    {
+      "id": "shot-127",
+      "type": "single",
+      "title": "婚车车队迎面行进",
+      "technique": "远景·正面·道路纵深·车载跟拍",
+      "direction": "保持安全距离，完整记录头车及后车队列。",
+      "frames": [
+        {
+          "imageId": "127",
+          "path": "assets/f0e0becf-1f57-451f-86ff-e5a4fd8b4b30.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-16-4"
+    },
+    {
+      "id": "shot-128",
+      "type": "single",
+      "title": "婚车车队侧前方行进",
+      "technique": "全景·侧前方低角度·斜线纵深·平行跟拍",
+      "direction": "保持安全车距，记录车队顺序。",
+      "frames": [
+        {
+          "imageId": "128",
+          "path": "assets/5a05ad49-bd80-46a0-a24e-456247e863ea.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-16-5"
+    },
+    {
+      "id": "shot-129",
+      "type": "single",
+      "title": "婚车花饰行进特写",
+      "technique": "近景·侧前方·车头与花饰·平行跟拍",
+      "direction": "保持车速平稳，突出车头花饰。",
+      "frames": [
+        {
+          "imageId": "129",
+          "path": "assets/dfd56c6c-2bc8-4553-97a5-0e23814a74f3.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-16-5"
+    },
+    {
+      "id": "shot-130",
+      "type": "single",
+      "title": "男方亲友喊祝福",
+      "technique": "中近景·侧前方·人物层次·固定",
+      "direction": "大家朝前喊祝福，保留同期声。",
+      "frames": [
+        {
+          "imageId": "130",
+          "path": "assets/fdd7644a-d2c9-4734-8a65-a888b981f4da.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "52b93242-2f46-48bd-8bf4-47e3dafb95a6"
+    },
+    {
+      "id": "shot-131",
+      "type": "single",
+      "title": "红色婚鞋及首饰",
+      "technique": "特写·俯拍·鞋尖与花饰对称·慢移",
+      "direction": "将婚鞋、花饰、戒指盒摆放整齐。",
+      "frames": [
+        {
+          "imageId": "131",
+          "path": "assets/464ee809-4fbd-4d56-a6aa-b9aeb1125ed8.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-1"
+    },
+    {
+      "id": "shot-132",
+      "type": "single",
+      "title": "婚鞋与婚书戒指",
+      "technique": "特写·斜俯·对角线构图·轻移",
+      "direction": "婚鞋与婚书、戒指错落摆放。",
+      "frames": [
+        {
+          "imageId": "132",
+          "path": "assets/0af745c8-bf02-4304-96da-9e448d1d1381.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-1"
+    },
+    {
+      "id": "shot-133",
+      "type": "single",
+      "title": "婚鞋托盘静物",
+      "technique": "近景·低角度平拍·主体居中·轻推",
+      "direction": "鞋子摆正，保留托盘和装饰细节。",
+      "frames": [
+        {
+          "imageId": "133",
+          "path": "assets/385b2e16-e44c-493b-ad69-e7b14f70ea29.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-1"
+    },
+    {
+      "id": "shot-134",
+      "type": "single",
+      "title": "婚鞋与婚礼配饰",
+      "technique": "近景·斜俯·前后层次·慢移",
+      "direction": "衣架、鞋和配饰分层陈列。",
+      "frames": [
+        {
+          "imageId": "134",
+          "path": "assets/fdb8b4ac-d671-407e-8197-367cf93e369d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-1"
+    },
+    {
+      "id": "shot-135",
+      "type": "single",
+      "title": "婚鞋鞋面特写",
+      "technique": "特写·俯拍·对角线·轻推",
+      "direction": "突出鞋面亮片与鞋尖。",
+      "frames": [
+        {
+          "imageId": "135",
+          "path": "assets/605dcb48-dc5d-4583-b5f1-41098694f059.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-1"
+    },
+    {
+      "id": "shot-136",
+      "type": "single",
+      "title": "婚戒静物",
+      "technique": "特写·斜俯·双戒居中·轻推",
+      "direction": "两枚戒指并排摆在红色婚书上。",
+      "frames": [
+        {
+          "imageId": "136",
+          "path": "assets/cbff6988-1e44-4a73-8e85-d000e15ebe05.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-3"
+    },
+    {
+      "id": "shot-137",
+      "type": "single",
+      "title": "新娘持婚书",
+      "technique": "近景·侧面·逆光柔焦·固定",
+      "direction": "靠近窗边，低头轻抱婚书。",
+      "frames": [
+        {
+          "imageId": "137",
+          "path": "assets/b429d7f9-999f-4e82-aec2-ac52807e79b9.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-5"
+    },
+    {
+      "id": "shot-138",
+      "type": "single",
+      "title": "手写婚书与戒指",
+      "technique": "特写·斜俯·文字与戒指错落·慢移",
+      "direction": "将戒指置于展开的婚书旁。",
+      "frames": [
+        {
+          "imageId": "138",
+          "path": "assets/390f86c0-4c2a-427f-872f-6d2b4fec6450.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-4-5"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 95
+  "displayShotCount": 113
 }
