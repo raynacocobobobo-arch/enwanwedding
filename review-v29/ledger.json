@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 19,
+  "reviewed": 38,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看图像，不依据文件名猜测",
@@ -580,7 +580,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "暖色竖纹墙前，黑衣男子举起西服，衣摆向右展开。",
+      "technique": "中景 · 侧面 · 人物居中 · 固定",
+      "direction": "“双手举起西服，向上甩开。”",
+      "sequence": "疑似连续起幅",
+      "sequenceGroup": "020–021",
+      "issue": "背景、人物服装和甩衣动作吻合；021可能是后续帧，建议作为同一镜头。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "021",
@@ -602,7 +609,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一竖纹背景，西服经过头顶并向左展开。",
+      "technique": "中景 · 侧面 · 保留头顶动作空间 · 固定",
+      "direction": "“顺势把西服甩过头顶，动作连贯。”",
+      "sequence": "疑似连续后续幅",
+      "sequenceGroup": "020–021",
+      "issue": "静帧无法确认完整落幅，不另当独立摆拍。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "022",
@@ -624,7 +638,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "室外砖墙旁白衬衫男子举衣过头，画面有播放控件。",
+      "technique": "中景 · 侧前方 · 人物偏右 · 跟随推进",
+      "direction": "“把西服甩起来，顺势穿上。”",
+      "sequence": "疑似连续起幅",
+      "sequenceGroup": "022–023",
+      "issue": "与023同一户外场景、同一动作；视频截图含UI。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "023",
@@ -646,7 +667,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "近距离白衬衫与深色西服掠过画面，背景明显模糊。",
+      "technique": "近景 · 侧面 · 衣摆遮挡 · 跟随推进",
+      "direction": "“继续甩衣，让衣摆自然掠过镜头。”",
+      "sequence": "疑似连续后续幅",
+      "sequenceGroup": "022–023",
+      "issue": "可能为甩衣转场后续，不能确定实际相机运动；有播放控件。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "024",
@@ -668,7 +696,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗边低角度仰拍，人物双手举起深色西服，衣摆占上方。",
+      "technique": "中景 · 低机位仰拍 · 衣摆占上部 · 固定",
+      "direction": "“举起外套，从镜头上方甩过。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "与020–023不是同一场景，独立机位范例。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "025",
@@ -690,7 +725,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "画面截至下巴，人物双手整理西服翻领，领结在中央。",
+      "technique": "特写 · 正面略仰 · 领口居中 · 固定",
+      "direction": "“双手轻拉翻领，慢慢整理。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "实际是翻领整理，不是袖口。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "026",
@@ -712,7 +754,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗边白衬衫人物低头双手整理深色领带。",
+      "technique": "中近景 · 侧前方 · 手与领带居中 · 固定",
+      "direction": "“低头打领带，慢一点。”",
+      "sequence": "同动作不同机位",
+      "sequenceGroup": "026–027",
+      "issue": "可作同一动作的宽、紧两种机位，不足以确定同一镜头。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "027",
@@ -734,7 +783,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "领带结及手部特写，白衬衫与浅色窗帘背景。",
+      "technique": "特写 · 侧面 · 领带结居中 · 固定",
+      "direction": "“把领带结慢慢收紧，手别挡住结。”",
+      "sequence": "同动作不同机位",
+      "sequenceGroup": "026–027",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "028",
@@ -756,7 +812,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗边双手调整手表，表盘清楚，肩部虚化遮挡。",
+      "technique": "特写 · 越肩斜俯 · 表盘居中 · 固定",
+      "direction": "“抬手看表，轻轻调整表带。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "029",
@@ -778,7 +841,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "镜中人物正面整理领口，左侧有虚化本人前景。",
+      "technique": "中近景 · 越肩 · 镜中人物偏右 · 固定",
+      "direction": "“看着镜子，把领口整理好。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "030",
@@ -800,7 +870,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "走廊中人物背对镜头，双手拉西服肩领。",
+      "technique": "中近景 · 背面平视 · 走廊中轴 · 跟拍",
+      "direction": "“一边往前走，一边整理衣领。”",
+      "sequence": "同场景动作组",
+      "sequenceGroup": "030–031",
+      "issue": "与031同走廊和西服；更适合背面与脚步两镜剪接，不确定是否同镜。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "031",
@@ -822,7 +899,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "贴地拍黑裤和皮鞋沿蓝色地毯走远。",
+      "technique": "特写 · 背面低机位 · 纵深居中 · 跟拍",
+      "direction": "“保持步速，继续往前走。”",
+      "sequence": "同场景动作组",
+      "sequenceGroup": "030–031",
+      "issue": "脚部机位显著不同，不能直接假定是030落幅。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "032",
@@ -844,7 +928,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "手持白色挂烫机靠近红色中式衣料，蒸汽可见。",
+      "technique": "特写 · 侧面 · 手与衣料居中 · 固定",
+      "direction": "“沿衣料缓慢熨烫，让蒸汽自然升起。”",
+      "sequence": "疑似连续动作",
+      "sequenceGroup": "032–033",
+      "issue": "挂烫机、红衣及光线相近，可能同一动作的前后幅。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "033",
@@ -866,7 +957,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "逆光中白色挂烫机贴近红衣，蒸汽漫开。",
+      "technique": "特写 · 侧逆光 · 衣料占左侧 · 固定",
+      "direction": "“继续熨烫，保留蒸汽穿过光线的过程。”",
+      "sequence": "疑似连续动作",
+      "sequenceGroup": "032–033",
+      "issue": "静帧不足以确认实际先后或机位是否移动。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "034",
@@ -888,7 +986,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色中式服装腰部，手整理带金属饰片的黑色腰带。",
+      "technique": "特写 · 侧前方 · 腰带居中 · 固定",
+      "direction": "“慢慢扣紧腰带，再轻轻拉正。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "035",
@@ -910,7 +1015,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "背面头部与红色宽袖，手扶黑色帽饰。",
+      "technique": "近景 · 背面 · 手与帽饰居中 · 固定",
+      "direction": "“抬手扶正帽子，停一下。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "036",
@@ -932,7 +1044,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色中式衣料和手部，局部衣襟/系带。",
+      "technique": "特写 · 斜俯 · 手与衣襟居中 · 固定",
+      "direction": "“慢慢拉开系带，露出手部动作。”",
+      "sequence": "疑似连续动作",
+      "sequenceGroup": "036–037",
+      "issue": "同红衣系带细节，可能是连贯整理动作；先后待确认。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "037",
@@ -954,7 +1073,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "双手在红色衣料上调整红色系带。",
+      "technique": "特写 · 斜俯 · 系带居中 · 固定",
+      "direction": "“双手把系带系好，动作慢一点。”",
+      "sequence": "疑似连续动作",
+      "sequenceGroup": "036–037",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "038",
@@ -976,7 +1102,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色中式外衣肩背处，右侧手拉整衣料，侧逆光。",
+      "technique": "近景 · 侧后方 · 肩部与衣料占画面 · 固定",
+      "direction": "“把肩部衣料拉平，整理好衣领。”",
+      "sequence": "独立",
+      "sequenceGroup": "",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "039",
@@ -7585,10 +7718,10 @@
       "status": "pending"
     }
   ],
-  "next": "020",
+  "next": "039",
   "checkpoint": {
-    "last": "019",
-    "next": "020",
-    "notes": "共同开场17张及男方细节空镜2张已审；011第二处敬茶语境待组内复核；后续从男方穿衣开始。"
+    "last": "038",
+    "next": "039",
+    "notes": "共同开场、男方细节空镜及穿衣已审。020–021、022–023、032–033、036–037疑似连续帧；026–027、030–031同动作不同机位。011敬茶引用待复核。"
   }
 }
