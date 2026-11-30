@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 238,
+  "reviewed": 258,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -6952,7 +6952,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "坐姿女子伸手，与站立男子及众人说笑",
+      "technique": "中景 · 侧面 · 坐姿与站姿人物同框 · 固定",
+      "direction": "记录双方说笑和接亲互动。",
+      "shotGroupId": "shot-239",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "240",
@@ -6974,7 +6981,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "橙色礼服新娘微笑，前景伴娘",
+      "technique": "中近景 · 正面 · 伴娘虚化前景 · 固定",
+      "direction": "保持对焦新娘，捕捉自然笑容。",
+      "shotGroupId": "shot-240",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "241",
@@ -6996,7 +7010,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎伴郎从门外进来，室内人员挥手",
+      "technique": "中景 · 室内正面略仰 · 门框构图 · 固定",
+      "direction": "提前对准门口，记录开门、进门及欢呼。",
+      "shotGroupId": "shot-241",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "242",
@@ -7018,7 +7039,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "粉色伴娘围在门口，蓝衣男子出现",
+      "technique": "中景 · 室内斜侧 · 门口人群层次 · 固定",
+      "direction": "留出进门通道，记录伴娘反应。",
+      "shotGroupId": "shot-242",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "243",
@@ -7040,7 +7068,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "背面拍伴娘围在关闭的房门前",
+      "technique": "中景 · 背面 · 门框纵深 · 固定",
+      "direction": "开门前记录伴娘聚集和喊话。",
+      "shotGroupId": "shot-243",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "244",
@@ -7062,7 +7097,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蓝衣新郎持白花，伴娘围着伸手",
+      "technique": "中景 · 正面 · 新郎居中、伴娘围合 · 固定",
+      "direction": "记录新郎持花入门及双方手部互动。",
+      "shotGroupId": "shot-244",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "245",
@@ -7084,7 +7126,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘坐床边，新郎站立，众人持游戏道具",
+      "technique": "中全景 · 侧面 · 新人对置、亲友环绕 · 固定",
+      "direction": "保留游戏完整过程和现场声音。",
+      "shotGroupId": "shot-245",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "246",
@@ -7106,7 +7155,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黄衣男子贴近红衣男子面部",
+      "technique": "中近景至中景 · 侧面 · 两人对置 · 拉出",
+      "direction": "记录游戏动作及旁人反应，不干预。",
+      "shotGroupId": "shot-246",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "247",
@@ -7128,7 +7184,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一人物和场景，黄衣男子后仰，众人入画",
+      "technique": "中近景至中景 · 侧面 · 两人对置 · 拉出",
+      "direction": "记录游戏动作及旁人反应，不干预。",
+      "shotGroupId": "shot-246",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "248",
@@ -7150,7 +7213,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "伴娘多人观看游戏，一人举手机",
+      "technique": "中景 · 斜侧 · 多人并列 · 固定",
+      "direction": "捕捉伴娘观看、拍摄和笑容。",
+      "shotGroupId": "shot-248",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "249",
@@ -7172,7 +7242,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "多人侧向鼓掌欢笑",
+      "technique": "中近景 · 侧前方 · 多人错落 · 固定",
+      "direction": "游戏高潮时拍下鼓掌、欢笑。",
+      "shotGroupId": "shot-249",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "250",
@@ -7194,7 +7271,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘持金色饰物张口笑",
+      "technique": "近景 · 侧前方 · 新娘偏右 · 固定",
+      "direction": "记录自然大笑，保留眼神与手部动作。",
+      "shotGroupId": "shot-250",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "251",
@@ -7216,7 +7300,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘望向右侧捧花，伴娘在后",
+      "technique": "近景 · 侧前方 · 捧花虚化前景 · 固定",
+      "direction": "对焦新娘，捕捉听到话语后的表情变化。",
+      "shotGroupId": "shot-251",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "252",
@@ -7238,7 +7329,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蓝衣新郎持花，面向新娘微笑",
+      "technique": "中近景 · 侧前方 · 花束前景 · 固定",
+      "direction": "记录新郎说话、微笑及眼神。",
+      "shotGroupId": "shot-252",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "253",
@@ -7260,7 +7358,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎俯身亲吻床边新娘，亲友围观",
+      "technique": "中全景 · 侧面 · 新人与亲友同框 · 固定",
+      "direction": "完整记录献花与亲吻，保留亲友反应。",
+      "shotGroupId": "shot-253",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "254",
@@ -7282,7 +7387,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎跪姿递白花，新娘伸手接花",
+      "technique": "中景 · 侧面 · 新人对置、花束居中 · 固定",
+      "direction": "抓住双方接过捧花的手与表情。",
+      "shotGroupId": "shot-254",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "255",
@@ -7304,7 +7416,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蓝衣新郎俯身吻红衣新娘",
+      "technique": "中近景 · 侧面 · 双人面部与花束 · 固定",
+      "direction": "自然靠近亲吻，留足动作时间。",
+      "shotGroupId": "shot-255",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "256",
@@ -7326,7 +7445,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎单膝跪在喜床旁，亲友鼓掌",
+      "technique": "中全景 · 侧面 · 喜床与亲友同框 · 固定",
+      "direction": "记录下跪、递花、起身全过程。",
+      "shotGroupId": "shot-256",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "257",
@@ -7348,7 +7474,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘背部前景，新郎跪姿说话",
+      "technique": "中景 · 越肩 · 新郎面部居中 · 固定",
+      "direction": "从新娘身侧拍新郎说话的表情。",
+      "shotGroupId": "shot-257",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "258",
@@ -7370,7 +7503,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "长辈持筷子喂新郎",
+      "technique": "中近景 · 侧面 · 双人及筷子动作 · 固定",
+      "direction": "记录长辈喂饭与新郎接食的瞬间。",
+      "shotGroupId": "shot-258",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "259",
@@ -9139,11 +9279,11 @@
       "status": "pending"
     }
   ],
-  "next": "239",
+  "next": "259",
   "checkpoint": {
-    "last": "238",
-    "next": "239",
-    "notes": "219–238共20张完成，女方家人互动已完成，进入接亲；239–240已预览。"
+    "last": "258",
+    "next": "259",
+    "notes": "239–258共20张完成；游戏、献花、单膝跪地已审，259跨批预览。"
   },
   "shotGroups": [
     {
@@ -12563,8 +12703,318 @@
         }
       ],
       "taskId": "legacy-groom-18-3"
+    },
+    {
+      "id": "shot-239",
+      "type": "single",
+      "title": "接亲室内互动",
+      "technique": "中景 · 侧面 · 坐姿与站姿人物同框 · 固定",
+      "direction": "记录双方说笑和接亲互动。",
+      "frames": [
+        {
+          "imageId": "239",
+          "path": "assets/07421a7d-a496-4930-9ede-737a4c09e786.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-18-3"
+    },
+    {
+      "id": "shot-240",
+      "type": "single",
+      "title": "新娘看接亲反应",
+      "technique": "中近景 · 正面 · 伴娘虚化前景 · 固定",
+      "direction": "保持对焦新娘，捕捉自然笑容。",
+      "frames": [
+        {
+          "imageId": "240",
+          "path": "assets/65df190d-d92b-4372-b79e-f155f1b2efb6.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-18-2"
+    },
+    {
+      "id": "shot-241",
+      "type": "single",
+      "title": "新郎进门欢呼",
+      "technique": "中景 · 室内正面略仰 · 门框构图 · 固定",
+      "direction": "提前对准门口，记录开门、进门及欢呼。",
+      "frames": [
+        {
+          "imageId": "241",
+          "path": "assets/dfbdeb5e-b8b6-4361-96ab-f4b27c5215b3.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-18-3"
+    },
+    {
+      "id": "shot-242",
+      "type": "single",
+      "title": "伴娘迎接新郎",
+      "technique": "中景 · 室内斜侧 · 门口人群层次 · 固定",
+      "direction": "留出进门通道，记录伴娘反应。",
+      "frames": [
+        {
+          "imageId": "242",
+          "path": "assets/95917efe-7fd1-4184-bfd9-d8935f3fadd7.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-18-3"
+    },
+    {
+      "id": "shot-243",
+      "type": "single",
+      "title": "伴娘门内等待",
+      "technique": "中景 · 背面 · 门框纵深 · 固定",
+      "direction": "开门前记录伴娘聚集和喊话。",
+      "frames": [
+        {
+          "imageId": "243",
+          "path": "assets/d9bb2bf4-f67f-4666-988f-ccf79b0b100a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-18-3"
+    },
+    {
+      "id": "shot-244",
+      "type": "single",
+      "title": "新郎进门献花",
+      "technique": "中景 · 正面 · 新郎居中、伴娘围合 · 固定",
+      "direction": "记录新郎持花入门及双方手部互动。",
+      "frames": [
+        {
+          "imageId": "244",
+          "path": "assets/57d9ee1a-54ac-4282-b92b-deda63ebb977.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-18-3"
+    },
+    {
+      "id": "shot-245",
+      "type": "single",
+      "title": "接亲游戏全貌",
+      "technique": "中全景 · 侧面 · 新人对置、亲友环绕 · 固定",
+      "direction": "保留游戏完整过程和现场声音。",
+      "frames": [
+        {
+          "imageId": "245",
+          "path": "assets/41d80754-d82f-463c-92aa-28dc6fc0188a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-19-1"
+    },
+    {
+      "id": "shot-246",
+      "type": "continuous",
+      "title": "游戏中的伴郎互动",
+      "technique": "中近景至中景 · 侧面 · 两人对置 · 拉出",
+      "direction": "记录游戏动作及旁人反应，不干预。",
+      "frames": [
+        {
+          "imageId": "246",
+          "path": "assets/6e2fdeaf-f488-41ca-95c6-6f8c5f8ad6fb.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "247",
+          "path": "assets/3e1bf0b1-6a1f-42e0-baa1-6b1235126b75.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-19-1"
+    },
+    {
+      "id": "shot-248",
+      "type": "single",
+      "title": "伴娘观看游戏",
+      "technique": "中景 · 斜侧 · 多人并列 · 固定",
+      "direction": "捕捉伴娘观看、拍摄和笑容。",
+      "frames": [
+        {
+          "imageId": "248",
+          "path": "assets/acd444de-a2a7-4c33-998e-abe276a26107.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-19-2"
+    },
+    {
+      "id": "shot-249",
+      "type": "single",
+      "title": "伴娘鼓掌欢笑",
+      "technique": "中近景 · 侧前方 · 多人错落 · 固定",
+      "direction": "游戏高潮时拍下鼓掌、欢笑。",
+      "frames": [
+        {
+          "imageId": "249",
+          "path": "assets/f69847ab-8cc8-4f6d-8af5-00ed26619b75.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-19-2"
+    },
+    {
+      "id": "shot-250",
+      "type": "single",
+      "title": "新娘大笑反应",
+      "technique": "近景 · 侧前方 · 新娘偏右 · 固定",
+      "direction": "记录自然大笑，保留眼神与手部动作。",
+      "frames": [
+        {
+          "imageId": "250",
+          "path": "assets/a056a281-dd83-4545-9e1c-e527130341ab.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "f6b7d71d-6a1a-4265-957b-d2c7f6fccbbb"
+    },
+    {
+      "id": "shot-251",
+      "type": "single",
+      "title": "新娘聆听反应",
+      "technique": "近景 · 侧前方 · 捧花虚化前景 · 固定",
+      "direction": "对焦新娘，捕捉听到话语后的表情变化。",
+      "frames": [
+        {
+          "imageId": "251",
+          "path": "assets/9b5d24b4-9b7a-40d6-9904-1069a6bbf6a2.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "f6b7d71d-6a1a-4265-957b-d2c7f6fccbbb"
+    },
+    {
+      "id": "shot-252",
+      "type": "single",
+      "title": "新郎持花反应",
+      "technique": "中近景 · 侧前方 · 花束前景 · 固定",
+      "direction": "记录新郎说话、微笑及眼神。",
+      "frames": [
+        {
+          "imageId": "252",
+          "path": "assets/69a17537-b80f-4d84-9801-cbb5a32bf9db.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "e3d76aa9-e50e-4995-b3ac-a51aebb30b4c"
+    },
+    {
+      "id": "shot-253",
+      "type": "single",
+      "title": "献花后亲吻全景",
+      "technique": "中全景 · 侧面 · 新人与亲友同框 · 固定",
+      "direction": "完整记录献花与亲吻，保留亲友反应。",
+      "frames": [
+        {
+          "imageId": "253",
+          "path": "assets/034e75a1-d388-43e9-9543-6cc99b3db899.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "87d0cc44-87f3-4a75-a58f-12252416148b"
+    },
+    {
+      "id": "shot-254",
+      "type": "single",
+      "title": "递捧花",
+      "technique": "中景 · 侧面 · 新人对置、花束居中 · 固定",
+      "direction": "抓住双方接过捧花的手与表情。",
+      "frames": [
+        {
+          "imageId": "254",
+          "path": "assets/f135db55-d864-412e-b9a8-c45f2efc3d67.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-20-2"
+    },
+    {
+      "id": "shot-255",
+      "type": "single",
+      "title": "亲吻近景",
+      "technique": "中近景 · 侧面 · 双人面部与花束 · 固定",
+      "direction": "自然靠近亲吻，留足动作时间。",
+      "frames": [
+        {
+          "imageId": "255",
+          "path": "assets/9e113f56-6ddc-4ba6-ac5f-29fdb4861825.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-20-2"
+    },
+    {
+      "id": "shot-256",
+      "type": "single",
+      "title": "单膝跪地全景",
+      "technique": "中全景 · 侧面 · 喜床与亲友同框 · 固定",
+      "direction": "记录下跪、递花、起身全过程。",
+      "frames": [
+        {
+          "imageId": "256",
+          "path": "assets/8ca7e2da-521d-40e5-80a3-e6db8d9bafab.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-20-1"
+    },
+    {
+      "id": "shot-257",
+      "type": "single",
+      "title": "单膝跪地表情",
+      "technique": "中景 · 越肩 · 新郎面部居中 · 固定",
+      "direction": "从新娘身侧拍新郎说话的表情。",
+      "frames": [
+        {
+          "imageId": "257",
+          "path": "assets/78396109-fc3b-479b-8637-b6d11881e1a1.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-20-1"
+    },
+    {
+      "id": "shot-258",
+      "type": "single",
+      "title": "长辈喂饭",
+      "technique": "中近景 · 侧面 · 双人及筷子动作 · 固定",
+      "direction": "记录长辈喂饭与新郎接食的瞬间。",
+      "frames": [
+        {
+          "imageId": "258",
+          "path": "assets/28b5cd91-5bbc-43d4-aadc-6d571eff0809.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-2"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 199
+  "displayShotCount": 218
 }
