@@ -451,7 +451,36 @@ async function readDraft(){const db=await open();try{return await new Promise((r
 async function readUpgradeBackup(key='before-v9'){const db=await open();try{return await new Promise((res,rej)=>{const r=db.transaction('draft').objectStore('draft').get(key);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}finally{db.close()}}
 async function backupBeforeUpgrade(v,key='before-v9'){if(await readUpgradeBackup(key))return;const db=await open();try{await new Promise((res,rej)=>{const t=db.transaction('draft','readwrite');t.objectStore('draft').put(v,key);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}finally{db.close()}}
 async function writeDraft(v){const db=await open();try{await new Promise((res,rej)=>{const t=db.transaction('draft','readwrite');t.objectStore('draft').put(v,'current');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}finally{db.close()}}
+const MOBILE_LONG_EDGE=1280,MOBILE_QUALITY=.78,MOBILE_SMALL_BYTES=220*1024;
+function dataBytes(u){const raw=u.slice(u.indexOf(',')+1);return Math.floor(raw.length*3/4)-(raw.endsWith('==')?2:raw.endsWith('=')?1:0)}
+function photoDimensions(w,h){const scale=Math.min(1,MOBILE_LONG_EDGE/Math.max(w,h));return [Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale))]}
+async function decodePhoto(u){return await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('照片无法解码'));img.src=u})}
+async function mobilePhoto(u,preferWebp=false){
+ const match=/^data:image\/(jpeg|png|webp);base64,/.exec(u);if(!match)throw Error('不支持的图片格式');
+ const img=await decodePhoto(u),w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)throw Error('图片尺寸无效');
+ const [nw,nh]=photoDimensions(w,h);if(nw===w&&nh===h&&dataBytes(u)<=MOBILE_SMALL_BYTES)return u;
+ const canvas=document.createElement('canvas');canvas.width=nw;canvas.height=nh;const ctx=canvas.getContext('2d');if(!ctx)throw Error('浏览器不支持图片压缩');
+ ctx.drawImage(img,0,0,nw,nh);const mime=preferWebp?'image/webp':'image/'+match[1];
+ let candidate=canvas.toDataURL(mime,MOBILE_QUALITY);
+ if(!candidate.startsWith('data:'+mime+';base64,')){candidate=canvas.toDataURL('image/'+match[1],MOBILE_QUALITY)}
+ canvas.width=canvas.height=1;
+ if(!candidate.startsWith('data:image/')||dataBytes(candidate)>=dataBytes(u))return u;
+ const checked=await decodePhoto(candidate);if(checked.naturalWidth!==nw||checked.naturalHeight!==nh)throw Error('压缩图片校验失败');return candidate;
+}
+
+
+const MOBILE_BACKUP_KEY='before-mobile-photo-auto-v2',MOBILE_DONE_KEY='mobile-photo-auto-v2';
+function samePhotoSnapshot(a,b){if(!a||!b||JSON.stringify(a.data)!==JSON.stringify(b.data)||a.base!==b.base)return false;const aa=a.images||{},bb=b.images||{},keys=Object.keys(aa);return keys.length===Object.keys(bb).length&&keys.every(k=>aa[k]===bb[k])}
+async function optimizeLocalDraft(draft,onProgress=()=>{}){
+ if(!draft||!Object.keys(draft.images||{}).length)return {draft};
+ if(await readUpgradeBackup(MOBILE_DONE_KEY))return {draft:await readDraft()||draft};
+ const original=draft.images||{},entries=Object.entries(original),next={...original};let changed=0,failed=0,before=0,after=0;
+ for(const [i,[path,raw]] of entries.entries()){let v=raw;try{before+=dataBytes(raw);v=await mobilePhoto(raw,true);after+=dataBytes(v);if(v!==raw){next[path]=v;changed++}}catch{failed++;if(typeof raw==='string')after+=dataBytes(raw)}onProgress(i+1,entries.length)}
+ const report={changed,failed,before,after,total:entries.length};const db=await open();
+ try{return await new Promise((resolve,reject)=>{const tx=db.transaction('draft','readwrite'),store=tx.objectStore('draft');let result;const currentReq=store.get('current');currentReq.onsuccess=()=>{const current=currentReq.result;const markerReq=store.get(MOBILE_DONE_KEY);markerReq.onsuccess=()=>{if(markerReq.result||!samePhotoSnapshot(current,draft)){result={draft:current||draft,skipped:true};return}if(changed){const backupReq=store.get(MOBILE_BACKUP_KEY);backupReq.onsuccess=()=>{if(!backupReq.result)store.put(current,MOBILE_BACKUP_KEY);result={draft:{...current,images:next},report};store.put(result.draft,'current');store.put(report,MOBILE_DONE_KEY)}}else{result={draft:current,report};store.put(report,MOBILE_DONE_KEY)}}};tx.oncomplete=()=>resolve(result||{draft});tx.onerror=()=>reject(tx.error||Error('图片优化保存失败'));tx.onabort=()=>reject(tx.error||Error('存储空间不足，原图未覆盖'))})}finally{db.close()}
+}
+
 async function published(){const r=await fetch('guide.json',{cache:'no-cache'});if(!r.ok)throw Error('手册加载失败：'+r.status);return validate(await r.json())}
 function url(path,images={}){return images[path]||path}
 function download(name,obj){const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-return {REPO,id,el,validate,readDraft,writeDraft,published,url,download,routes,shotsFor,photoPaths,setPhotos,photoNotes,tasksFor,sourcesFor,routeStats,readUpgradeBackup,backupBeforeUpgrade,attachCard,originalSceneAlias,directoryMatch,photoLocations,findDuplicatePhotos,migrateDraft,cardGroup,groupLabel,groupedCards,sceneViews,canonicalSourceCount,fieldCards,fieldTasks,fieldStats,sameOriginalDuplicates,moveScene};})();
+return {REPO,id,el,validate,readDraft,writeDraft,published,url,download,routes,shotsFor,photoPaths,setPhotos,photoNotes,tasksFor,sourcesFor,routeStats,readUpgradeBackup,backupBeforeUpgrade,attachCard,originalSceneAlias,directoryMatch,photoLocations,findDuplicatePhotos,migrateDraft,cardGroup,groupLabel,groupedCards,sceneViews,canonicalSourceCount,fieldCards,fieldTasks,fieldStats,sameOriginalDuplicates,moveScene,mobilePhoto,optimizeLocalDraft};})();
