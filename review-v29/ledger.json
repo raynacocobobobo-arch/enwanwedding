@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 318,
+  "reviewed": 337,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -9300,7 +9300,14 @@
           "camera": "中景或中近景"
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱新娘与蓝衣长辈拥抱，西装新郎站在右侧，花艺夹道",
+      "technique": "全景 · 正面偏侧 · 父女居中、新郎在侧 · 固定",
+      "direction": "记录父女拥抱及新郎等待的关系，不打断交接。",
+      "shotGroupId": "shot-319",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "320",
@@ -9322,7 +9329,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白色宴会厅中，新娘与持花新郎隔开相望，宾客举手机",
+      "technique": "全景 · 侧面 · 双人分居画面两端、宾客纵深 · 固定",
+      "direction": "保持两人在同一画面，记录相向走近直至拥抱。",
+      "shotGroupId": "shot-320",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "321",
@@ -9344,7 +9358,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一白色宴会厅、同一侧面机位，新人在通道中央拥抱，宾客举手机",
+      "technique": "全景 · 侧面 · 新人由两端汇聚中央 · 固定",
+      "direction": "等待两人自然拥抱，保持现场反应在画面中。",
+      "shotGroupId": "shot-320",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "322",
@@ -9366,7 +9387,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "草坪婚礼，新郎背对镜头张臂拥抱新娘，新娘面向镜头，花束在右",
+      "technique": "中景 · 越肩 · 新郎背影前景、新娘面部清晰 · 固定",
+      "direction": "在新郎斜后方抓拍拥抱及新娘的表情。",
+      "shotGroupId": "shot-322",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "323",
@@ -9388,7 +9416,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "户外黑衣新郎手持绿叶花束望向右侧，植物与建筑形成层次",
+      "technique": "中景 · 侧面 · 花艺前景、新郎居中 · 固定",
+      "direction": "提前捕捉新郎等待与见到新娘时的自然表情。",
+      "shotGroupId": "shot-323",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "324",
@@ -9410,7 +9445,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "室内新人拥抱，新娘闭眼，新郎背影占画面中央",
+      "technique": "中近景 · 越肩 · 新娘面部与环抱双手 · 固定",
+      "direction": "从新郎身后记录新娘拥抱时的自然表情。",
+      "shotGroupId": "shot-324",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "325",
@@ -9432,7 +9474,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "宴会厅舞台侧面，新郎背向新娘站立，新娘提裙从身后接近，长头纱展开",
+      "technique": "全景 · 侧面 · 新人前后排列、头纱延展 · 固定",
+      "direction": "新郎先背对新娘，新娘缓步靠近，在约定信号后自然转身。",
+      "shotGroupId": "shot-325",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "326",
@@ -9454,7 +9503,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱新娘持花束从双开门走出，逆光勾勒头纱，两侧有人等候",
+      "technique": "中全景 · 正面 · 门框中轴对称、逆光 · 后退跟拍",
+      "direction": "提前等候开门，记录新娘持花走出，勿遮挡主机位。",
+      "shotGroupId": "shot-326",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "327",
@@ -9476,7 +9532,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人及亲友在白花舞台上挥手，较近构图截取两侧部分宾客",
+      "technique": "中景至大全景 · 正面 · 新人居中、亲友分层 · 缓慢拉远",
+      "direction": "“大家看镜头，一起挥挥手！”先拍中央表情再拉出完整队形。",
+      "shotGroupId": "shot-327",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "328",
@@ -9498,7 +9561,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一舞台同一组人员挥手，更宽画幅完整呈现亲友队列及吊灯",
+      "technique": "大全景 · 正面 · 新人中轴、完整队列 · 缓慢拉远",
+      "direction": "保持每排人物面部可见，留足两侧空间。",
+      "shotGroupId": "shot-327",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "329",
@@ -9520,7 +9590,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑金宴会厅舞台，新娘侧身回望，完整拖尾婚纱与吊灯对称",
+      "technique": "大全景 · 正面偏侧 · 舞台中轴、裙摆完整 · 缓慢推进",
+      "direction": "“身体侧过去，轻轻回头。”整理拖尾后拍完整场布。",
+      "shotGroupId": "shot-329",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "330",
@@ -9542,7 +9619,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱新娘侧身持紫白花束回头看镜头，背后灯光形成光晕",
+      "technique": "中景 · 斜侧 · 新娘居中、逆光轮廓 · 固定",
+      "direction": "“抱好花束，肩膀放松，慢慢回头看镜头。”",
+      "shotGroupId": "shot-330",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "331",
@@ -9564,7 +9648,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑西装新郎和银白礼服新娘并肩，画面前景有折射光斑",
+      "technique": "中景 · 斜侧 · 双人居中、折射前景 · 缓慢横移",
+      "direction": "“两人靠近站好，目光自然。”利用前景折射控制光斑不遮脸。",
+      "shotGroupId": "shot-331",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "332",
@@ -9586,7 +9677,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑金舞台新人面对面牵手，灯光逆射，白纱拖尾铺开",
+      "technique": "全景 · 侧面 · 双人偏右、裙摆及舞台留白 · 固定",
+      "direction": "“面对面牵手，保持自然对视。”整理裙摆，注意逆光曝光。",
+      "shotGroupId": "shot-332",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "333",
@@ -9608,7 +9706,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人在台阶上牵手回望对方，长裙拖尾和花艺吊灯充满背景",
+      "technique": "全景 · 背面斜侧 · 台阶纵深、拖尾完整 · 跟拍",
+      "direction": "“牵手慢慢上台阶，回头看对方。”留意裙摆和脚下安全。",
+      "shotGroupId": "shot-333",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "334",
@@ -9630,7 +9735,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "户外绿植白幔前，黑衣新郎与白纱新娘牵手转身回望镜头",
+      "technique": "中全景 · 背面斜侧 · 双人分居两侧、牵手居中 · 固定",
+      "direction": "“牵着手往前走两步，再一起回头笑。”",
+      "shotGroupId": "shot-334",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "335",
@@ -9652,7 +9764,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "西装袖口与银色刺绣袖口之间，两只手即将相接，花艺虚化",
+      "technique": "特写 · 侧面 · 双手居中、浅景深 · 固定",
+      "direction": "“慢慢伸手，轻轻握住对方。”对焦手指交接。",
+      "shotGroupId": "shot-335",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "336",
@@ -9674,7 +9793,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "水晶灯幕下新人亲吻，新娘双臂环抱新郎，低角度画面主体失焦",
+      "technique": "中近景 · 仰视 · 双人居中、灯幕占上方 · 固定",
+      "direction": "在双方愿意的前提下自然亲吻，低机位拍摄时确保面部合焦。",
+      "shotGroupId": "shot-336",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     },
     {
       "id": "337",
@@ -9696,14 +9822,21 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一婚礼新人亲吻，清晰双人中景，水晶灯幕与通道烛台在后",
+      "technique": "中景 · 平视侧面 · 双人居中、灯幕层次 · 固定",
+      "direction": "在双方愿意的前提下轻轻拥抱亲吻，保持姿态自然。",
+      "shotGroupId": "shot-337",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张查看GitHub原图，blob SHA一致；运镜为拍摄建议"
     }
   ],
-  "next": "319",
+  "next": null,
   "checkpoint": {
-    "last": "318",
-    "next": "319",
-    "notes": "299–318逐张视觉及SHA核验完成；298–299合并，310–311为非婚礼商业海报构图参考，316为接亲多人反应构图参考；保留原图和任务；319需与318检查动作差异。"
+    "last": "337",
+    "next": null,
+    "notes": "全部337张逐张审核记录已完成；最后19张原图SHA核验一致；320–321、327–328合组；336–337机位不同独立；未修改正式网站或原图。"
   },
   "shotGroups": [
     {
@@ -14373,8 +14506,292 @@
         }
       ],
       "taskId": "3a410014-b1d7-4c17-afd0-0b52ba28c2d3"
+    },
+    {
+      "id": "shot-319",
+      "type": "single",
+      "title": "父女拥抱与交接",
+      "technique": "全景 · 正面偏侧 · 父女居中、新郎在侧 · 固定",
+      "direction": "记录父女拥抱及新郎等待的关系，不打断交接。",
+      "frames": [
+        {
+          "imageId": "319",
+          "path": "assets/d601ebe0-e108-4a16-99d8-5ef5da2a2196.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "3a410014-b1d7-4c17-afd0-0b52ba28c2d3"
+    },
+    {
+      "id": "shot-320",
+      "type": "continuous",
+      "title": "相遇至拥抱",
+      "technique": "全景 · 侧面 · 双人分居画面两端、宾客纵深 · 固定",
+      "direction": "保持两人在同一画面，记录相向走近直至拥抱。",
+      "frames": [
+        {
+          "imageId": "320",
+          "path": "assets/2b068d18-1e29-4f5d-b348-60303236ccd8.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "321",
+          "path": "assets/30612fdf-8caa-43ac-9f8a-1213fd1ad52c.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "db1e0caa-a8bb-4e4d-acf8-ded95b0ac85d"
+    },
+    {
+      "id": "shot-322",
+      "type": "single",
+      "title": "户外拥抱·新娘反应",
+      "technique": "中景 · 越肩 · 新郎背影前景、新娘面部清晰 · 固定",
+      "direction": "在新郎斜后方抓拍拥抱及新娘的表情。",
+      "frames": [
+        {
+          "imageId": "322",
+          "path": "assets/dd5b9320-e72e-4930-ba35-a0b2659b2410.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "db1e0caa-a8bb-4e4d-acf8-ded95b0ac85d"
+    },
+    {
+      "id": "shot-323",
+      "type": "single",
+      "title": "新郎等待反应",
+      "technique": "中景 · 侧面 · 花艺前景、新郎居中 · 固定",
+      "direction": "提前捕捉新郎等待与见到新娘时的自然表情。",
+      "frames": [
+        {
+          "imageId": "323",
+          "path": "assets/3dd449d5-6555-424d-a2e0-9b20467850cb.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "db1e0caa-a8bb-4e4d-acf8-ded95b0ac85d"
+    },
+    {
+      "id": "shot-324",
+      "type": "single",
+      "title": "室内拥抱·新娘特写",
+      "technique": "中近景 · 越肩 · 新娘面部与环抱双手 · 固定",
+      "direction": "从新郎身后记录新娘拥抱时的自然表情。",
+      "frames": [
+        {
+          "imageId": "324",
+          "path": "assets/5ff5119e-6131-40d6-9030-6d1caeef1d4d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "db1e0caa-a8bb-4e4d-acf8-ded95b0ac85d"
+    },
+    {
+      "id": "shot-325",
+      "type": "single",
+      "title": "First Look·背身等待",
+      "technique": "全景 · 侧面 · 新人前后排列、头纱延展 · 固定",
+      "direction": "新郎先背对新娘，新娘缓步靠近，在约定信号后自然转身。",
+      "frames": [
+        {
+          "imageId": "325",
+          "path": "assets/5494c70a-4ed1-4dcc-8700-f93051eb446d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "b86388db-ac47-4ab8-81da-150e028c0745"
+    },
+    {
+      "id": "shot-326",
+      "type": "single",
+      "title": "新娘开门出场",
+      "technique": "中全景 · 正面 · 门框中轴对称、逆光 · 后退跟拍",
+      "direction": "提前等候开门，记录新娘持花走出，勿遮挡主机位。",
+      "frames": [
+        {
+          "imageId": "326",
+          "path": "assets/149a15fc-c509-4898-9eea-d0954ff6cf70.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "41a4e714-ccda-4be0-b7ed-f7fe7f16aeed"
+    },
+    {
+      "id": "shot-327",
+      "type": "continuous",
+      "title": "全员挥手合影",
+      "technique": "中景至大全景 · 正面 · 新人居中、亲友分层 · 缓慢拉远",
+      "direction": "“大家看镜头，一起挥挥手！”先拍中央表情再拉出完整队形。",
+      "frames": [
+        {
+          "imageId": "327",
+          "path": "assets/0db899d7-e6c8-465a-b262-74571d3f3b61.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "328",
+          "path": "assets/35b934b0-ea0c-404b-a22a-3441f911b37b.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-34-1"
+    },
+    {
+      "id": "shot-329",
+      "type": "single",
+      "title": "新娘全身与拖尾",
+      "technique": "大全景 · 正面偏侧 · 舞台中轴、裙摆完整 · 缓慢推进",
+      "direction": "“身体侧过去，轻轻回头。”整理拖尾后拍完整场布。",
+      "frames": [
+        {
+          "imageId": "329",
+          "path": "assets/1314908b-140f-4f11-97f6-dfe3854548c8.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "9339d444-abb0-43e5-bf14-e3212cce2e36"
+    },
+    {
+      "id": "shot-330",
+      "type": "single",
+      "title": "新娘回眸",
+      "technique": "中景 · 斜侧 · 新娘居中、逆光轮廓 · 固定",
+      "direction": "“抱好花束，肩膀放松，慢慢回头看镜头。”",
+      "frames": [
+        {
+          "imageId": "330",
+          "path": "assets/e4402f88-1243-446d-a44a-0933ee16cef9.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "9339d444-abb0-43e5-bf14-e3212cce2e36"
+    },
+    {
+      "id": "shot-331",
+      "type": "single",
+      "title": "双人折射光影",
+      "technique": "中景 · 斜侧 · 双人居中、折射前景 · 缓慢横移",
+      "direction": "“两人靠近站好，目光自然。”利用前景折射控制光斑不遮脸。",
+      "frames": [
+        {
+          "imageId": "331",
+          "path": "assets/bc833a21-fac0-4079-a09e-f4b4e51c9e60.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7eec3b1e-5d68-4f90-bff5-cfd18d645261"
+    },
+    {
+      "id": "shot-332",
+      "type": "single",
+      "title": "舞台牵手对视",
+      "technique": "全景 · 侧面 · 双人偏右、裙摆及舞台留白 · 固定",
+      "direction": "“面对面牵手，保持自然对视。”整理裙摆，注意逆光曝光。",
+      "frames": [
+        {
+          "imageId": "332",
+          "path": "assets/d80169ec-4950-450d-badc-702098184202.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7eec3b1e-5d68-4f90-bff5-cfd18d645261"
+    },
+    {
+      "id": "shot-333",
+      "type": "single",
+      "title": "牵手上台阶",
+      "technique": "全景 · 背面斜侧 · 台阶纵深、拖尾完整 · 跟拍",
+      "direction": "“牵手慢慢上台阶，回头看对方。”留意裙摆和脚下安全。",
+      "frames": [
+        {
+          "imageId": "333",
+          "path": "assets/5f668d49-3829-4bbe-af45-fb30529c0cc5.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7eec3b1e-5d68-4f90-bff5-cfd18d645261"
+    },
+    {
+      "id": "shot-334",
+      "type": "single",
+      "title": "双人牵手回眸",
+      "technique": "中全景 · 背面斜侧 · 双人分居两侧、牵手居中 · 固定",
+      "direction": "“牵着手往前走两步，再一起回头笑。”",
+      "frames": [
+        {
+          "imageId": "334",
+          "path": "assets/2c0df119-1c7e-47e6-b00e-51dfbe4e21a3.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7eec3b1e-5d68-4f90-bff5-cfd18d645261"
+    },
+    {
+      "id": "shot-335",
+      "type": "single",
+      "title": "伸手相握细节",
+      "technique": "特写 · 侧面 · 双手居中、浅景深 · 固定",
+      "direction": "“慢慢伸手，轻轻握住对方。”对焦手指交接。",
+      "frames": [
+        {
+          "imageId": "335",
+          "path": "assets/91a4f2a2-0afd-48a9-8f28-6c59d782e437.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "3fff18ce-e8a4-46a2-b111-79166317efa5"
+    },
+    {
+      "id": "shot-336",
+      "type": "single",
+      "title": "亲吻·低机位",
+      "technique": "中近景 · 仰视 · 双人居中、灯幕占上方 · 固定",
+      "direction": "在双方愿意的前提下自然亲吻，低机位拍摄时确保面部合焦。",
+      "frames": [
+        {
+          "imageId": "336",
+          "path": "assets/ea6010c3-478f-4bc7-bc69-fbaf9983dbbb.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "21635714-d601-44a8-aa89-a8c1ecb32bd1"
+    },
+    {
+      "id": "shot-337",
+      "type": "single",
+      "title": "亲吻·平视中景",
+      "technique": "中景 · 平视侧面 · 双人居中、灯幕层次 · 固定",
+      "direction": "在双方愿意的前提下轻轻拥抱亲吻，保持姿态自然。",
+      "frames": [
+        {
+          "imageId": "337",
+          "path": "assets/d13463bf-b2e7-4229-a8e7-09dc6d3b9e25.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "21635714-d601-44a8-aa89-a8c1ecb32bd1"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 276
+  "displayShotCount": 293
 }
