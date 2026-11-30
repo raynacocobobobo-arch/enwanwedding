@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 138,
+  "reviewed": 158,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -4052,7 +4052,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "穿红色喜服的白狗",
+      "technique": "中近景·平视·宠物居中·固定",
+      "direction": "用玩具吸引宠物看镜头，不勉强摆姿。",
+      "shotGroupId": "shot-139",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "140",
@@ -4074,7 +4081,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "化妆师整理发型，新娘招手",
+      "technique": "中景·斜侧·人物居右·固定",
+      "direction": "化妆继续，新娘微笑挥手。",
+      "shotGroupId": "shot-140",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "141",
@@ -4096,7 +4110,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "化妆刷触及新娘嘴唇",
+      "technique": "近景·侧前方·面部与手部·固定",
+      "direction": "保持自然表情，化妆师补唇妆。",
+      "shotGroupId": "shot-141",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "142",
@@ -4118,7 +4139,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "镜中中式礼服女子、伴娘与发饰整理",
+      "technique": "中景·镜面正视·双人层次·固定",
+      "direction": "伴娘靠近新娘，一起看手机。",
+      "shotGroupId": "shot-142",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "143",
@@ -4140,7 +4168,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "镜中短发女子手持口红",
+      "technique": "近景·过肩镜面·前景虚化·固定",
+      "direction": "对镜轻轻涂口红。",
+      "shotGroupId": "shot-143",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "144",
@@ -4162,7 +4197,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "单眼与眼妆工具",
+      "technique": "特写·平视·眼睛居中·固定",
+      "direction": "轻抬眼睛，保留化妆动作。",
+      "shotGroupId": "shot-144",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "145",
@@ -4184,7 +4226,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "镜中女子单手试戴耳饰",
+      "technique": "近景·镜面正视·前景手部虚化·固定",
+      "direction": "拿耳饰贴近耳垂，再自然眨眼。",
+      "shotGroupId": "shot-145",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "146",
@@ -4206,7 +4255,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同镜面女子双手试戴耳饰并眨眼",
+      "technique": "近景·镜面正视·前景手部虚化·固定",
+      "direction": "拿耳饰贴近耳垂，再自然眨眼。",
+      "shotGroupId": "shot-145",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "147",
@@ -4228,7 +4284,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "中式新娘侧脸与垂挂耳饰",
+      "technique": "近景·侧面·耳饰与侧脸·固定",
+      "direction": "轻扶耳饰，稍微转头。",
+      "shotGroupId": "shot-147",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "148",
@@ -4250,7 +4313,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "金色礼服新娘比耶",
+      "technique": "中近景·正面·人物居中·固定",
+      "direction": "看镜头微笑，比一个耶。",
+      "shotGroupId": "shot-148",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "149",
@@ -4272,7 +4342,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白色礼服新娘站于窗旁挥手",
+      "technique": "中景·斜侧·倾斜构图·固定",
+      "direction": "看镜头，单手自然挥动。",
+      "shotGroupId": "shot-149",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "150",
@@ -4294,7 +4371,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白色礼服新娘在窗前双手挥舞",
+      "technique": "中全景·正面·倾斜构图·固定",
+      "direction": "双手挥动，放松微笑。",
+      "shotGroupId": "shot-150",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "151",
@@ -4316,7 +4400,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "侧脸女子扶窗，红双喜窗花",
+      "technique": "中景·侧面·人物与窗花并列·轻移",
+      "direction": "手轻扶窗框，看向窗外。",
+      "shotGroupId": "shot-151",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "152",
@@ -4338,7 +4429,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "长发女子背对镜头打开窗户",
+      "technique": "中景·背面·窗框对称·轻推",
+      "direction": "双手轻扶窗框，望向庭院。",
+      "shotGroupId": "shot-152",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "153",
@@ -4360,7 +4458,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女子长发背影近景",
+      "technique": "近景至中景·背面转侧面·主体居中·拉出",
+      "direction": "先背对镜头，再缓慢回头看镜头。",
+      "shotGroupId": "shot-153",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "154",
@@ -4382,7 +4487,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同女子转头看镜头，景别扩大",
+      "technique": "近景至中景·背面转侧面·主体居中·拉出",
+      "direction": "先背对镜头，再缓慢回头看镜头。",
+      "shotGroupId": "shot-153",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "155",
@@ -4404,7 +4516,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "草地旁金色刺绣裙摆",
+      "technique": "特写·低角度侧面·裙摆与绿植·跟拍",
+      "direction": "慢慢迈步，让裙摆自然摆动。",
+      "shotGroupId": "shot-155",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "156",
@@ -4426,7 +4545,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "绿植前中式新娘侧背影与头饰",
+      "technique": "中景·侧后方·人物居右·慢移",
+      "direction": "持饰物缓步向前，轻回头。",
+      "shotGroupId": "shot-156",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "157",
@@ -4448,7 +4574,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "粉色旗袍女子侧坐持卡，喜字灯罩前景",
+      "technique": "中近景·斜侧俯拍·灯具前景·固定",
+      "direction": "坐在沙发上，慢慢阅读誓言卡。",
+      "shotGroupId": "shot-157",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "158",
@@ -4470,7 +4603,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同女子与沙发、喜字台灯及花饰完整入画",
+      "technique": "中景·侧前方·人物与灯具平衡·固定",
+      "direction": "持卡贴近胸口，安静望向窗外。",
+      "shotGroupId": "shot-158",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "159",
@@ -8439,11 +8579,11 @@
       "status": "pending"
     }
   ],
-  "next": "139",
+  "next": "159",
   "checkpoint": {
-    "last": "138",
-    "next": "139",
-    "notes": "119–138共20张已审，120与116跨组合并，125–126合组，进入女方细节空镜。"
+    "last": "158",
+    "next": "159",
+    "notes": "139–158共20张；耳饰试戴与回眸画面合组，159已看作跨批次预览，下一批保存。"
   },
   "shotGroups": [
     {
@@ -10403,8 +10543,308 @@
         }
       ],
       "taskId": "legacy-bride-4-5"
+    },
+    {
+      "id": "shot-139",
+      "type": "single",
+      "title": "婚礼宠物",
+      "technique": "中近景·平视·宠物居中·固定",
+      "direction": "用玩具吸引宠物看镜头，不勉强摆姿。",
+      "frames": [
+        {
+          "imageId": "139",
+          "path": "assets/37b79da6-b76d-4c63-b8a7-e4b5fd4f2c60.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7e3a883b-7a24-4a8e-a556-e026e942e5ad"
+    },
+    {
+      "id": "shot-140",
+      "type": "single",
+      "title": "化妆时招手",
+      "technique": "中景·斜侧·人物居右·固定",
+      "direction": "化妆继续，新娘微笑挥手。",
+      "frames": [
+        {
+          "imageId": "140",
+          "path": "assets/a50c86df-a0f4-4ac1-97c0-eff960220753.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "5a884977-ebfb-402d-ad6e-062687954176"
+    },
+    {
+      "id": "shot-141",
+      "type": "single",
+      "title": "唇妆过程",
+      "technique": "近景·侧前方·面部与手部·固定",
+      "direction": "保持自然表情，化妆师补唇妆。",
+      "frames": [
+        {
+          "imageId": "141",
+          "path": "assets/39404f40-d026-49c1-ab4b-c260670d37a5.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "5a884977-ebfb-402d-ad6e-062687954176"
+    },
+    {
+      "id": "shot-142",
+      "type": "single",
+      "title": "妆造与伴娘互动",
+      "technique": "中景·镜面正视·双人层次·固定",
+      "direction": "伴娘靠近新娘，一起看手机。",
+      "frames": [
+        {
+          "imageId": "142",
+          "path": "assets/bf45aa17-8feb-4c36-8d4a-6bf46efd7f8f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "5a884977-ebfb-402d-ad6e-062687954176"
+    },
+    {
+      "id": "shot-143",
+      "type": "single",
+      "title": "镜前补唇妆",
+      "technique": "近景·过肩镜面·前景虚化·固定",
+      "direction": "对镜轻轻涂口红。",
+      "frames": [
+        {
+          "imageId": "143",
+          "path": "assets/90508b5a-0688-48d7-9cb4-a655f6dd3358.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-5-2"
+    },
+    {
+      "id": "shot-144",
+      "type": "single",
+      "title": "眼妆细节",
+      "technique": "特写·平视·眼睛居中·固定",
+      "direction": "轻抬眼睛，保留化妆动作。",
+      "frames": [
+        {
+          "imageId": "144",
+          "path": "assets/bc6bc63a-35c6-4163-a5cd-4d967f64193e.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-5-3"
+    },
+    {
+      "id": "shot-145",
+      "type": "continuous",
+      "title": "镜前试戴耳饰",
+      "technique": "近景·镜面正视·前景手部虚化·固定",
+      "direction": "拿耳饰贴近耳垂，再自然眨眼。",
+      "frames": [
+        {
+          "imageId": "145",
+          "path": "assets/0e24eaf7-37a7-4798-b88f-20e730f870bb.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "146",
+          "path": "assets/b7b6b1c6-3fa0-4888-a957-894004f5138a.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-5-5"
+    },
+    {
+      "id": "shot-147",
+      "type": "single",
+      "title": "中式耳饰佩戴",
+      "technique": "近景·侧面·耳饰与侧脸·固定",
+      "direction": "轻扶耳饰，稍微转头。",
+      "frames": [
+        {
+          "imageId": "147",
+          "path": "assets/e4f35d12-7837-4078-9cca-524db435709b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-5-5"
+    },
+    {
+      "id": "shot-148",
+      "type": "single",
+      "title": "中式新娘比耶",
+      "technique": "中近景·正面·人物居中·固定",
+      "direction": "看镜头微笑，比一个耶。",
+      "frames": [
+        {
+          "imageId": "148",
+          "path": "assets/ec3cdabe-01d2-4451-897a-996c7a69ebba.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-6-1"
+    },
+    {
+      "id": "shot-149",
+      "type": "single",
+      "title": "窗边挥手",
+      "technique": "中景·斜侧·倾斜构图·固定",
+      "direction": "看镜头，单手自然挥动。",
+      "frames": [
+        {
+          "imageId": "149",
+          "path": "assets/2ad47d5b-b09c-4b65-8766-555f95118755.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-6-1"
+    },
+    {
+      "id": "shot-150",
+      "type": "single",
+      "title": "双手挥手",
+      "technique": "中全景·正面·倾斜构图·固定",
+      "direction": "双手挥动，放松微笑。",
+      "frames": [
+        {
+          "imageId": "150",
+          "path": "assets/283525e7-3020-4e92-b6d0-11b97551020b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-6-1"
+    },
+    {
+      "id": "shot-151",
+      "type": "single",
+      "title": "喜字窗边侧脸",
+      "technique": "中景·侧面·人物与窗花并列·轻移",
+      "direction": "手轻扶窗框，看向窗外。",
+      "frames": [
+        {
+          "imageId": "151",
+          "path": "assets/980dcdb8-c5d2-4d5b-ae14-d7e19fa73861.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-6-2"
+    },
+    {
+      "id": "shot-152",
+      "type": "single",
+      "title": "窗边背影",
+      "technique": "中景·背面·窗框对称·轻推",
+      "direction": "双手轻扶窗框，望向庭院。",
+      "frames": [
+        {
+          "imageId": "152",
+          "path": "assets/3588cfec-f2f1-4253-9db3-86f19124ad80.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-6-2"
+    },
+    {
+      "id": "shot-153",
+      "type": "continuous",
+      "title": "回眸",
+      "technique": "近景至中景·背面转侧面·主体居中·拉出",
+      "direction": "先背对镜头，再缓慢回头看镜头。",
+      "frames": [
+        {
+          "imageId": "153",
+          "path": "assets/4a601f1d-531f-43d9-91c7-299ca20aed0f.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "154",
+          "path": "assets/4ef311c2-e33b-4ecc-a973-2dbb3c509bf2.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-6-3"
+    },
+    {
+      "id": "shot-155",
+      "type": "single",
+      "title": "中式裙摆",
+      "technique": "特写·低角度侧面·裙摆与绿植·跟拍",
+      "direction": "慢慢迈步，让裙摆自然摆动。",
+      "frames": [
+        {
+          "imageId": "155",
+          "path": "assets/db89ee6b-d0bc-4e4b-a793-a42adc381d96.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "8a323e60-10d3-492c-921f-897aadefa116"
+    },
+    {
+      "id": "shot-156",
+      "type": "single",
+      "title": "中式新娘侧背影",
+      "technique": "中景·侧后方·人物居右·慢移",
+      "direction": "持饰物缓步向前，轻回头。",
+      "frames": [
+        {
+          "imageId": "156",
+          "path": "assets/e302660c-17c1-4642-93e6-9374d9e5242b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "8a323e60-10d3-492c-921f-897aadefa116"
+    },
+    {
+      "id": "shot-157",
+      "type": "single",
+      "title": "沙发侧面阅读誓言",
+      "technique": "中近景·斜侧俯拍·灯具前景·固定",
+      "direction": "坐在沙发上，慢慢阅读誓言卡。",
+      "frames": [
+        {
+          "imageId": "157",
+          "path": "assets/5ed91bb7-017e-4649-b3e9-4f1dc4810428.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "02883a9a-d77e-492f-a37c-967185853bac"
+    },
+    {
+      "id": "shot-158",
+      "type": "single",
+      "title": "沙发持誓言卡",
+      "technique": "中景·侧前方·人物与灯具平衡·固定",
+      "direction": "持卡贴近胸口，安静望向窗外。",
+      "frames": [
+        {
+          "imageId": "158",
+          "path": "assets/0a2399a5-444f-4025-ad5b-ca0c5d82f0d9.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "02883a9a-d77e-492f-a37c-967185853bac"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 113
+  "displayShotCount": 131
 }
