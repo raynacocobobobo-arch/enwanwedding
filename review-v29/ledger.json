@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 78,
+  "reviewed": 98,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -2312,7 +2312,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎坐着，伴郎围在两侧和背后按肩",
+      "technique": "中近景 · 斜俯 · 新郎居中、伴郎围合 · 固定",
+      "direction": "“帮新郎揉揉肩，边聊边笑。”",
+      "shotGroupId": "shot-079",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "080",
@@ -2334,7 +2341,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗边四人，伴郎递蓝西服并整理白衬衫领口",
+      "technique": "中远景 · 侧面 · 门框前景、人物横排 · 固定",
+      "direction": "“帮他整理领口，把西服递给他。”",
+      "shotGroupId": "shot-080",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "081",
@@ -2356,7 +2370,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "马甲男子的手拉着蓝西服，白衬衫肩部近距离入画",
+      "technique": "特写 · 侧后方 · 手和衣料为主体 · 固定",
+      "direction": "“帮他把西服袖子穿好，动作放慢。”",
+      "shotGroupId": "shot-081",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "082",
@@ -2378,7 +2399,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "双手整理蓝西服新郎的白衬衫领口",
+      "technique": "特写 · 侧前方 · 双手与领口居中 · 固定",
+      "direction": "“把领口整理平整，再松开手。”",
+      "shotGroupId": "shot-082",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "083",
@@ -2400,7 +2428,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗前蓝西服新郎与三名马甲伴郎转身面向镜头",
+      "technique": "中景 · 正面 · 新郎居中、伴郎分列 · 固定",
+      "direction": "“站好，双手抱胸，转头看镜头。”",
+      "shotGroupId": "shot-083",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "084",
@@ -2422,7 +2457,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "双手持手机，屏幕显示四人自拍构图",
+      "technique": "特写 · 越肩 · 手机屏幕居中 · 固定",
+      "direction": "“举好手机，大家看屏幕笑。”",
+      "shotGroupId": "shot-084",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "085",
@@ -2444,7 +2486,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "四人窗边合拍，右侧门框前景",
+      "technique": "中远景至中景 · 正面 · 门框前景渐退 · 推进",
+      "direction": "“靠近新郎，搭着肩，一起看手机笑。”",
+      "shotGroupId": "shot-085",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "086",
@@ -2466,7 +2515,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一组人自拍动作延续，景别收紧",
+      "technique": "中远景至中景 · 正面 · 门框前景渐退 · 推进",
+      "direction": "“靠近新郎，搭着肩，一起看手机笑。”",
+      "shotGroupId": "shot-085",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "087",
@@ -2488,7 +2544,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "手中红色烫金红包叠放",
+      "technique": "特写 · 斜俯 · 红包铺满画面 · 固定",
+      "direction": "“一张张慢慢翻动红包，露出金色图案。”",
+      "shotGroupId": "shot-087",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "088",
@@ -2510,7 +2573,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一红包及手部，图案位置略变",
+      "technique": "特写 · 斜俯 · 红包铺满画面 · 固定",
+      "direction": "“一张张慢慢翻动红包，露出金色图案。”",
+      "shotGroupId": "shot-087",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "089",
@@ -2532,7 +2602,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "浅背景前三只红包悬空",
+      "technique": "特写 · 仰拍 · 浅色背景留白 · 固定",
+      "direction": "“把几只红包向上抛，保持画面干净。”",
+      "shotGroupId": "shot-089",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "090",
@@ -2554,7 +2631,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑白画面，戴墨镜新郎走过门口，白衣伴郎在前后",
+      "technique": "中景至中近景 · 侧前方 · 伴郎作前景 · 推进",
+      "direction": "“跟着伴郎往前走，再转头看镜头。”",
+      "shotGroupId": "shot-090",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "091",
@@ -2576,7 +2660,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一门口新郎回头，伴郎肩部遮挡两侧",
+      "technique": "中景至中近景 · 侧前方 · 伴郎作前景 · 推进",
+      "direction": "“跟着伴郎往前走，再转头看镜头。”",
+      "shotGroupId": "shot-090",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "092",
@@ -2598,7 +2689,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "门口多人低头整理胸花，画质较低",
+      "technique": "中近景 · 侧前方 · 多人手部与表情 · 固定",
+      "direction": "记录亲友互相佩戴胸花的自然动作。",
+      "shotGroupId": "shot-092",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "093",
@@ -2620,7 +2718,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红袖手整理蓝西服男子的领结",
+      "technique": "特写 · 侧前方 · 领结与双手居中 · 固定",
+      "direction": "“帮儿子把领结摆正，慢慢来。”",
+      "shotGroupId": "shot-093",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "094",
@@ -2642,7 +2747,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗前父母分站中式服装新郎前后整理衣服",
+      "technique": "中景至中近景 · 侧面转侧前方 · 三人关系、喜字作背景 · 横移",
+      "direction": "“妈妈整理衣襟，爸爸帮忙拉平肩部。”",
+      "shotGroupId": "shot-094",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "095",
@@ -2664,7 +2776,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同三人同喜字窗景，父母动作延续，角度转向正侧前方",
+      "technique": "中景至中近景 · 侧面转侧前方 · 三人关系、喜字作背景 · 横移",
+      "direction": "“妈妈整理衣襟，爸爸帮忙拉平肩部。”",
+      "shotGroupId": "shot-094",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "096",
@@ -2686,7 +2805,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父亲与黑衣新郎面对面，双手整理红色领带",
+      "technique": "中景 · 侧面 · 双人对置 · 固定",
+      "direction": "“帮儿子整理领带，顺便说几句心里话。”",
+      "shotGroupId": "shot-096",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "097",
@@ -2708,7 +2834,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣母亲和黑衣新郎并肩比手势",
+      "technique": "中景 · 正面 · 双人居中、喜字背景 · 固定",
+      "direction": "“靠近一点，一起比个耶，看镜头。”",
+      "shotGroupId": "shot-097",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "098",
@@ -2730,7 +2863,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣新郎持捧花，众亲友在客厅喜字前聚集",
+      "technique": "全景 · 正面 · 新郎居中、亲友前后排 · 固定",
+      "direction": "“大家往中间靠，看镜头，一起笑。”",
+      "shotGroupId": "shot-098",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "099",
@@ -8019,11 +8159,11 @@
       "status": "pending"
     }
   ],
-  "next": "079",
+  "next": "099",
   "checkpoint": {
-    "last": "078",
-    "next": "079",
-    "notes": "059–078共20张已审；079也已预览用于跨批对照，与078机位和动作不同，下一批单独归类。065是多人分屏剪辑参考，指导逐人拍摄。"
+    "last": "098",
+    "next": "099",
+    "notes": "079–098共20张完成，伴郎及男方亲友环节结束；079揉肩与078捶腿独立展示，085–086、087–088、090–091、094–095合组。"
   },
   "shotGroups": [
     {
@@ -9143,8 +9283,288 @@
         }
       ],
       "taskId": "b39c6b89-3409-4891-b37a-0d652b218144"
+    },
+    {
+      "id": "shot-079",
+      "type": "single",
+      "title": "伴郎揉肩",
+      "technique": "中近景 · 斜俯 · 新郎居中、伴郎围合 · 固定",
+      "direction": "“帮新郎揉揉肩，边聊边笑。”",
+      "frames": [
+        {
+          "imageId": "079",
+          "path": "assets/8d086ecf-e1ea-4b28-bdb0-1621f2617b80.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "b39c6b89-3409-4891-b37a-0d652b218144"
+    },
+    {
+      "id": "shot-080",
+      "type": "single",
+      "title": "伴郎帮忙换装",
+      "technique": "中远景 · 侧面 · 门框前景、人物横排 · 固定",
+      "direction": "“帮他整理领口，把西服递给他。”",
+      "frames": [
+        {
+          "imageId": "080",
+          "path": "assets/45ef6b9f-6c38-49d6-b869-e278ee37ccca.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "60c5cc97-eeea-4f19-94e4-50511fe750b6"
+    },
+    {
+      "id": "shot-081",
+      "type": "single",
+      "title": "帮新郎穿西服",
+      "technique": "特写 · 侧后方 · 手和衣料为主体 · 固定",
+      "direction": "“帮他把西服袖子穿好，动作放慢。”",
+      "frames": [
+        {
+          "imageId": "081",
+          "path": "assets/502ac2ec-125c-4645-bd8b-4ae7da5b064f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "60c5cc97-eeea-4f19-94e4-50511fe750b6"
+    },
+    {
+      "id": "shot-082",
+      "type": "single",
+      "title": "帮新郎整理领口",
+      "technique": "特写 · 侧前方 · 双手与领口居中 · 固定",
+      "direction": "“把领口整理平整，再松开手。”",
+      "frames": [
+        {
+          "imageId": "082",
+          "path": "assets/631a3d14-f635-4392-9d3b-849f16ca9f5f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "60c5cc97-eeea-4f19-94e4-50511fe750b6"
+    },
+    {
+      "id": "shot-083",
+      "type": "single",
+      "title": "换装完成集体造型",
+      "technique": "中景 · 正面 · 新郎居中、伴郎分列 · 固定",
+      "direction": "“站好，双手抱胸，转头看镜头。”",
+      "frames": [
+        {
+          "imageId": "083",
+          "path": "assets/2a3c437a-420f-4dce-b92b-34bc88ce6715.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "60c5cc97-eeea-4f19-94e4-50511fe750b6"
+    },
+    {
+      "id": "shot-084",
+      "type": "single",
+      "title": "手机自拍画面",
+      "technique": "特写 · 越肩 · 手机屏幕居中 · 固定",
+      "direction": "“举好手机，大家看屏幕笑。”",
+      "frames": [
+        {
+          "imageId": "084",
+          "path": "assets/3f8443b1-b0aa-4461-9013-ab4cc5830226.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "2c3dd799-61f6-4715-bd5e-74019e6704f7"
+    },
+    {
+      "id": "shot-085",
+      "type": "continuous",
+      "title": "伴郎团自拍",
+      "technique": "中远景至中景 · 正面 · 门框前景渐退 · 推进",
+      "direction": "“靠近新郎，搭着肩，一起看手机笑。”",
+      "frames": [
+        {
+          "imageId": "085",
+          "path": "assets/66cb001e-c88b-45df-9dcf-4db4debc68fd.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "086",
+          "path": "assets/e3403993-2408-4dc7-9d3c-1ce5d7709321.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "2c3dd799-61f6-4715-bd5e-74019e6704f7"
+    },
+    {
+      "id": "shot-087",
+      "type": "continuous",
+      "title": "清点红包特写",
+      "technique": "特写 · 斜俯 · 红包铺满画面 · 固定",
+      "direction": "“一张张慢慢翻动红包，露出金色图案。”",
+      "frames": [
+        {
+          "imageId": "087",
+          "path": "assets/6f6769d7-d2b6-4bae-b61a-1b6b51573b94.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "088",
+          "path": "assets/9e4e4834-3948-44d0-98e8-1630f389d97d.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "4f00b3f7-8f9b-4b1b-9dda-6dfc1925c09f"
+    },
+    {
+      "id": "shot-089",
+      "type": "single",
+      "title": "红包抛起特写",
+      "technique": "特写 · 仰拍 · 浅色背景留白 · 固定",
+      "direction": "“把几只红包向上抛，保持画面干净。”",
+      "frames": [
+        {
+          "imageId": "089",
+          "path": "assets/6b622749-6d4e-49ad-bf80-83b1fa4ef465.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4f00b3f7-8f9b-4b1b-9dda-6dfc1925c09f"
+    },
+    {
+      "id": "shot-090",
+      "type": "continuous",
+      "title": "戴墨镜走位回头",
+      "technique": "中景至中近景 · 侧前方 · 伴郎作前景 · 推进",
+      "direction": "“跟着伴郎往前走，再转头看镜头。”",
+      "frames": [
+        {
+          "imageId": "090",
+          "path": "assets/671487d7-fd09-4dca-b792-2a6fe149052b.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "091",
+          "path": "assets/8b372e7a-c3b5-4047-becb-141eca9179c7.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "f8cdc08d-52ae-4634-b514-65df19b8c842"
+    },
+    {
+      "id": "shot-092",
+      "type": "single",
+      "title": "亲友佩戴胸花",
+      "technique": "中近景 · 侧前方 · 多人手部与表情 · 固定",
+      "direction": "记录亲友互相佩戴胸花的自然动作。",
+      "frames": [
+        {
+          "imageId": "092",
+          "path": "assets/2d352214-2933-419d-a812-cbaa70422096.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-11-3"
+    },
+    {
+      "id": "shot-093",
+      "type": "single",
+      "title": "母亲扶正领结",
+      "technique": "特写 · 侧前方 · 领结与双手居中 · 固定",
+      "direction": "“帮儿子把领结摆正，慢慢来。”",
+      "frames": [
+        {
+          "imageId": "093",
+          "path": "assets/e51e46c1-7689-4d98-94ad-fda28e5b552b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-11-4"
+    },
+    {
+      "id": "shot-094",
+      "type": "continuous",
+      "title": "父母共同整理礼服",
+      "technique": "中景至中近景 · 侧面转侧前方 · 三人关系、喜字作背景 · 横移",
+      "direction": "“妈妈整理衣襟，爸爸帮忙拉平肩部。”",
+      "frames": [
+        {
+          "imageId": "094",
+          "path": "assets/fbdd940a-b01f-4436-985a-bf17d792378c.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "095",
+          "path": "assets/06c0787d-47e2-4e3b-903d-7b52f6adf256.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-11-4"
+    },
+    {
+      "id": "shot-096",
+      "type": "single",
+      "title": "父亲整理领带并叮嘱",
+      "technique": "中景 · 侧面 · 双人对置 · 固定",
+      "direction": "“帮儿子整理领带，顺便说几句心里话。”",
+      "frames": [
+        {
+          "imageId": "096",
+          "path": "assets/5ef186c5-f670-458d-9870-7dfeec772cde.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-11-5"
+    },
+    {
+      "id": "shot-097",
+      "type": "single",
+      "title": "母子合影",
+      "technique": "中景 · 正面 · 双人居中、喜字背景 · 固定",
+      "direction": "“靠近一点，一起比个耶，看镜头。”",
+      "frames": [
+        {
+          "imageId": "097",
+          "path": "assets/c9cfd804-97f5-4b95-b733-60ea311a617e.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "f351476c-5ffa-4811-8c22-7b95b95a3b79"
+    },
+    {
+      "id": "shot-098",
+      "type": "single",
+      "title": "亲友集体合影",
+      "technique": "全景 · 正面 · 新郎居中、亲友前后排 · 固定",
+      "direction": "“大家往中间靠，看镜头，一起笑。”",
+      "frames": [
+        {
+          "imageId": "098",
+          "path": "assets/fb6208b9-54d7-441d-bf5c-e9470868b54f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-12-3"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 65
+  "displayShotCount": 81
 }
