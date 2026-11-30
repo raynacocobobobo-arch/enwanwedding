@@ -6,12 +6,14 @@
   "reviewed": 38,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
-    "逐张查看图像，不依据文件名猜测",
-    "同组连续对照；起幅/落幅/独立/待确认，只有可观察依据才判断关联；运镜为建议而非视频事实",
-    "第一行技术：景别·角度·构图·运镜（可省略）",
+    "逐张查看真实图像，不依据文件名或任务标题猜测",
+    "同卡片内人物、场景、机位、动作高度相似的连续画面直接归入同一镜头组；不同机位、不同构图、不同动作归独立镜头；由审校者完成分类，不要求用户逐条判断",
+    "镜头组而非图片是前台指导单位：连续画面按起幅→中间幅→落幅同组并列，整组共用两行指引；标签为现场参考起落幅，不宣称是原视频完整起止帧",
+    "第一行技术：景别·角度·构图·运镜（可省略）；运镜为可执行拍摄建议",
     "第二行引导话术或表演指导（可空）",
-    "不修改必拍选拍、图片及正式网站；历史说明另列",
-    "按唯一图片路径和Git blob SHA记录；多处引用需核对各自语境"
+    "不修改必拍选拍、图片及正式网站；内部视觉观察不进入前台",
+    "按唯一图片路径及Git blob SHA记录；多处引用需核对实际语境",
+    "正式前台仅渲染shotGroups中的标题、图像、帧标签、两行指导；不展示审校意见或待确认提示"
   ],
   "items": [
     {
@@ -38,9 +40,10 @@
       "observation": "小区楼群、入口、红色拱门与道路同框，航拍斜俯视。",
       "technique": "大全景 · 航拍斜俯 · 入口置于画面下部 · 缓慢推进",
       "direction": "将婚礼拱门与楼群一起纳入画面。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-001",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "002",
@@ -66,9 +69,10 @@
       "observation": "住宅正立面、花艺门柱与红色布置；原图较小且含轮播箭头。",
       "technique": "全景 · 正面平视 · 门面居中 · 固定",
       "direction": "从门外取景，完整保留门头和两侧布置。",
-      "sequence": "独立",
-      "issue": "低分辨率且有网页箭头，后续可考虑替换，暂保留。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-002",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "003",
@@ -94,9 +98,10 @@
       "observation": "人员在墙上张贴红纸，左侧红灯笼前景；并非纯空镜。",
       "technique": "中远景 · 侧后方 · 灯笼作前景 · 固定",
       "direction": "让贴喜字的人完成张贴、抚平的动作。",
-      "sequence": "独立",
-      "issue": "属于布置过程纪实，与纯门楣静物不完全一致。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-003",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "004",
@@ -122,9 +127,10 @@
       "observation": "红色充气拱门横跨门口，建筑形成纵深。",
       "technique": "全景 · 正面略仰 · 对称构图 · 固定",
       "direction": "站在入口中轴，保留拱门文字和后方大门。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-004",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "005",
@@ -150,9 +156,10 @@
       "observation": "圆形红色窗花贴在玻璃上，背景楼群虚化。",
       "technique": "特写 · 正面 · 居中构图 · 固定",
       "direction": "对焦喜字剪纸，避免玻璃反光遮住图案。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-005",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "006",
@@ -178,9 +185,10 @@
       "observation": "大幅镂空喜字贴近镜头，局部出框，背景虚化。",
       "technique": "大特写 · 斜侧 · 局部截取 · 固定",
       "direction": "贴近喜字取景，利用镂空保留背景层次。",
-      "sequence": "独立",
-      "issue": "与005是不同图案、不同构图，不认定为同一镜头起落幅。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-006",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "007",
@@ -206,9 +214,10 @@
       "observation": "绣花喜床织物上的囍字和伸入画面的手。",
       "technique": "特写 · 斜俯 · 喜字居中 · 固定",
       "direction": "让手轻轻抚平喜被，保留刺绣细节。",
-      "sequence": "独立",
-      "issue": "不仅是空镜，包含整理喜被动作。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-007",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "008",
@@ -234,9 +243,10 @@
       "observation": "红床上的两只玩偶靠右，左半画面被虚化前景遮挡。",
       "technique": "近景 · 侧面 · 前景遮挡与右侧留主体 · 缓慢横移",
       "direction": "将玩偶并排摆好，借门边或家具作虚化前景。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-008",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "009",
@@ -262,9 +272,10 @@
       "observation": "红枣果盘与红色喜庆剪纸，背景餐具虚化。",
       "technique": "特写 · 低角度斜俯 · 果盘铺满前景 · 固定",
       "direction": "将红色喜字摆在果盘中央，整理零散果品。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-009",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "010",
@@ -290,9 +301,10 @@
       "observation": "红色带盖茶杯及右侧虚化茶具，低角度特写。",
       "technique": "特写 · 近水平侧前方 · 主杯居中偏左 · 固定",
       "direction": "让杯盖、杯身装饰完整可见。",
-      "sequence": "同组不同机位",
-      "issue": "与011茶具样式相近，建议作为两种机位，不认定同一镜头。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-010",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "011",
@@ -332,9 +344,10 @@
       "observation": "红黑双茶杯斜向排列在红托盘上；亦被敬茶仪式引用。",
       "technique": "近景 · 斜俯 · 双杯斜向构图 · 固定",
       "direction": "双杯错落摆放，露出托盘与杯盖细节。",
-      "sequence": "同组不同机位",
-      "issue": "与010可能同套茶具；第二处敬茶引用只体现道具准备，非仪式动作，后续检查该组。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-011",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "012",
@@ -360,9 +373,10 @@
       "observation": "雕花果品、喜字与香蕉，前景虚化，主体在中后层。",
       "technique": "近景 · 低机位平视 · 前景虚化 · 缓慢横移",
       "direction": "保留喜字与雕花果品，避免前景挡住主体。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-012",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "013",
@@ -388,9 +402,10 @@
       "observation": "满桌果品、雕花摆件及后方双喜字，桌面与空间同框。",
       "technique": "全景 · 正面略俯 · 中轴对称 · 固定",
       "direction": "整理桌面，完整拍下供桌及后方婚礼布置。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-013",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "014",
@@ -416,9 +431,10 @@
       "observation": "白纱帘前悬挂红喜字和小铃铛，明显逆光，偏右留白。",
       "technique": "近景 · 正面 · 主体偏右留白 · 固定",
       "direction": "理顺窗帘与挂饰，利用窗边柔光。",
-      "sequence": "独立",
-      "issue": "内容是悬挂喜字/挂饰，不是相框，当前小物件分类可容纳。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-014",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "015",
@@ -444,9 +460,10 @@
       "observation": "黑色桌面上的红色礼盒、红包、饮料及红色用品。",
       "technique": "近景 · 斜俯 · 物件错落排列 · 固定",
       "direction": "将红色用品分类摆开，露出包装图案。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-015",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "016",
@@ -472,9 +489,10 @@
       "observation": "室内长廊式客厅，左侧玻璃隔断、右侧沙发及前方果桌，透视明显。",
       "technique": "全景 · 平视 · 纵深构图 · 缓慢推进",
       "direction": "整理通道，从入口交代客厅整体布置。",
-      "sequence": "同空间不同构图",
-      "issue": "与017为相同或相似客厅，画面方向不同，无法确认同一连续镜头。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-016",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "017",
@@ -500,9 +518,10 @@
       "observation": "正对沙发与中央双喜字，左右花卉形成平衡。",
       "technique": "全景 · 正面平视 · 平衡对称 · 固定",
       "direction": "整理沙发和靠垫，完整保留喜字与两侧花艺。",
-      "sequence": "同空间不同构图",
-      "issue": "与016构成环境全景与正面布置补充。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-017",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "018",
@@ -528,9 +547,10 @@
       "observation": "蓝色织物上酒红领结，黑色配件构成四周前景。",
       "technique": "特写 · 斜俯 · 领结斜向居中 · 缓慢推进",
       "direction": "将领结摆正，利用深色配件围合主体。",
-      "sequence": "独立",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-018",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "019",
@@ -556,9 +576,10 @@
       "observation": "深蓝西服、白衬衫和领结，前景有手表及眼镜。",
       "technique": "近景 · 斜俯 · 领结居中与前景层次 · 固定",
       "direction": "把西服铺平，摆好领结，配件不要遮住衣领。",
-      "sequence": "独立",
-      "issue": "与018服装和领结不同，不应认作同一镜头。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-019",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "020",
@@ -584,10 +605,10 @@
       "observation": "暖色竖纹墙前，黑衣男子举起西服，衣摆向右展开。",
       "technique": "中景 · 侧面 · 人物居中 · 固定",
       "direction": "“双手举起西服，向上甩开。”",
-      "sequence": "疑似连续起幅",
-      "sequenceGroup": "020–021",
-      "issue": "背景、人物服装和甩衣动作吻合；021可能是后续帧，建议作为同一镜头。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-020",
+      "frameOrder": 1,
+      "frameCount": 2
     },
     {
       "id": "021",
@@ -613,10 +634,10 @@
       "observation": "同一竖纹背景，西服经过头顶并向左展开。",
       "technique": "中景 · 侧面 · 保留头顶动作空间 · 固定",
       "direction": "“顺势把西服甩过头顶，动作连贯。”",
-      "sequence": "疑似连续后续幅",
-      "sequenceGroup": "020–021",
-      "issue": "静帧无法确认完整落幅，不另当独立摆拍。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-020",
+      "frameOrder": 2,
+      "frameCount": 2
     },
     {
       "id": "022",
@@ -642,10 +663,10 @@
       "observation": "室外砖墙旁白衬衫男子举衣过头，画面有播放控件。",
       "technique": "中景 · 侧前方 · 人物偏右 · 跟随推进",
       "direction": "“把西服甩起来，顺势穿上。”",
-      "sequence": "疑似连续起幅",
-      "sequenceGroup": "022–023",
-      "issue": "与023同一户外场景、同一动作；视频截图含UI。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-022",
+      "frameOrder": 1,
+      "frameCount": 2
     },
     {
       "id": "023",
@@ -671,10 +692,10 @@
       "observation": "近距离白衬衫与深色西服掠过画面，背景明显模糊。",
       "technique": "近景 · 侧面 · 衣摆遮挡 · 跟随推进",
       "direction": "“继续甩衣，让衣摆自然掠过镜头。”",
-      "sequence": "疑似连续后续幅",
-      "sequenceGroup": "022–023",
-      "issue": "可能为甩衣转场后续，不能确定实际相机运动；有播放控件。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-022",
+      "frameOrder": 2,
+      "frameCount": 2
     },
     {
       "id": "024",
@@ -700,10 +721,10 @@
       "observation": "窗边低角度仰拍，人物双手举起深色西服，衣摆占上方。",
       "technique": "中景 · 低机位仰拍 · 衣摆占上部 · 固定",
       "direction": "“举起外套，从镜头上方甩过。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "与020–023不是同一场景，独立机位范例。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-024",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "025",
@@ -729,10 +750,10 @@
       "observation": "画面截至下巴，人物双手整理西服翻领，领结在中央。",
       "technique": "特写 · 正面略仰 · 领口居中 · 固定",
       "direction": "“双手轻拉翻领，慢慢整理。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "实际是翻领整理，不是袖口。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-025",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "026",
@@ -758,10 +779,10 @@
       "observation": "窗边白衬衫人物低头双手整理深色领带。",
       "technique": "中近景 · 侧前方 · 手与领带居中 · 固定",
       "direction": "“低头打领带，慢一点。”",
-      "sequence": "同动作不同机位",
-      "sequenceGroup": "026–027",
-      "issue": "可作同一动作的宽、紧两种机位，不足以确定同一镜头。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-026",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "027",
@@ -787,10 +808,10 @@
       "observation": "领带结及手部特写，白衬衫与浅色窗帘背景。",
       "technique": "特写 · 侧面 · 领带结居中 · 固定",
       "direction": "“把领带结慢慢收紧，手别挡住结。”",
-      "sequence": "同动作不同机位",
-      "sequenceGroup": "026–027",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-027",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "028",
@@ -816,10 +837,10 @@
       "observation": "窗边双手调整手表，表盘清楚，肩部虚化遮挡。",
       "technique": "特写 · 越肩斜俯 · 表盘居中 · 固定",
       "direction": "“抬手看表，轻轻调整表带。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-028",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "029",
@@ -845,10 +866,10 @@
       "observation": "镜中人物正面整理领口，左侧有虚化本人前景。",
       "technique": "中近景 · 越肩 · 镜中人物偏右 · 固定",
       "direction": "“看着镜子，把领口整理好。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-029",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "030",
@@ -874,10 +895,10 @@
       "observation": "走廊中人物背对镜头，双手拉西服肩领。",
       "technique": "中近景 · 背面平视 · 走廊中轴 · 跟拍",
       "direction": "“一边往前走，一边整理衣领。”",
-      "sequence": "同场景动作组",
-      "sequenceGroup": "030–031",
-      "issue": "与031同走廊和西服；更适合背面与脚步两镜剪接，不确定是否同镜。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-030",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "031",
@@ -903,10 +924,10 @@
       "observation": "贴地拍黑裤和皮鞋沿蓝色地毯走远。",
       "technique": "特写 · 背面低机位 · 纵深居中 · 跟拍",
       "direction": "“保持步速，继续往前走。”",
-      "sequence": "同场景动作组",
-      "sequenceGroup": "030–031",
-      "issue": "脚部机位显著不同，不能直接假定是030落幅。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-031",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "032",
@@ -932,10 +953,10 @@
       "observation": "手持白色挂烫机靠近红色中式衣料，蒸汽可见。",
       "technique": "特写 · 侧面 · 手与衣料居中 · 固定",
       "direction": "“沿衣料缓慢熨烫，让蒸汽自然升起。”",
-      "sequence": "疑似连续动作",
-      "sequenceGroup": "032–033",
-      "issue": "挂烫机、红衣及光线相近，可能同一动作的前后幅。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-032",
+      "frameOrder": 1,
+      "frameCount": 2
     },
     {
       "id": "033",
@@ -961,10 +982,10 @@
       "observation": "逆光中白色挂烫机贴近红衣，蒸汽漫开。",
       "technique": "特写 · 侧逆光 · 衣料占左侧 · 固定",
       "direction": "“继续熨烫，保留蒸汽穿过光线的过程。”",
-      "sequence": "疑似连续动作",
-      "sequenceGroup": "032–033",
-      "issue": "静帧不足以确认实际先后或机位是否移动。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-032",
+      "frameOrder": 2,
+      "frameCount": 2
     },
     {
       "id": "034",
@@ -990,10 +1011,10 @@
       "observation": "红色中式服装腰部，手整理带金属饰片的黑色腰带。",
       "technique": "特写 · 侧前方 · 腰带居中 · 固定",
       "direction": "“慢慢扣紧腰带，再轻轻拉正。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-034",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "035",
@@ -1019,10 +1040,10 @@
       "observation": "背面头部与红色宽袖，手扶黑色帽饰。",
       "technique": "近景 · 背面 · 手与帽饰居中 · 固定",
       "direction": "“抬手扶正帽子，停一下。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-035",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "036",
@@ -1048,10 +1069,10 @@
       "observation": "红色中式衣料和手部，局部衣襟/系带。",
       "technique": "特写 · 斜俯 · 手与衣襟居中 · 固定",
       "direction": "“慢慢拉开系带，露出手部动作。”",
-      "sequence": "疑似连续动作",
-      "sequenceGroup": "036–037",
-      "issue": "同红衣系带细节，可能是连贯整理动作；先后待确认。",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-036",
+      "frameOrder": 1,
+      "frameCount": 2
     },
     {
       "id": "037",
@@ -1077,10 +1098,10 @@
       "observation": "双手在红色衣料上调整红色系带。",
       "technique": "特写 · 斜俯 · 系带居中 · 固定",
       "direction": "“双手把系带系好，动作慢一点。”",
-      "sequence": "疑似连续动作",
-      "sequenceGroup": "036–037",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-036",
+      "frameOrder": 2,
+      "frameCount": 2
     },
     {
       "id": "038",
@@ -1106,10 +1127,10 @@
       "observation": "红色中式外衣肩背处，右侧手拉整衣料，侧逆光。",
       "technique": "近景 · 侧后方 · 肩部与衣料占画面 · 固定",
       "direction": "“把肩部衣料拉平，整理好衣领。”",
-      "sequence": "独立",
-      "sequenceGroup": "",
-      "issue": "",
-      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议",
+      "shotGroupId": "shot-038",
+      "frameOrder": 1,
+      "frameCount": 1
     },
     {
       "id": "039",
@@ -7722,6 +7743,578 @@
   "checkpoint": {
     "last": "038",
     "next": "039",
-    "notes": "共同开场、男方细节空镜及穿衣已审。020–021、022–023、032–033、036–037疑似连续帧；026–027、030–031同动作不同机位。011敬茶引用待复核。"
-  }
+    "notes": "38张已审，归为34个独立展示镜头；4组双幅连续镜头（020–021、022–023、032–033、036–037）。026与027、030与031分别为独立机位。后续继续直接归类并维护shotGroups。"
+  },
+  "shotGroups": [
+    {
+      "id": "shot-001",
+      "type": "single",
+      "title": "小区 / 房子外景 / 大门口全景",
+      "technique": "大全景 · 航拍斜俯 · 入口置于画面下部 · 缓慢推进",
+      "direction": "将婚礼拱门与楼群一起纳入画面。",
+      "frames": [
+        {
+          "imageId": "001",
+          "path": "assets/82909d4b-45ac-4346-b496-c70b067fff61.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-2-1"
+    },
+    {
+      "id": "shot-002",
+      "type": "single",
+      "title": "小区 / 房子外景 / 大门口全景",
+      "technique": "全景 · 正面平视 · 门面居中 · 固定",
+      "direction": "从门外取景，完整保留门头和两侧布置。",
+      "frames": [
+        {
+          "imageId": "002",
+          "path": "assets/0b8ba274-72fc-42b2-99a5-d03fd1f46409.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-2-1"
+    },
+    {
+      "id": "shot-003",
+      "type": "single",
+      "title": "门楣喜字与对联",
+      "technique": "中远景 · 侧后方 · 灯笼作前景 · 固定",
+      "direction": "让贴喜字的人完成张贴、抚平的动作。",
+      "frames": [
+        {
+          "imageId": "003",
+          "path": "assets/6b10d865-cee3-43cd-932e-f2be4413992e.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-2-2"
+    },
+    {
+      "id": "shot-004",
+      "type": "single",
+      "title": "拱门",
+      "technique": "全景 · 正面略仰 · 对称构图 · 固定",
+      "direction": "站在入口中轴，保留拱门文字和后方大门。",
+      "frames": [
+        {
+          "imageId": "004",
+          "path": "assets/8e3efe15-7a7b-4288-b637-dcd9f1721caa.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "85595cb6-ea06-41d6-9ff0-a7a5eb2e120f"
+    },
+    {
+      "id": "shot-005",
+      "type": "single",
+      "title": "喜字 / 窗花 / 拉花",
+      "technique": "特写 · 正面 · 居中构图 · 固定",
+      "direction": "对焦喜字剪纸，避免玻璃反光遮住图案。",
+      "frames": [
+        {
+          "imageId": "005",
+          "path": "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-1"
+    },
+    {
+      "id": "shot-006",
+      "type": "single",
+      "title": "喜字 / 窗花 / 拉花",
+      "technique": "大特写 · 斜侧 · 局部截取 · 固定",
+      "direction": "贴近喜字取景，利用镂空保留背景层次。",
+      "frames": [
+        {
+          "imageId": "006",
+          "path": "assets/ec14191b-97fc-4719-865e-d7a2fb6979f0.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-1"
+    },
+    {
+      "id": "shot-007",
+      "type": "single",
+      "title": "喜床与四件套",
+      "technique": "特写 · 斜俯 · 喜字居中 · 固定",
+      "direction": "让手轻轻抚平喜被，保留刺绣细节。",
+      "frames": [
+        {
+          "imageId": "007",
+          "path": "assets/1b3e77f7-d9b4-4830-acd5-2d4c83a01261.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-2"
+    },
+    {
+      "id": "shot-008",
+      "type": "single",
+      "title": "喜床与四件套",
+      "technique": "近景 · 侧面 · 前景遮挡与右侧留主体 · 缓慢横移",
+      "direction": "将玩偶并排摆好，借门边或家具作虚化前景。",
+      "frames": [
+        {
+          "imageId": "008",
+          "path": "assets/7eb8db0a-20ea-4507-9e9e-6cb943c90fe2.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-2"
+    },
+    {
+      "id": "shot-009",
+      "type": "single",
+      "title": "果盘 / 喜糖 / 茶具",
+      "technique": "特写 · 低角度斜俯 · 果盘铺满前景 · 固定",
+      "direction": "将红色喜字摆在果盘中央，整理零散果品。",
+      "frames": [
+        {
+          "imageId": "009",
+          "path": "assets/c2e10f89-a805-4400-b76b-2286e9db2da8.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-3"
+    },
+    {
+      "id": "shot-010",
+      "type": "single",
+      "title": "果盘 / 喜糖 / 茶具",
+      "technique": "特写 · 近水平侧前方 · 主杯居中偏左 · 固定",
+      "direction": "让杯盖、杯身装饰完整可见。",
+      "frames": [
+        {
+          "imageId": "010",
+          "path": "assets/a31a8184-c316-467a-9e5e-7ff62c779d79.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-3"
+    },
+    {
+      "id": "shot-011",
+      "type": "single",
+      "title": "果盘 / 喜糖 / 茶具",
+      "technique": "近景 · 斜俯 · 双杯斜向构图 · 固定",
+      "direction": "双杯错落摆放，露出托盘与杯盖细节。",
+      "frames": [
+        {
+          "imageId": "011",
+          "path": "assets/27109b8f-7982-406b-aaf2-f82999449f23.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-3"
+    },
+    {
+      "id": "shot-012",
+      "type": "single",
+      "title": "果盘 / 喜糖 / 茶具",
+      "technique": "近景 · 低机位平视 · 前景虚化 · 缓慢横移",
+      "direction": "保留喜字与雕花果品，避免前景挡住主体。",
+      "frames": [
+        {
+          "imageId": "012",
+          "path": "assets/bf7fc634-cbe8-4db9-a418-0a222514a97d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-3"
+    },
+    {
+      "id": "shot-013",
+      "type": "single",
+      "title": "果盘 / 喜糖 / 茶具",
+      "technique": "全景 · 正面略俯 · 中轴对称 · 固定",
+      "direction": "整理桌面，完整拍下供桌及后方婚礼布置。",
+      "frames": [
+        {
+          "imageId": "013",
+          "path": "assets/1db607f0-7114-445c-994d-12c5b3512c04.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-3"
+    },
+    {
+      "id": "shot-014",
+      "type": "single",
+      "title": "相框 / 摆件等小物件",
+      "technique": "近景 · 正面 · 主体偏右留白 · 固定",
+      "direction": "理顺窗帘与挂饰，利用窗边柔光。",
+      "frames": [
+        {
+          "imageId": "014",
+          "path": "assets/7bd47593-1bbd-4425-a0ad-3f610c576c83.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-7"
+    },
+    {
+      "id": "shot-015",
+      "type": "single",
+      "title": "相框 / 摆件等小物件",
+      "technique": "近景 · 斜俯 · 物件错落排列 · 固定",
+      "direction": "将红色用品分类摆开，露出包装图案。",
+      "frames": [
+        {
+          "imageId": "015",
+          "path": "assets/9c21dcd6-caf6-48f3-8a7a-1ec7497855d1.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-3-7"
+    },
+    {
+      "id": "shot-016",
+      "type": "single",
+      "title": "整体房间装饰",
+      "technique": "全景 · 平视 · 纵深构图 · 缓慢推进",
+      "direction": "整理通道，从入口交代客厅整体布置。",
+      "frames": [
+        {
+          "imageId": "016",
+          "path": "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "a3ef7a01-44b6-47be-aeea-de2c13834120"
+    },
+    {
+      "id": "shot-017",
+      "type": "single",
+      "title": "整体房间装饰",
+      "technique": "全景 · 正面平视 · 平衡对称 · 固定",
+      "direction": "整理沙发和靠垫，完整保留喜字与两侧花艺。",
+      "frames": [
+        {
+          "imageId": "017",
+          "path": "assets/be472bd7-16f8-40f4-a4fc-39cdecbf0460.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "a3ef7a01-44b6-47be-aeea-de2c13834120"
+    },
+    {
+      "id": "shot-018",
+      "type": "single",
+      "title": "服装细节",
+      "technique": "特写 · 斜俯 · 领结斜向居中 · 缓慢推进",
+      "direction": "将领结摆正，利用深色配件围合主体。",
+      "frames": [
+        {
+          "imageId": "018",
+          "path": "assets/85059265-629f-4763-aaa0-14930dd549cb.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-4-1"
+    },
+    {
+      "id": "shot-019",
+      "type": "single",
+      "title": "服装细节",
+      "technique": "近景 · 斜俯 · 领结居中与前景层次 · 固定",
+      "direction": "把西服铺平，摆好领结，配件不要遮住衣领。",
+      "frames": [
+        {
+          "imageId": "019",
+          "path": "assets/19628636-7fce-4ab0-b50d-c9960e55b0dd.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-4-1"
+    },
+    {
+      "id": "shot-020",
+      "type": "continuous",
+      "title": "侧面甩西服",
+      "technique": "中景 · 侧面 · 人物居中、留足头顶空间 · 固定",
+      "direction": "“双手举起西服，顺势甩过头顶，动作连贯。”",
+      "frames": [
+        {
+          "imageId": "020",
+          "path": "assets/d869448d-8a38-424d-9edb-72f96dc484d3.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "021",
+          "path": "assets/29bf5664-30b0-49db-812e-04f3b9522489.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-6-1"
+    },
+    {
+      "id": "shot-022",
+      "type": "continuous",
+      "title": "甩衣遮挡转场",
+      "technique": "中景至近景 · 侧前方 · 衣摆遮挡 · 推进",
+      "direction": "“把西服甩过头顶，让衣摆顺势掠过镜头。”",
+      "frames": [
+        {
+          "imageId": "022",
+          "path": "assets/eb7d0727-9709-4741-8423-2a73b3983a9a.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "023",
+          "path": "assets/fedd4e2d-0be5-4388-80f3-d57932c55084.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-6-1"
+    },
+    {
+      "id": "shot-024",
+      "type": "single",
+      "title": "甩西服，穿上西服",
+      "technique": "中景 · 低机位仰拍 · 衣摆占上部 · 固定",
+      "direction": "“举起外套，从镜头上方甩过。”",
+      "frames": [
+        {
+          "imageId": "024",
+          "path": "assets/2d6d1646-6cc4-416c-a8f9-6af17de42161.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-6-1"
+    },
+    {
+      "id": "shot-025",
+      "type": "single",
+      "title": "整理袖口与领口",
+      "technique": "特写 · 正面略仰 · 领口居中 · 固定",
+      "direction": "“双手轻拉翻领，慢慢整理。”",
+      "frames": [
+        {
+          "imageId": "025",
+          "path": "assets/60cde737-56c1-421b-9f9a-5755a949b482.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-6-2"
+    },
+    {
+      "id": "shot-026",
+      "type": "single",
+      "title": "系扣子 / 打领带",
+      "technique": "中近景 · 侧前方 · 手与领带居中 · 固定",
+      "direction": "“低头打领带，慢一点。”",
+      "frames": [
+        {
+          "imageId": "026",
+          "path": "assets/71b0f9df-c456-476e-bc1d-5701091d74c3.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-6-3"
+    },
+    {
+      "id": "shot-027",
+      "type": "single",
+      "title": "系扣子 / 打领带",
+      "technique": "特写 · 侧面 · 领带结居中 · 固定",
+      "direction": "“把领带结慢慢收紧，手别挡住结。”",
+      "frames": [
+        {
+          "imageId": "027",
+          "path": "assets/e035f27d-6cad-48b3-ae4b-ed86aa47d60c.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-6-3"
+    },
+    {
+      "id": "shot-028",
+      "type": "single",
+      "title": "看表",
+      "technique": "特写 · 越肩斜俯 · 表盘居中 · 固定",
+      "direction": "“抬手看表，轻轻调整表带。”",
+      "frames": [
+        {
+          "imageId": "028",
+          "path": "assets/00174713-33de-4864-9081-f220f77ade23.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-6-4"
+    },
+    {
+      "id": "shot-029",
+      "type": "single",
+      "title": "镜前整理仪容",
+      "technique": "中近景 · 越肩 · 镜中人物偏右 · 固定",
+      "direction": "“看着镜子，把领口整理好。”",
+      "frames": [
+        {
+          "imageId": "029",
+          "path": "assets/b3b20ff7-9623-4919-bfd7-84dc2ddf356e.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-6-6"
+    },
+    {
+      "id": "shot-030",
+      "type": "single",
+      "title": "整理衣服前进",
+      "technique": "中近景 · 背面平视 · 走廊中轴 · 跟拍",
+      "direction": "“一边往前走，一边整理衣领。”",
+      "frames": [
+        {
+          "imageId": "030",
+          "path": "assets/d0061875-843f-4e5e-85ca-2757e024860c.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7e253115-5220-4522-b8bc-7a3766469d19"
+    },
+    {
+      "id": "shot-031",
+      "type": "single",
+      "title": "整理衣服前进",
+      "technique": "特写 · 背面低机位 · 纵深居中 · 跟拍",
+      "direction": "“保持步速，继续往前走。”",
+      "frames": [
+        {
+          "imageId": "031",
+          "path": "assets/5433c4b4-e96b-4ea6-8d9f-6c3a6021ca3a.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "7e253115-5220-4522-b8bc-7a3766469d19"
+    },
+    {
+      "id": "shot-032",
+      "type": "continuous",
+      "title": "熨烫中式服装",
+      "technique": "特写 · 侧逆光 · 手与衣料为主体 · 固定",
+      "direction": "沿衣料缓慢熨烫，保留蒸汽升起的过程。",
+      "frames": [
+        {
+          "imageId": "032",
+          "path": "assets/3773eb6f-e685-42e5-9007-b2daf92de850.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "033",
+          "path": "assets/e16df925-ae97-4c63-86bd-661e59881285.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "58a9da83-b88f-4be8-add0-5a6b559bbfe1"
+    },
+    {
+      "id": "shot-034",
+      "type": "single",
+      "title": "中式服装",
+      "technique": "特写 · 侧前方 · 腰带居中 · 固定",
+      "direction": "“慢慢扣紧腰带，再轻轻拉正。”",
+      "frames": [
+        {
+          "imageId": "034",
+          "path": "assets/9abe3f7c-5bd5-4c13-8e27-2c587572ddfd.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "58a9da83-b88f-4be8-add0-5a6b559bbfe1"
+    },
+    {
+      "id": "shot-035",
+      "type": "single",
+      "title": "中式服装",
+      "technique": "近景 · 背面 · 手与帽饰居中 · 固定",
+      "direction": "“抬手扶正帽子，停一下。”",
+      "frames": [
+        {
+          "imageId": "035",
+          "path": "assets/81322565-8df8-48cc-b10e-66d2340d0bef.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "58a9da83-b88f-4be8-add0-5a6b559bbfe1"
+    },
+    {
+      "id": "shot-036",
+      "type": "continuous",
+      "title": "整理中式服装系带",
+      "technique": "特写 · 斜俯 · 手与系带居中 · 固定",
+      "direction": "“双手整理并系好系带，动作慢一点。”",
+      "frames": [
+        {
+          "imageId": "036",
+          "path": "assets/b4a2b34b-a5ff-4b79-9e80-ead90a78fb4f.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "037",
+          "path": "assets/7b4e9458-5140-4557-a993-4592e4b041d9.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "58a9da83-b88f-4be8-add0-5a6b559bbfe1"
+    },
+    {
+      "id": "shot-038",
+      "type": "single",
+      "title": "中式服装",
+      "technique": "近景 · 侧后方 · 肩部与衣料占画面 · 固定",
+      "direction": "“把肩部衣料拉平，整理好衣领。”",
+      "frames": [
+        {
+          "imageId": "038",
+          "path": "assets/0260f776-1e79-4a0f-a59e-b7dcc26fc94a.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "58a9da83-b88f-4be8-add0-5a6b559bbfe1"
+    }
+  ],
+  "displaySchema": 1,
+  "displayShotCount": 34
 }
