@@ -13,193 +13,6 @@
           "note": "",
           "modules": [
             {
-              "id": "groom-morning-house",
-              "title": "主家房子空镜",
-              "note": "",
-              "sources": [
-                {
-                  "id": "groom-2",
-                  "role": "groom",
-                  "n": 2,
-                  "title": "主家房子空镜",
-                  "spec": "1组 · 2-3个镜头",
-                  "tip": "先交代这是谁家，喜字、对联务必拍全"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-2-1",
-                  "title": "房子外景 / 大门口全景",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-2",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-2-2",
-                  "title": "门楣喜字与对联",
-                  "priority": "选拍",
-                  "note": "顺光拍摄，保证红色不过曝",
-                  "source": "groom-2",
-                  "image": "assets/6b10d865-cee3-43cd-932e-f2be4413992e.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/6b10d865-cee3-43cd-932e-f2be4413992e.jpg"
-                  ],
-                  "imageNotes": [
-                    ""
-                  ],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-2-3",
-                  "title": "婚房窗户 + 喜字贴",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-2",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-2-4",
-                  "title": "客厅整体环境",
-                  "priority": "选拍",
-                  "note": "交代场景，注意收好杂物",
-                  "source": "groom-2",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [],
-              "photoReferenceSceneId": "bride-morning-house"
-            },
-            {
-              "id": "groom-morning-2",
-              "title": "屋里空镜",
-              "note": "原自定义环节名称：空镜室内布置",
-              "sources": [
-                {
-                  "id": "groom-3",
-                  "role": "groom",
-                  "n": 3,
-                  "title": "屋里空镜",
-                  "spec": "2组 · 5-8个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-groom-3-1",
-                  "title": "喜字 / 窗花 / 拉花",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-2",
-                  "title": "喜床与四件套",
-                  "priority": "必拍",
-                  "note": "俯拍或斜俯，铺平被面",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-3",
-                  "title": "果盘 / 喜糖 / 茶具",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-4",
-                  "title": "气球与背景墙布置",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-5",
-                  "title": "灯光与窗帘细节",
-                  "priority": "选拍",
-                  "note": "逆光拍纱帘更有质感",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-6",
-                  "title": "客厅 / 餐厅整体环境",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-7",
-                  "title": "相框 / 摆件等小物件",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                }
-              ],
-              "aliases": [],
-              "photoReferenceSceneId": "bride-morning-2"
-            },
-            {
               "id": "groom-morning-detail",
               "title": "空镜",
               "note": "",
@@ -1222,175 +1035,6 @@
           "title": "开场空镜",
           "note": "",
           "modules": [
-            {
-              "id": "bride-morning-house",
-              "title": "主家房子布置空镜",
-              "note": "",
-              "sources": [
-                {
-                  "id": "bride-2",
-                  "role": "bride",
-                  "n": 2,
-                  "title": "主家房子布置空镜",
-                  "spec": "1组 · 2-3个镜头",
-                  "tip": "交代这是谁家，喜字、对联务必拍全"
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-2-1",
-                  "title": "小区/房子外观",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "bride-2",
-                  "image": "assets/82909d4b-45ac-4346-b496-c70b067fff61.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/82909d4b-45ac-4346-b496-c70b067fff61.jpg",
-                    "assets/0b8ba274-72fc-42b2-99a5-d03fd1f46409.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    ""
-                  ],
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "85595cb6-ea06-41d6-9ff0-a7a5eb2e120f",
-                  "title": "拱门",
-                  "priority": "必拍",
-                  "camera": "",
-                  "note": "",
-                  "image": "assets/8e3efe15-7a7b-4288-b637-dcd9f1721caa.jpg",
-                  "images": [
-                    "assets/8e3efe15-7a7b-4288-b637-dcd9f1721caa.jpg"
-                  ],
-                  "imageNotes": [
-                    ""
-                  ]
-                }
-              ],
-              "aliases": []
-            },
-            {
-              "id": "bride-morning-2",
-              "title": "屋里布置空镜",
-              "note": "原自定义环节名称：空镜室内布置",
-              "sources": [
-                {
-                  "id": "bride-3",
-                  "role": "bride",
-                  "n": 3,
-                  "title": "屋里布置空镜",
-                  "spec": "1组 · 3-5个镜头",
-                  "tip": ""
-                }
-              ],
-              "tasks": [],
-              "shots": [
-                {
-                  "id": "legacy-bride-3-1",
-                  "title": "喜字 / 窗花 / 拉花",
-                  "priority": "必拍",
-                  "note": "原参考卡片：新镜头组",
-                  "source": "bride-3",
-                  "image": "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
-                    "assets/ec14191b-97fc-4719-865e-d7a2fb6979f0.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    ""
-                  ],
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "legacy-bride-3-2",
-                  "title": "喜床与四件套",
-                  "priority": "必拍",
-                  "note": "俯拍或斜俯，铺平被面",
-                  "source": "bride-3",
-                  "image": "assets/1b3e77f7-d9b4-4830-acd5-2d4c83a01261.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/1b3e77f7-d9b4-4830-acd5-2d4c83a01261.jpg",
-                    "assets/7eb8db0a-20ea-4507-9e9e-6cb943c90fe2.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    ""
-                  ],
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "legacy-bride-3-3",
-                  "title": "果盘 / 喜糖 / 茶具",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-3",
-                  "image": "assets/c2e10f89-a805-4400-b76b-2286e9db2da8.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/c2e10f89-a805-4400-b76b-2286e9db2da8.jpg",
-                    "assets/a31a8184-c316-467a-9e5e-7ff62c779d79.jpg",
-                    "assets/27109b8f-7982-406b-aaf2-f82999449f23.jpg",
-                    "assets/bf7fc634-cbe8-4db9-a418-0a222514a97d.jpg",
-                    "assets/1db607f0-7114-445c-994d-12c5b3512c04.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    "",
-                    "",
-                    "",
-                    ""
-                  ],
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "legacy-bride-3-7",
-                  "title": "相框 / 摆件等小物件",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "bride-3",
-                  "image": "assets/7bd47593-1bbd-4425-a0ad-3f610c576c83.webp",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/7bd47593-1bbd-4425-a0ad-3f610c576c83.webp",
-                    "assets/9c21dcd6-caf6-48f3-8a7a-1ec7497855d1.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    ""
-                  ],
-                  "previousRole": "bride"
-                },
-                {
-                  "id": "a3ef7a01-44b6-47be-aeea-de2c13834120",
-                  "title": "整体房间装饰",
-                  "priority": "必拍",
-                  "camera": "",
-                  "note": "",
-                  "image": "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
-                  "images": [
-                    "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
-                    "assets/be472bd7-16f8-40f4-a4fc-39cdecbf0460.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    ""
-                  ]
-                }
-              ],
-              "aliases": []
-            },
             {
               "id": "bride-morning-detail",
               "title": "细节空镜",
@@ -2461,6 +2105,401 @@
       "title": "共同拍摄",
       "subtitle": "接亲开始 · 至婚礼结束",
       "stages": [
+        {
+          "id": "shared-morning",
+          "title": "开场空镜",
+          "note": "",
+          "modules": [
+            {
+              "id": "shared-morning-house",
+              "title": "主家房子空镜",
+              "note": "",
+              "sources": [
+                {
+                  "id": "groom-2",
+                  "role": "groom",
+                  "n": 2,
+                  "title": "主家房子空镜",
+                  "spec": "1组 · 2-3个镜头",
+                  "tip": "先交代这是谁家，喜字、对联务必拍全"
+                },
+                {
+                  "id": "bride-2",
+                  "role": "bride",
+                  "n": 2,
+                  "title": "主家房子布置空镜",
+                  "spec": "1组 · 2-3个镜头",
+                  "tip": "交代这是谁家，喜字、对联务必拍全"
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-2-1",
+                  "title": "小区 / 房子外景 / 大门口全景",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-2",
+                  "image": "assets/82909d4b-45ac-4346-b496-c70b067fff61.jpg",
+                  "camera": "",
+                  "pending": false,
+                  "images": [
+                    "assets/82909d4b-45ac-4346-b496-c70b067fff61.jpg",
+                    "assets/0b8ba274-72fc-42b2-99a5-d03fd1f46409.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    ""
+                  ],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-2-1"
+                  ],
+                  "originalVariants": [
+                    {
+                      "id": "legacy-groom-2-1",
+                      "title": "房子外景 / 大门口全景",
+                      "source": "groom-2",
+                      "priority": "必拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "groom"
+                    },
+                    {
+                      "id": "legacy-bride-2-1",
+                      "title": "小区/房子外观",
+                      "source": "bride-2",
+                      "priority": "必拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "bride"
+                    }
+                  ]
+                },
+                {
+                  "id": "legacy-groom-2-2",
+                  "title": "门楣喜字与对联",
+                  "priority": "选拍",
+                  "note": "顺光拍摄，保证红色不过曝",
+                  "source": "groom-2",
+                  "image": "assets/6b10d865-cee3-43cd-932e-f2be4413992e.jpg",
+                  "camera": "",
+                  "pending": false,
+                  "images": [
+                    "assets/6b10d865-cee3-43cd-932e-f2be4413992e.jpg"
+                  ],
+                  "imageNotes": [
+                    ""
+                  ],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-2-3",
+                  "title": "婚房窗户 + 喜字贴",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-2",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-2-4",
+                  "title": "客厅整体环境",
+                  "priority": "选拍",
+                  "note": "交代场景，注意收好杂物",
+                  "source": "groom-2",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "85595cb6-ea06-41d6-9ff0-a7a5eb2e120f",
+                  "title": "拱门",
+                  "priority": "必拍",
+                  "camera": "",
+                  "note": "",
+                  "image": "assets/8e3efe15-7a7b-4288-b637-dcd9f1721caa.jpg",
+                  "images": [
+                    "assets/8e3efe15-7a7b-4288-b637-dcd9f1721caa.jpg"
+                  ],
+                  "imageNotes": [
+                    ""
+                  ]
+                }
+              ],
+              "aliases": [
+                "groom-morning-house",
+                "bride-morning-house"
+              ]
+            },
+            {
+              "id": "shared-morning-interior",
+              "title": "屋里空镜",
+              "note": "原自定义环节名称：空镜室内布置",
+              "sources": [
+                {
+                  "id": "groom-3",
+                  "role": "groom",
+                  "n": 3,
+                  "title": "屋里空镜",
+                  "spec": "2组 · 5-8个镜头",
+                  "tip": ""
+                },
+                {
+                  "id": "bride-3",
+                  "role": "bride",
+                  "n": 3,
+                  "title": "屋里布置空镜",
+                  "spec": "1组 · 3-5个镜头",
+                  "tip": ""
+                }
+              ],
+              "tasks": [],
+              "shots": [
+                {
+                  "id": "legacy-groom-3-1",
+                  "title": "喜字 / 窗花 / 拉花",
+                  "priority": "必拍",
+                  "note": "原参考卡片：新镜头组",
+                  "source": "groom-3",
+                  "image": "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
+                  "camera": "",
+                  "pending": false,
+                  "images": [
+                    "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
+                    "assets/ec14191b-97fc-4719-865e-d7a2fb6979f0.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    ""
+                  ],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-3-1"
+                  ],
+                  "originalVariants": [
+                    {
+                      "id": "legacy-groom-3-1",
+                      "title": "喜字 / 窗花 / 拉花",
+                      "source": "groom-3",
+                      "priority": "必拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "groom"
+                    },
+                    {
+                      "id": "legacy-bride-3-1",
+                      "title": "喜字 / 窗花 / 拉花",
+                      "source": "bride-3",
+                      "priority": "必拍",
+                      "note": "原参考卡片：新镜头组",
+                      "camera": "",
+                      "role": "bride"
+                    }
+                  ]
+                },
+                {
+                  "id": "legacy-groom-3-2",
+                  "title": "喜床与四件套",
+                  "priority": "必拍",
+                  "note": "俯拍或斜俯，铺平被面",
+                  "source": "groom-3",
+                  "image": "assets/1b3e77f7-d9b4-4830-acd5-2d4c83a01261.jpg",
+                  "camera": "",
+                  "pending": false,
+                  "images": [
+                    "assets/1b3e77f7-d9b4-4830-acd5-2d4c83a01261.jpg",
+                    "assets/7eb8db0a-20ea-4507-9e9e-6cb943c90fe2.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    ""
+                  ],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-3-2"
+                  ],
+                  "originalVariants": [
+                    {
+                      "id": "legacy-groom-3-2",
+                      "title": "喜床与四件套",
+                      "source": "groom-3",
+                      "priority": "必拍",
+                      "note": "俯拍或斜俯，铺平被面",
+                      "camera": "",
+                      "role": "groom"
+                    },
+                    {
+                      "id": "legacy-bride-3-2",
+                      "title": "喜床与四件套",
+                      "source": "bride-3",
+                      "priority": "必拍",
+                      "note": "俯拍或斜俯，铺平被面",
+                      "camera": "",
+                      "role": "bride"
+                    }
+                  ]
+                },
+                {
+                  "id": "legacy-groom-3-3",
+                  "title": "果盘 / 喜糖 / 茶具",
+                  "priority": "必拍",
+                  "note": "",
+                  "source": "groom-3",
+                  "image": "assets/c2e10f89-a805-4400-b76b-2286e9db2da8.jpg",
+                  "camera": "",
+                  "pending": false,
+                  "images": [
+                    "assets/c2e10f89-a805-4400-b76b-2286e9db2da8.jpg",
+                    "assets/a31a8184-c316-467a-9e5e-7ff62c779d79.jpg",
+                    "assets/27109b8f-7982-406b-aaf2-f82999449f23.jpg",
+                    "assets/bf7fc634-cbe8-4db9-a418-0a222514a97d.jpg",
+                    "assets/1db607f0-7114-445c-994d-12c5b3512c04.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""
+                  ],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-3-3"
+                  ],
+                  "originalVariants": [
+                    {
+                      "id": "legacy-groom-3-3",
+                      "title": "果盘 / 喜糖 / 茶具",
+                      "source": "groom-3",
+                      "priority": "必拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "groom"
+                    },
+                    {
+                      "id": "legacy-bride-3-3",
+                      "title": "果盘 / 喜糖 / 茶具",
+                      "source": "bride-3",
+                      "priority": "选拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "bride"
+                    }
+                  ]
+                },
+                {
+                  "id": "legacy-groom-3-4",
+                  "title": "气球与背景墙布置",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-3",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-3-5",
+                  "title": "灯光与窗帘细节",
+                  "priority": "选拍",
+                  "note": "逆光拍纱帘更有质感",
+                  "source": "groom-3",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-3-6",
+                  "title": "客厅 / 餐厅整体环境",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-3",
+                  "image": "",
+                  "camera": "",
+                  "pending": false,
+                  "images": [],
+                  "imageNotes": [],
+                  "previousRole": "groom"
+                },
+                {
+                  "id": "legacy-groom-3-7",
+                  "title": "相框 / 摆件等小物件",
+                  "priority": "选拍",
+                  "note": "",
+                  "source": "groom-3",
+                  "image": "assets/7bd47593-1bbd-4425-a0ad-3f610c576c83.webp",
+                  "camera": "",
+                  "pending": false,
+                  "images": [
+                    "assets/7bd47593-1bbd-4425-a0ad-3f610c576c83.webp",
+                    "assets/9c21dcd6-caf6-48f3-8a7a-1ec7497855d1.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    ""
+                  ],
+                  "previousRole": "groom",
+                  "mergedIds": [
+                    "legacy-bride-3-7"
+                  ],
+                  "originalVariants": [
+                    {
+                      "id": "legacy-groom-3-7",
+                      "title": "相框 / 摆件等小物件",
+                      "source": "groom-3",
+                      "priority": "选拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "groom"
+                    },
+                    {
+                      "id": "legacy-bride-3-7",
+                      "title": "相框 / 摆件等小物件",
+                      "source": "bride-3",
+                      "priority": "选拍",
+                      "note": "",
+                      "camera": "",
+                      "role": "bride"
+                    }
+                  ]
+                },
+                {
+                  "id": "a3ef7a01-44b6-47be-aeea-de2c13834120",
+                  "title": "整体房间装饰",
+                  "priority": "必拍",
+                  "camera": "",
+                  "note": "",
+                  "image": "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
+                  "images": [
+                    "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
+                    "assets/be472bd7-16f8-40f4-a4fc-39cdecbf0460.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    ""
+                  ]
+                }
+              ],
+              "aliases": [
+                "groom-morning-2",
+                "bride-morning-2"
+              ]
+            }
+          ]
+        },
         {
           "id": "groom-meet",
           "title": "接亲·女方家",
@@ -4575,5 +4614,6 @@
         "previousRole": "bride"
       }
     }
-  ]
+  ],
+  "routeSchema": 1
 }

@@ -25,11 +25,11 @@ jobs:
       - name: Check guide and scripts
         run: |
           node --check guide-v24.js
-          node --check admin-v25.js
+          node --check admin-v27.js
           node --check cloud-v25.js
-          node --check app-v26.js
-          node --check sw-v26.js
-          node --check offline-v26.js
+          node --check app-v27.js
+          node --check sw-v27.js
+          node --check offline-v27.js
           node -e "const d=require('./guide.json'); if(d.roles.length!==3) process.exit(1); console.log('Guide checked')"
       - name: Install browser test dependency
         run: |
@@ -38,14 +38,14 @@ jobs:
       - name: Verify real browser editing
         run: |
           python3 -m http.server 8080 > /tmp/enwan-server.log 2>&1 &
-          node tests/cloud-v25.mjs
+          node tests/routes-v27.mjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html admin.html guide-v24.js guide.json cloud-v25.js admin-v25.js app-v26.js style-v2.css reader-v22.css reader-field-v26.css sw-v26.js offline-v26.js .nojekyll _site/
+          cp index.html admin.html guide-v24.js guide.json cloud-v25.js admin-v27.js app-v27.js style-v2.css reader-v22.css sw-v27.js offline-v27.js .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
