@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 0,
+  "reviewed": 19,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看图像，不依据文件名猜测",
@@ -34,7 +34,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "小区楼群、入口、红色拱门与道路同框，航拍斜俯视。",
+      "technique": "大全景 · 航拍斜俯 · 入口置于画面下部 · 缓慢推进",
+      "direction": "将婚礼拱门与楼群一起纳入画面。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "002",
@@ -56,7 +62,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "住宅正立面、花艺门柱与红色布置；原图较小且含轮播箭头。",
+      "technique": "全景 · 正面平视 · 门面居中 · 固定",
+      "direction": "从门外取景，完整保留门头和两侧布置。",
+      "sequence": "独立",
+      "issue": "低分辨率且有网页箭头，后续可考虑替换，暂保留。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "003",
@@ -78,7 +90,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "人员在墙上张贴红纸，左侧红灯笼前景；并非纯空镜。",
+      "technique": "中远景 · 侧后方 · 灯笼作前景 · 固定",
+      "direction": "让贴喜字的人完成张贴、抚平的动作。",
+      "sequence": "独立",
+      "issue": "属于布置过程纪实，与纯门楣静物不完全一致。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "004",
@@ -100,7 +118,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色充气拱门横跨门口，建筑形成纵深。",
+      "technique": "全景 · 正面略仰 · 对称构图 · 固定",
+      "direction": "站在入口中轴，保留拱门文字和后方大门。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "005",
@@ -122,7 +146,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "圆形红色窗花贴在玻璃上，背景楼群虚化。",
+      "technique": "特写 · 正面 · 居中构图 · 固定",
+      "direction": "对焦喜字剪纸，避免玻璃反光遮住图案。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "006",
@@ -144,7 +174,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "大幅镂空喜字贴近镜头，局部出框，背景虚化。",
+      "technique": "大特写 · 斜侧 · 局部截取 · 固定",
+      "direction": "贴近喜字取景，利用镂空保留背景层次。",
+      "sequence": "独立",
+      "issue": "与005是不同图案、不同构图，不认定为同一镜头起落幅。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "007",
@@ -166,7 +202,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "绣花喜床织物上的囍字和伸入画面的手。",
+      "technique": "特写 · 斜俯 · 喜字居中 · 固定",
+      "direction": "让手轻轻抚平喜被，保留刺绣细节。",
+      "sequence": "独立",
+      "issue": "不仅是空镜，包含整理喜被动作。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "008",
@@ -188,7 +230,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红床上的两只玩偶靠右，左半画面被虚化前景遮挡。",
+      "technique": "近景 · 侧面 · 前景遮挡与右侧留主体 · 缓慢横移",
+      "direction": "将玩偶并排摆好，借门边或家具作虚化前景。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "009",
@@ -210,7 +258,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红枣果盘与红色喜庆剪纸，背景餐具虚化。",
+      "technique": "特写 · 低角度斜俯 · 果盘铺满前景 · 固定",
+      "direction": "将红色喜字摆在果盘中央，整理零散果品。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "010",
@@ -232,7 +286,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色带盖茶杯及右侧虚化茶具，低角度特写。",
+      "technique": "特写 · 近水平侧前方 · 主杯居中偏左 · 固定",
+      "direction": "让杯盖、杯身装饰完整可见。",
+      "sequence": "同组不同机位",
+      "issue": "与011茶具样式相近，建议作为两种机位，不认定同一镜头。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "011",
@@ -268,7 +328,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红黑双茶杯斜向排列在红托盘上；亦被敬茶仪式引用。",
+      "technique": "近景 · 斜俯 · 双杯斜向构图 · 固定",
+      "direction": "双杯错落摆放，露出托盘与杯盖细节。",
+      "sequence": "同组不同机位",
+      "issue": "与010可能同套茶具；第二处敬茶引用只体现道具准备，非仪式动作，后续检查该组。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "012",
@@ -290,7 +356,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "雕花果品、喜字与香蕉，前景虚化，主体在中后层。",
+      "technique": "近景 · 低机位平视 · 前景虚化 · 缓慢横移",
+      "direction": "保留喜字与雕花果品，避免前景挡住主体。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "013",
@@ -312,7 +384,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "满桌果品、雕花摆件及后方双喜字，桌面与空间同框。",
+      "technique": "全景 · 正面略俯 · 中轴对称 · 固定",
+      "direction": "整理桌面，完整拍下供桌及后方婚礼布置。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "014",
@@ -334,7 +412,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白纱帘前悬挂红喜字和小铃铛，明显逆光，偏右留白。",
+      "technique": "近景 · 正面 · 主体偏右留白 · 固定",
+      "direction": "理顺窗帘与挂饰，利用窗边柔光。",
+      "sequence": "独立",
+      "issue": "内容是悬挂喜字/挂饰，不是相框，当前小物件分类可容纳。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "015",
@@ -356,7 +440,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑色桌面上的红色礼盒、红包、饮料及红色用品。",
+      "technique": "近景 · 斜俯 · 物件错落排列 · 固定",
+      "direction": "将红色用品分类摆开，露出包装图案。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "016",
@@ -378,7 +468,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "室内长廊式客厅，左侧玻璃隔断、右侧沙发及前方果桌，透视明显。",
+      "technique": "全景 · 平视 · 纵深构图 · 缓慢推进",
+      "direction": "整理通道，从入口交代客厅整体布置。",
+      "sequence": "同空间不同构图",
+      "issue": "与017为相同或相似客厅，画面方向不同，无法确认同一连续镜头。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "017",
@@ -400,7 +496,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "正对沙发与中央双喜字，左右花卉形成平衡。",
+      "technique": "全景 · 正面平视 · 平衡对称 · 固定",
+      "direction": "整理沙发和靠垫，完整保留喜字与两侧花艺。",
+      "sequence": "同空间不同构图",
+      "issue": "与016构成环境全景与正面布置补充。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "018",
@@ -422,7 +524,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "蓝色织物上酒红领结，黑色配件构成四周前景。",
+      "technique": "特写 · 斜俯 · 领结斜向居中 · 缓慢推进",
+      "direction": "将领结摆正，利用深色配件围合主体。",
+      "sequence": "独立",
+      "issue": "",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "019",
@@ -444,7 +552,13 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "深蓝西服、白衬衫和领结，前景有手表及眼镜。",
+      "technique": "近景 · 斜俯 · 领结居中与前景层次 · 固定",
+      "direction": "把西服铺平，摆好领结，配件不要遮住衣领。",
+      "sequence": "独立",
+      "issue": "与018服装和领结不同，不应认作同一镜头。",
+      "reviewBasis": "已直接查看与Git blob SHA一致的图片；运镜为建议"
     },
     {
       "id": "020",
@@ -7470,5 +7584,11 @@
       ],
       "status": "pending"
     }
-  ]
+  ],
+  "next": "020",
+  "checkpoint": {
+    "last": "019",
+    "next": "020",
+    "notes": "共同开场17张及男方细节空镜2张已审；011第二处敬茶语境待组内复核；后续从男方穿衣开始。"
+  }
 }
