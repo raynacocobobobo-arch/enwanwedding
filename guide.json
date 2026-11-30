@@ -2194,42 +2194,6 @@
                   "previousRole": "groom"
                 },
                 {
-                  "id": "legacy-groom-2-3",
-                  "title": "婚房窗户 + 喜字贴",
-                  "priority": "必拍",
-                  "note": "",
-                  "source": "groom-2",
-                  "image": "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg"
-                  ],
-                  "imageNotes": [
-                    ""
-                  ],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-2-4",
-                  "title": "客厅整体环境",
-                  "priority": "选拍",
-                  "note": "交代场景，注意收好杂物",
-                  "source": "groom-2",
-                  "image": "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
-                  "camera": "",
-                  "pending": false,
-                  "images": [
-                    "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
-                    "assets/be472bd7-16f8-40f4-a4fc-39cdecbf0460.jpg"
-                  ],
-                  "imageNotes": [
-                    "",
-                    ""
-                  ],
-                  "previousRole": "groom"
-                },
-                {
                   "id": "85595cb6-ea06-41d6-9ff0-a7a5eb2e120f",
                   "title": "拱门",
                   "priority": "必拍",
