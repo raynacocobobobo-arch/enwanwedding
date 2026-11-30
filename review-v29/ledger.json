@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 58,
+  "reviewed": 78,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -1732,7 +1732,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "两位长辈和两名孩子坐在沙发上看相册，非新郎单人示范",
+      "technique": "中远景 · 正面 · 多人围坐、桌面作前景 · 固定",
+      "direction": "“一起翻相册，聊聊照片里的故事。”",
+      "shotGroupId": "shot-059",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "060",
@@ -1754,7 +1761,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "手持相册，另一只手指向相片",
+      "technique": "特写 · 斜俯 · 相册充满画面 · 固定",
+      "direction": "“慢慢翻页，指给我看最有意义的照片。”",
+      "shotGroupId": "shot-060",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "061",
@@ -1776,7 +1790,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣新郎戴墨镜持扇，伴郎围绕展示红包",
+      "technique": "中景至特写 · 正面 · 新郎居中 · 推进",
+      "direction": "“伴郎举红包，新郎摇扇，互相逗一逗。”",
+      "shotGroupId": "shot-061",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "062",
@@ -1798,7 +1819,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同人物与服装，取景收紧至扇子和红包",
+      "technique": "中景至特写 · 正面 · 新郎居中 · 推进",
+      "direction": "“伴郎举红包，新郎摇扇，互相逗一逗。”",
+      "shotGroupId": "shot-061",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "063",
@@ -1820,7 +1848,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "五人站于窗前，红包飞过头顶",
+      "technique": "全景 · 正面略仰 · 新郎居中、顶部留白 · 固定",
+      "direction": "“数到三，一起把红包向上抛。”",
+      "shotGroupId": "shot-063",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "064",
@@ -1842,7 +1877,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "四名红衣伴郎斜向排开，举红包",
+      "technique": "中景 · 侧前方 · 人物斜向排列 · 固定",
+      "direction": "“每个人举起红包，朝镜头笑。”",
+      "shotGroupId": "shot-064",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "065",
@@ -1864,7 +1906,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "五个竖幅人物片段并排的剪辑参考，需逐人拍摄",
+      "technique": "中近景 · 正面 · 人物居中 · 固定",
+      "direction": "“每个人单独亮出红包，换一个表情。”",
+      "shotGroupId": "shot-065",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "066",
@@ -1886,7 +1935,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑西服男子戴眼镜坐在沙发上，手持成叠红包",
+      "technique": "中近景 · 正面 · 人物居中、红包靠前 · 固定",
+      "direction": "“把红包展开举起来，看镜头。”",
+      "shotGroupId": "shot-066",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "067",
@@ -1908,7 +1964,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "六人围沙发分前后两排，红包在空中",
+      "technique": "全景 · 略俯 · 前坐后站、完整入画 · 固定",
+      "direction": "“前排坐好，后排站好，一起抛红包。”",
+      "shotGroupId": "shot-067",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "068",
@@ -1930,7 +1993,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "园林中五人围绕新郎站立",
+      "technique": "全景 · 正面 · 新郎居中、伴郎分列 · 固定",
+      "direction": "“先站好，再一起做夸张手势。”",
+      "shotGroupId": "shot-068",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "069",
@@ -1952,7 +2022,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同人物和背景，集体举手做姿势",
+      "technique": "全景 · 正面 · 新郎居中、伴郎分列 · 固定",
+      "direction": "“先站好，再一起做夸张手势。”",
+      "shotGroupId": "shot-068",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "070",
@@ -1974,7 +2051,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑衣新郎与红衣伴郎紧靠合影",
+      "technique": "中近景 · 正面 · 人物紧凑排列 · 固定",
+      "direction": "“靠近一点，一起比手势，大声笑。”",
+      "shotGroupId": "shot-070",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "071",
@@ -1996,7 +2080,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一组人物与背景，手势及表情更活跃",
+      "technique": "中近景 · 正面 · 人物紧凑排列 · 固定",
+      "direction": "“靠近一点，一起比手势，大声笑。”",
+      "shotGroupId": "shot-070",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "072",
@@ -2018,7 +2109,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎坐在伴郎中间扶墨镜，折扇围绕",
+      "technique": "中近景 · 正面略仰 · 折扇围合主体 · 推进",
+      "direction": "“扶住墨镜，慢慢抬头看镜头。”",
+      "shotGroupId": "shot-072",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "073",
@@ -2040,7 +2138,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同场景与动作，镜头进一步收紧",
+      "technique": "中近景 · 正面略仰 · 折扇围合主体 · 推进",
+      "direction": "“扶住墨镜，慢慢抬头看镜头。”",
+      "shotGroupId": "shot-072",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "074",
@@ -2062,7 +2167,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "窗前新郎持花坐着，伴郎分列持扇",
+      "technique": "全景 · 正面 · 新郎居中、伴郎围合 · 固定",
+      "direction": "“新郎坐稳，伴郎站好，扇面朝镜头。”",
+      "shotGroupId": "shot-074",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "075",
@@ -2084,7 +2196,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一场景及机位，画面微幅变化",
+      "technique": "全景 · 正面 · 新郎居中、伴郎围合 · 固定",
+      "direction": "“新郎坐稳，伴郎站好，扇面朝镜头。”",
+      "shotGroupId": "shot-074",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "076",
@@ -2106,7 +2225,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "近距离折扇围合新郎，墨镜清楚",
+      "technique": "中景 · 正面 · 扇面围合、人物居中 · 固定",
+      "direction": "“伴郎把扇子围过来，新郎保持酷一点。”",
+      "shotGroupId": "shot-076",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "077",
@@ -2128,7 +2254,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同场景与机位，花束进入前景",
+      "technique": "中景 · 正面 · 扇面围合、人物居中 · 固定",
+      "direction": "“伴郎把扇子围过来，新郎保持酷一点。”",
+      "shotGroupId": "shot-076",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "078",
@@ -2150,7 +2283,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎坐在沙发上，一名伴郎双拳作捶腿动作",
+      "technique": "中景 · 侧前方略俯 · 双人互动 · 固定",
+      "direction": "“新郎坐好，伴郎帮他捶腿，互相聊几句。”",
+      "shotGroupId": "shot-078",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "079",
@@ -7879,11 +8019,11 @@
       "status": "pending"
     }
   ],
-  "next": "059",
+  "next": "079",
   "checkpoint": {
-    "last": "058",
-    "next": "059",
-    "notes": "第039–058张20张完成，新增17个展示镜头；039–040、041–042、048–049连续组。053标题归属为走路但实际整理袖口，展示名已按图修正；采访示范采用独立机位。"
+    "last": "078",
+    "next": "079",
+    "notes": "059–078共20张已审；079也已预览用于跨批对照，与078机位和动作不同，下一批单独归类。065是多人分屏剪辑参考，指导逐人拍摄。"
   },
   "shotGroups": [
     {
@@ -8743,8 +8883,268 @@
         }
       ],
       "taskId": "legacy-groom-9-1"
+    },
+    {
+      "id": "shot-059",
+      "type": "single",
+      "title": "家人一起翻看相册",
+      "technique": "中远景 · 正面 · 多人围坐、桌面作前景 · 固定",
+      "direction": "“一起翻相册，聊聊照片里的故事。”",
+      "frames": [
+        {
+          "imageId": "059",
+          "path": "assets/b0575492-d6b9-494a-af9a-772d3e58a583.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4bec7638-36e6-43e6-8740-23cce5883a26"
+    },
+    {
+      "id": "shot-060",
+      "type": "single",
+      "title": "翻阅相册细节",
+      "technique": "特写 · 斜俯 · 相册充满画面 · 固定",
+      "direction": "“慢慢翻页，指给我看最有意义的照片。”",
+      "frames": [
+        {
+          "imageId": "060",
+          "path": "assets/c143d9b0-3afc-46c9-8b03-682915100cac.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4bec7638-36e6-43e6-8740-23cce5883a26"
+    },
+    {
+      "id": "shot-061",
+      "type": "continuous",
+      "title": "红包与折扇互动",
+      "technique": "中景至特写 · 正面 · 新郎居中 · 推进",
+      "direction": "“伴郎举红包，新郎摇扇，互相逗一逗。”",
+      "frames": [
+        {
+          "imageId": "061",
+          "path": "assets/4ee0c0a1-3f85-45b5-a3b6-07a71850a5e6.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "062",
+          "path": "assets/7b83ca71-d904-4123-b2fa-a833e0735cdb.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-10-2"
+    },
+    {
+      "id": "shot-063",
+      "type": "single",
+      "title": "集体抛红包",
+      "technique": "全景 · 正面略仰 · 新郎居中、顶部留白 · 固定",
+      "direction": "“数到三，一起把红包向上抛。”",
+      "frames": [
+        {
+          "imageId": "063",
+          "path": "assets/3d030579-3631-4fde-adf2-452b919ec417.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-10-2"
+    },
+    {
+      "id": "shot-064",
+      "type": "single",
+      "title": "伴郎排队亮红包",
+      "technique": "中景 · 侧前方 · 人物斜向排列 · 固定",
+      "direction": "“每个人举起红包，朝镜头笑。”",
+      "frames": [
+        {
+          "imageId": "064",
+          "path": "assets/bd86e3f4-05c7-4e83-afa2-5ae852ca7aae.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-10-2"
+    },
+    {
+      "id": "shot-065",
+      "type": "single",
+      "title": "逐人展示红包",
+      "technique": "中近景 · 正面 · 人物居中 · 固定",
+      "direction": "“每个人单独亮出红包，换一个表情。”",
+      "frames": [
+        {
+          "imageId": "065",
+          "path": "assets/b8c3ceb6-2bab-4b98-b309-870c9a4c3f6c.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-10-2"
+    },
+    {
+      "id": "shot-066",
+      "type": "single",
+      "title": "新郎展示红包",
+      "technique": "中近景 · 正面 · 人物居中、红包靠前 · 固定",
+      "direction": "“把红包展开举起来，看镜头。”",
+      "frames": [
+        {
+          "imageId": "066",
+          "path": "assets/9f837a5f-b3f6-48f9-9b39-ce99727efc52.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-10-2"
+    },
+    {
+      "id": "shot-067",
+      "type": "single",
+      "title": "沙发集体抛红包",
+      "technique": "全景 · 略俯 · 前坐后站、完整入画 · 固定",
+      "direction": "“前排坐好，后排站好，一起抛红包。”",
+      "frames": [
+        {
+          "imageId": "067",
+          "path": "assets/84912b3c-fd2f-499e-8a94-4dbc1271e1e9.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-10-2"
+    },
+    {
+      "id": "shot-068",
+      "type": "continuous",
+      "title": "户外伴郎团集体造型",
+      "technique": "全景 · 正面 · 新郎居中、伴郎分列 · 固定",
+      "direction": "“先站好，再一起做夸张手势。”",
+      "frames": [
+        {
+          "imageId": "068",
+          "path": "assets/d4af014c-242d-4043-87a9-650a465e9eff.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "069",
+          "path": "assets/c4d731ff-d154-46ad-9432-f35c52185853.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-10-5"
+    },
+    {
+      "id": "shot-070",
+      "type": "continuous",
+      "title": "室内伴郎团合拍",
+      "technique": "中近景 · 正面 · 人物紧凑排列 · 固定",
+      "direction": "“靠近一点，一起比手势，大声笑。”",
+      "frames": [
+        {
+          "imageId": "070",
+          "path": "assets/ad9fbede-a1a6-4d9a-9b22-f7f45252af10.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "071",
+          "path": "assets/4ce7db0e-60df-4cb5-83fe-0068c57b0c1e.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-groom-10-5"
+    },
+    {
+      "id": "shot-072",
+      "type": "continuous",
+      "title": "新郎扶墨镜",
+      "technique": "中近景 · 正面略仰 · 折扇围合主体 · 推进",
+      "direction": "“扶住墨镜，慢慢抬头看镜头。”",
+      "frames": [
+        {
+          "imageId": "072",
+          "path": "assets/74836fef-7114-4069-9dc1-b5b91f8764c5.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "073",
+          "path": "assets/e103d142-7189-40a2-bdcb-ab5f873277c4.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "98633ae4-e4d2-4fa3-8200-6f785159a0e7"
+    },
+    {
+      "id": "shot-074",
+      "type": "continuous",
+      "title": "新郎坐姿与伴郎站姿",
+      "technique": "全景 · 正面 · 新郎居中、伴郎围合 · 固定",
+      "direction": "“新郎坐稳，伴郎站好，扇面朝镜头。”",
+      "frames": [
+        {
+          "imageId": "074",
+          "path": "assets/08121e57-3316-4fd1-bd20-1e936af27e93.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "075",
+          "path": "assets/3067c414-1980-4531-83fa-44122c8ca080.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "98633ae4-e4d2-4fa3-8200-6f785159a0e7"
+    },
+    {
+      "id": "shot-076",
+      "type": "continuous",
+      "title": "折扇围合新郎",
+      "technique": "中景 · 正面 · 扇面围合、人物居中 · 固定",
+      "direction": "“伴郎把扇子围过来，新郎保持酷一点。”",
+      "frames": [
+        {
+          "imageId": "076",
+          "path": "assets/84ac0a8b-baa4-4a32-8e9e-346a71cdda85.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "077",
+          "path": "assets/3d6c5d03-69c2-4531-bcd2-f9a95fb05bdc.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "98633ae4-e4d2-4fa3-8200-6f785159a0e7"
+    },
+    {
+      "id": "shot-078",
+      "type": "single",
+      "title": "伴郎给新郎捶腿",
+      "technique": "中景 · 侧前方略俯 · 双人互动 · 固定",
+      "direction": "“新郎坐好，伴郎帮他捶腿，互相聊几句。”",
+      "frames": [
+        {
+          "imageId": "078",
+          "path": "assets/3af8550f-e459-49a5-8cb3-93c86c90e196.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "b39c6b89-3409-4891-b37a-0d652b218144"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 51
+  "displayShotCount": 65
 }
