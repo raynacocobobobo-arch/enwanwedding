@@ -2,7 +2,7 @@ import {chromium} from 'playwright';import assert from 'node:assert/strict';impo
 const d=JSON.parse(fs.readFileSync('guide.json','utf8')),ledger=JSON.parse(fs.readFileSync('review-v29/ledger.json','utf8')),paths=x=>(x.images||[x.image]).filter(Boolean),common=d.roles.find(r=>r.id==='shared'),early=common.stages.find(s=>s.id==='shared-morning'),routes=d.roles.filter(r=>r.id!=='shared').map(r=>({...r,stages:[{...r.stages[0],modules:[...early.modules,...r.stages[0].modules]},...r.stages.slice(1),...common.stages.filter(s=>s!==early)]}));
 const assets=new Set(),groups=new Set(),context=vm.createContext({Guide:{photoPaths:paths}});vm.runInContext(fs.readFileSync('review-v29-1.js','utf8')+'\nthis.Review=Review;',context);
 for(const r of d.roles)for(const s of r.stages)for(const m of s.modules)for(const x of m.shots){for(const g of context.Review.groups(d,x)){groups.add(g.id);for(const f of g.frames){assert.ok(f.technique.trim()&&f.direction.trim());assets.add(f.path)}}}
-assert.equal(d.roles.flatMap(r=>r.stages.flatMap(s=>s.modules.flatMap(m=>m.shots))).length,150);assert.equal(assets.size,337);assert.equal(groups.size,293);assert.equal(ledger.reviewed,337);for(const p of assets)assert.ok(fs.statSync(p).size>0,p);
+const cleanContext=vm.createContext({});vm.runInContext(fs.readFileSync('guide-v33.js','utf8')+'\nthis.Guide=Guide;',cleanContext);const cleaned=cleanContext.Guide.cleanFieldText('原参考卡片：图片24\n录音要清晰\n原参考卡片：U940cdafad7484345f51a3fb0\n录音要清晰');assert.equal(cleaned,'录音要清晰');assert.equal(cleanContext.Guide.cleanFieldText('原文：可单拍可组合。本环节原文未附参考图'),'可单拍可组合。');assert.equal(d.roles.flatMap(r=>r.stages.flatMap(s=>s.modules.flatMap(m=>m.shots))).length,150);assert.equal(assets.size,337);assert.equal(groups.size,293);assert.equal(ledger.reviewed,337);for(const p of assets)assert.ok(fs.statSync(p).size>0,p);
 const browser=await chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width:402,height:874},isMobile:true,hasTouch:true,deviceScaleFactor:3,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));const root='http://127.0.0.1:8080/';
 try{
  await p.goto(root);await p.locator('.field-entry').first().waitFor();assert.equal(await p.locator('.field-entry').count(),2);
@@ -13,6 +13,7 @@ try{
   assert.equal(actual.length,shots.length);assert.equal(await p.locator('.stream-no-photo').count(),shots.filter(x=>!paths(x).length).length);assert.equal(await p.locator('.stage-card,.scene-card,.field-filters,.field-dock').count(),0);
   for(const [i,x] of shots.entries()){const y=actual[i];assert.equal(y.id,x.id);assert.deepEqual(y.paths.slice().sort(),paths(x).slice().sort());assert.equal(y.tech,paths(x).length);assert.equal(y.dir,paths(x).length);y.paths.forEach(z=>allAssets.add(z))}
   assert.equal(await p.locator('.stream-stage').count(),r.stages.length);
+  const allText=await p.locator('.stream-content').textContent();assert.doesNotMatch(allText,/原参考卡片|原自定义环节名称|原男方环节名称|原女方环节名称|原版阶段|本环节原文未附参考图|原文未注明机位|原文只写了|示例拍摄要求|U[0-9a-f]{12,}/i);
   for(const width of [375,402,430,768]){await p.setViewportSize({width,height:874});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width)}
  }
  assert.equal(allAssets.size,337);await p.setViewportSize({width:402,height:874});

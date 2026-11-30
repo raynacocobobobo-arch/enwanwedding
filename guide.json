@@ -61,7 +61,7 @@
             {
               "id": "groom-morning-4",
               "title": "穿衣",
-              "note": "原自定义环节名称：换装",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-6",
@@ -219,7 +219,7 @@
             {
               "id": "groom-morning-5",
               "title": "新郎酷炫造型镜头",
-              "note": "原自定义环节名称：单人摆拍\n原男方环节名称：新郎造型镜头",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-7",
@@ -352,7 +352,7 @@
             {
               "id": "groom-morning-6",
               "title": "新郎情感镜头",
-              "note": "原自定义环节名称：情感采访",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-9",
@@ -408,7 +408,7 @@
             {
               "id": "groom-morning-7",
               "title": "伴郎",
-              "note": "原自定义环节名称：伴郎合拍",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-10",
@@ -592,7 +592,7 @@
             {
               "id": "groom-morning-8",
               "title": "新郎父母",
-              "note": "原自定义环节名称：家人互动",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-11",
@@ -626,7 +626,7 @@
                   "id": "legacy-groom-11-4",
                   "title": "父母为儿子整理衣装",
                   "priority": "选拍",
-                  "note": "很有情绪的一刻，别错过\n原参考卡片：图片15\n原参考卡片：图片25\n原参考卡片：图片26",
+                  "note": "很有情绪的一刻，别错过",
                   "source": "groom-11",
                   "image": "assets/e51e46c1-7689-4d98-94ad-fda28e5b552b.jpg",
                   "camera": "",
@@ -1046,7 +1046,7 @@
                   "n": 4,
                   "title": "细节空镜",
                   "spec": "2-3组 · 每组2-3个镜头",
-                  "tip": "原文：可单拍可组合。本环节原文未附参考图"
+                  "tip": "可单拍可组合。"
                 }
               ],
               "tasks": [],
@@ -1140,7 +1140,7 @@
             {
               "id": "bride-morning-3",
               "title": "化妆",
-              "note": "原自定义环节名称：晨袍化妆",
+              "note": "",
               "sources": [
                 {
                   "id": "bride-5",
@@ -1192,7 +1192,7 @@
                   "id": "legacy-bride-5-3",
                   "title": "眼妆 / 唇妆细节",
                   "priority": "选拍",
-                  "note": "原参考卡片：图片54",
+                  "note": "",
                   "source": "bride-5",
                   "image": "assets/bc6bc63a-35c6-4163-a5cd-4d967f64193e.webp",
                   "camera": "",
@@ -1209,7 +1209,7 @@
                   "id": "legacy-bride-5-5",
                   "title": "戴耳饰",
                   "priority": "选拍",
-                  "note": "原参考卡片：新镜头组",
+                  "note": "",
                   "source": "bride-5",
                   "image": "assets/0e24eaf7-37a7-4798-b88f-20e730f870bb.webp",
                   "camera": "",
@@ -1232,7 +1232,7 @@
             {
               "id": "bride-morning-5",
               "title": "新娘晨袍单人摆拍",
-              "note": "原自定义环节名称：晨袍单人摆拍",
+              "note": "",
               "sources": [
                 {
                   "id": "bride-6",
@@ -1240,7 +1240,7 @@
                   "n": 6,
                   "title": "新娘晨袍单人摆拍",
                   "spec": "1-2组 · 每组2-3个镜头",
-                  "tip": "本环节原文未附参考图"
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -1289,7 +1289,7 @@
                   "id": "legacy-bride-6-3",
                   "title": "回眸 / 侧脸",
                   "priority": "选拍",
-                  "note": "原参考卡片：新镜头组",
+                  "note": "",
                   "source": "bride-6",
                   "image": "assets/4a601f1d-531f-43d9-91c7-299ca20aed0f.webp",
                   "camera": "",
@@ -1413,7 +1413,7 @@
             {
               "id": "bride-morning-8",
               "title": "秀禾服换妆造",
-              "note": "原自定义环节名称：换装秀禾",
+              "note": "",
               "sources": [
                 {
                   "id": "bride-10",
@@ -1421,7 +1421,7 @@
                   "n": 10,
                   "title": "秀禾服换妆造",
                   "spec": "1组 · 3-5个镜头",
-                  "tip": "本环节原文未附参考图"
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -1471,7 +1471,7 @@
                   "n": 11,
                   "title": "秀禾服单人摆拍",
                   "spec": "2-3组 · 每组2-5个镜头",
-                  "tip": "本环节原文未附参考图"
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -1593,7 +1593,7 @@
                   "n": 12,
                   "title": "新娘伴娘秀禾服摆拍",
                   "spec": "2-3组 · 每组3-5个镜头",
-                  "tip": "本环节原文未附参考图"
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -1657,7 +1657,7 @@
                   "id": "legacy-bride-12-3",
                   "title": "自拍",
                   "priority": "选拍",
-                  "note": "原参考卡片：新镜头组",
+                  "note": "",
                   "source": "bride-12",
                   "image": "assets/8fdfea2f-78e9-4bcf-b163-d0988233cad0.jpg",
                   "camera": "",
@@ -1729,7 +1729,7 @@
             {
               "id": "bride-morning-4",
               "title": "新娘情感镜头",
-              "note": "原自定义环节名称：情感采访",
+              "note": "",
               "sources": [
                 {
                   "id": "bride-13",
@@ -1737,7 +1737,7 @@
                   "n": 13,
                   "title": "新娘情感镜头",
                   "spec": "1-3组 · 每组3-5个镜头",
-                  "tip": "原文：纪实才有，化妆期间拍。务必保证同期声清晰"
+                  "tip": "纪实才有，化妆期间拍。务必保证同期声清晰"
                 }
               ],
               "tasks": [],
@@ -1746,7 +1746,7 @@
                   "id": "legacy-bride-13-1",
                   "title": "采访",
                   "priority": "必拍",
-                  "note": "1.与新郎相识的过程\n2.一件感动或印象深刻的事\n3.对两人未来生活的想法\n原参考卡片：新镜头组",
+                  "note": "1.与新郎相识的过程\n2.一件感动或印象深刻的事\n3.对两人未来生活的想法",
                   "source": "bride-13",
                   "image": "assets/f41bfe6c-d3af-47fe-9a0c-e13069a01361.webp",
                   "camera": "",
@@ -1828,7 +1828,7 @@
             {
               "id": "bride-morning-12",
               "title": "新娘父母：早上筹备婚礼",
-              "note": "原自定义环节名称：家人互动",
+              "note": "",
               "sources": [
                 {
                   "id": "bride-15",
@@ -1925,7 +1925,7 @@
             {
               "id": "bride-morning-7",
               "title": "新娘父母与新娘互动",
-              "note": "原自定义环节名称：晨袍父母互动\n原自定义环节名称：秀禾父母互动",
+              "note": "",
               "sources": [
                 {
                   "id": "bride-16",
@@ -1933,7 +1933,7 @@
                   "n": 16,
                   "title": "新娘父母与新娘互动",
                   "spec": "2组 · 每组3-5个镜头",
-                  "tip": "两组时机原文已写明：晨袍化妆时、换好秀禾后。本环节原文未附参考图"
+                  "tip": "拍摄时机：晨袍化妆时、换好秀禾后。"
                 }
               ],
               "tasks": [],
@@ -1965,7 +1965,7 @@
                   "id": "legacy-bride-16-4",
                   "title": "母女拥抱",
                   "priority": "选拍",
-                  "note": "情绪高点，务必留机位\n原参考卡片：U20fb4e90c239973bc9780869",
+                  "note": "情绪高点，务必留机位",
                   "source": "bride-16",
                   "image": "assets/cd478abd-39ee-47d4-b035-ebe20761a83a.jpg",
                   "camera": "",
@@ -2081,7 +2081,7 @@
                   "title": "互动抓拍",
                   "priority": "必拍",
                   "camera": "",
-                  "note": "原参考卡片：图片114",
+                  "note": "",
                   "image": "assets/f8866eee-f453-4e1c-a255-08795040cfe8.jpg",
                   "images": [
                     "assets/f8866eee-f453-4e1c-a255-08795040cfe8.jpg",
@@ -2216,7 +2216,7 @@
             {
               "id": "shared-morning-interior",
               "title": "屋里空镜",
-              "note": "原自定义环节名称：空镜室内布置",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-3",
@@ -2241,7 +2241,7 @@
                   "id": "legacy-groom-3-1",
                   "title": "喜字 / 窗花 / 拉花",
                   "priority": "必拍",
-                  "note": "原参考卡片：新镜头组",
+                  "note": "",
                   "source": "groom-3",
                   "image": "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
                   "camera": "",
@@ -2443,7 +2443,7 @@
             {
               "id": "groom-meet-1",
               "title": "挤门、进门镜头",
-              "note": "原自定义环节名称：堵门",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-17",
@@ -2467,7 +2467,7 @@
                   "n": 18,
                   "title": "挤门镜头",
                   "spec": "3组 · 共4-7个镜头",
-                  "tip": "本环节原文未附参考图"
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -2694,7 +2694,7 @@
             {
               "id": "groom-meet-4",
               "title": "献花、亲吻",
-              "note": "示例拍摄要求，可在后台替换。男方纪实保障，女方核心创作。",
+              "note": "男方纪实保障，女方核心创作。",
               "sources": [
                 {
                   "id": "groom-20",
@@ -2710,7 +2710,7 @@
                   "n": 20,
                   "title": "献花、亲吻",
                   "spec": "中景",
-                  "tip": "本环节原文未附参考图"
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -3084,7 +3084,7 @@
                   "id": "legacy-groom-22-6",
                   "title": "母女告别",
                   "priority": "选拍",
-                  "note": "情绪高点，务必留机位\n原参考卡片：图片16\n原参考卡片：图片18",
+                  "note": "情绪高点，务必留机位",
                   "source": "groom-22",
                   "image": "assets/1ae40e91-f1c1-4cf3-898d-d2bd9cb4fff0.jpg",
                   "camera": "",
@@ -3109,7 +3109,7 @@
                   "id": "legacy-groom-22-5",
                   "title": "上轿",
                   "priority": "选拍",
-                  "note": "原参考卡片：图片19\n原参考卡片：图片20",
+                  "note": "",
                   "source": "groom-22",
                   "image": "assets/570d5d1a-7ddb-4863-9375-e281fb0b7562.jpg",
                   "camera": "",
@@ -3212,7 +3212,7 @@
                   "id": "legacy-groom-24-1",
                   "title": "新人在车内状态",
                   "priority": "必拍",
-                  "note": "原参考卡片：图片24\n原参考卡片：图片117\n原参考卡片：U940cdafad7484345f51a3fb0\n原参考卡片：U940cdafad7484345f51a3fb0\n原参考卡片：图片117\n原参考卡片：图片24",
+                  "note": "",
                   "source": "groom-24",
                   "image": "assets/f32fd896-91af-454c-9873-0dec8011a659.jpg",
                   "camera": "",
@@ -3233,7 +3233,7 @@
                   "id": "legacy-groom-24-2",
                   "title": "车内互动 / 牵手细节",
                   "priority": "选拍",
-                  "note": "原参考卡片：图片17\n原参考卡片：新镜头组\n原参考卡片：新镜头组\n原参考卡片：图片17",
+                  "note": "",
                   "source": "groom-24",
                   "image": "assets/e78135a0-dd25-416d-80ff-f7bba3078482.jpg",
                   "camera": "",
@@ -3267,7 +3267,7 @@
                   "title": "进门",
                   "priority": "必拍",
                   "camera": "",
-                  "note": "原参考卡片：新镜头组\n原参考卡片：图片108",
+                  "note": "",
                   "image": "assets/ec57044b-d5b3-4938-8dc9-529aa7d26014.jpg",
                   "images": [
                     "assets/ec57044b-d5b3-4938-8dc9-529aa7d26014.jpg",
@@ -3442,7 +3442,7 @@
         {
           "id": "groom-hotel",
           "title": "酒店典礼",
-          "note": "原版阶段：酒店典礼（男方独有的赴酒店环节）\n原版阶段：酒店典礼\n原版阶段：酒店典礼\n原版阶段：酒店典礼",
+          "note": "",
           "modules": [
             {
               "id": "groom-hotel-4",
@@ -3463,7 +3463,7 @@
                   "n": 25,
                   "title": "酒店场布空镜",
                   "spec": "3-5组 · 每组3-5个镜头",
-                  "tip": "客人入场前拍完，避免画面里有人。本环节原文未附参考图"
+                  "tip": "客人入场前拍完，避免画面里有人。"
                 }
               ],
               "tasks": [],
@@ -3536,7 +3536,7 @@
             {
               "id": "groom-ceremony-1",
               "title": "酒店典礼",
-              "note": "原自定义环节名称：誓词\n原自定义环节名称：父亲牵新娘入场",
+              "note": "",
               "sources": [
                 {
                   "id": "groom-33",
@@ -3551,8 +3551,8 @@
                   "role": "bride",
                   "n": 26,
                   "title": "酒店典礼",
-                  "spec": "原文未注明机位",
-                  "tip": "原文只写了「酒店典礼：」未展开。以上机位与分工按男方那套的规格补充，建议两边保持一致"
+                  "spec": "",
+                  "tip": ""
                 }
               ],
               "tasks": [],
@@ -3561,7 +3561,7 @@
                   "id": "legacy-groom-33-1",
                   "title": "典礼全景（固定/不断机）",
                   "priority": "必拍",
-                  "note": "全程不断机，用于保底\n原参考卡片：主机位",
+                  "note": "全程不断机，用于保底",
                   "source": "groom-33",
                   "image": "assets/d23ac4e0-0900-49e5-a6f9-6c3f3dc5166d.jpg",
                   "camera": "全景",
@@ -3600,7 +3600,7 @@
                   "id": "legacy-groom-33-4",
                   "title": "亲友反应 / 宾客席",
                   "priority": "必拍",
-                  "note": "原参考卡片：图片48",
+                  "note": "",
                   "source": "groom-33",
                   "image": "assets/78cea3c9-0529-48f9-9e2c-47e9a2d7b6b4.jpg",
                   "camera": "",
