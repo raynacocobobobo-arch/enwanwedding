@@ -25,11 +25,11 @@ jobs:
       - name: Check guide and scripts
         run: |
           node --check guide-v24.js
-          node --check admin-v29-2.js
-          node --check cloud-v25.js
+          node --check admin-v32.js
+          node --check cloud-tencent-v32.js
           node --check app-v31-4.js
-          node --check sw-v31-4.js
-          node --check offline-v31-4.js
+          node --check sw-v32.js
+          node --check offline-v32.js
           node --check review-v29-1.js
           node -e "const d=require('./guide.json'); if(d.roles.length!==3) process.exit(1); console.log('Guide checked')"
       - name: Install browser test dependency
@@ -46,7 +46,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html admin.html guide-v24.js guide.json cloud-v25.js admin-v29-2.js app-v31-4.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css sw-v31-4.js offline-v31-4.js .nojekyll _site/
+          cp index.html admin.html guide-v24.js guide.json cloud-tencent-v32.js admin-v32.js app-v31-4.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css sw-v32.js offline-v32.js .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
