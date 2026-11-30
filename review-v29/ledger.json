@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 98,
+  "reviewed": 118,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -2892,7 +2892,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "中式袍边与皮鞋从车内迈出",
+      "technique": "特写 · 斜俯 · 车门框住脚步 · 固定",
+      "direction": "“慢慢迈出一只脚，再站稳。”",
+      "shotGroupId": "shot-099",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "100",
@@ -2914,7 +2921,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同车门和皮鞋，袍边稍有变化",
+      "technique": "特写 · 斜俯 · 车门框住脚步 · 固定",
+      "direction": "“慢慢迈出一只脚，再站稳。”",
+      "shotGroupId": "shot-099",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "101",
@@ -2936,7 +2950,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎持红捧花探身下车，车门在右",
+      "technique": "中景至中远景 · 侧前方 · 车门框景 · 拉出",
+      "direction": "“拿稳捧花，慢慢从车里探身出来。”",
+      "shotGroupId": "shot-101",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "102",
@@ -2958,7 +2979,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一姿势与车门，画面放宽交代车辆",
+      "technique": "中景至中远景 · 侧前方 · 车门框景 · 拉出",
+      "direction": "“拿稳捧花，慢慢从车里探身出来。”",
+      "shotGroupId": "shot-101",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "103",
@@ -2980,7 +3008,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑车侧面，手握门把手，后视镜有红花",
+      "technique": "特写 · 侧面 · 门把手与反光 · 固定",
+      "direction": "“握住把手，完整打开车门。”",
+      "shotGroupId": "shot-103",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "104",
@@ -3002,7 +3037,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎下车站在左侧，四名伴郎右侧列队",
+      "technique": "全景 · 侧面 · 新郎与伴郎对置 · 固定",
+      "direction": "“伴郎站一排，新郎下车后打招呼。”",
+      "shotGroupId": "shot-104",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "105",
@@ -3024,7 +3066,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎举捧花，车门旁一人",
+      "technique": "中景至中远景 · 正面 · 新郎居中、伴郎围入 · 拉出",
+      "direction": "“新郎举起捧花，伴郎一起凑过来欢呼。”",
+      "shotGroupId": "shot-105",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "106",
@@ -3046,7 +3095,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同场景多人入画，新郎仍举捧花",
+      "technique": "中景至中远景 · 正面 · 新郎居中、伴郎围入 · 拉出",
+      "direction": "“新郎举起捧花，伴郎一起凑过来欢呼。”",
+      "shotGroupId": "shot-105",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "107",
@@ -3068,7 +3124,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "建筑前新郎持花，与伴郎举手互动",
+      "technique": "全景 · 低机位侧前方 · 群体与建筑 · 固定",
+      "direction": "“上车前跟兄弟们击掌，动作自然。”",
+      "shotGroupId": "shot-107",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "108",
@@ -3090,7 +3153,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "室外男子扶车门，新郎背面走向车内",
+      "technique": "中近景 · 侧后方 · 人物与车门 · 跟拍",
+      "direction": "伴郎打开门，新郎走近后顺势上车。",
+      "shotGroupId": "shot-108",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "109",
@@ -3112,7 +3182,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车内红色座椅与开门处持花新郎",
+      "technique": "中景 · 车内低机位 · 门框构图 · 固定",
+      "direction": "“拿着捧花坐进来，别挡住花。”",
+      "shotGroupId": "shot-109",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "110",
@@ -3134,7 +3211,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车窗透出戴墨镜男子侧脸，玻璃倒影",
+      "technique": "中近景 · 车外低机位 · 车窗框景 · 固定",
+      "direction": "“坐好，看向前方。”",
+      "shotGroupId": "shot-110",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "111",
@@ -3156,7 +3240,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车轮旋转，轮毂中心清晰",
+      "technique": "特写 · 侧面低机位 · 轮毂居中 · 跟拍",
+      "direction": "在安全位置拍摄车辆缓慢驶过。",
+      "shotGroupId": "shot-111",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "112",
@@ -3178,7 +3269,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑色婚车车头花饰，红拱门背景",
+      "technique": "中景至全景 · 侧前方略俯 · 花饰与车身 · 拉出",
+      "direction": "停稳婚车，交代车头花饰和后方拱门。",
+      "shotGroupId": "shot-112",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "113",
@@ -3200,7 +3298,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "相同车头花饰与拱门，车身范围扩大",
+      "technique": "中景至全景 · 侧前方略俯 · 花饰与车身 · 拉出",
+      "direction": "停稳婚车，交代车头花饰和后方拱门。",
+      "shotGroupId": "shot-112",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "114",
@@ -3222,7 +3327,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑色引擎盖、粉橙花束及车标",
+      "technique": "近景 · 斜俯转侧前方 · 花饰与车标同框 · 横移",
+      "direction": "整理花饰，避免遮住车标。",
+      "shotGroupId": "shot-114",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "115",
@@ -3244,7 +3356,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一车头花束与车标，机位移向车头",
+      "technique": "近景 · 斜俯转侧前方 · 花饰与车标同框 · 横移",
+      "direction": "整理花饰，避免遮住车标。",
+      "shotGroupId": "shot-114",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "116",
@@ -3266,7 +3385,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "银灰轮毂中心B字标识，轮辐放射",
+      "technique": "特写 · 斜侧 · 标志居中、轮辐放射 · 固定",
+      "direction": "车辆停稳后对准轮毂中心。",
+      "shotGroupId": "shot-116",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "117",
@@ -3288,7 +3414,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "黑车漆上银色翼形标志，红色倒影",
+      "technique": "特写至大特写 · 斜俯 · 标志居中 · 推进",
+      "direction": "控制车漆反光，保持车标清晰。",
+      "shotGroupId": "shot-117",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "118",
@@ -3310,7 +3443,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一标志与倒影，取景收紧",
+      "technique": "特写至大特写 · 斜俯 · 标志居中 · 推进",
+      "direction": "控制车漆反光，保持车标清晰。",
+      "shotGroupId": "shot-117",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "119",
@@ -8159,11 +8299,11 @@
       "status": "pending"
     }
   ],
-  "next": "099",
+  "next": "119",
   "checkpoint": {
-    "last": "098",
-    "next": "099",
-    "notes": "079–098共20张完成，伴郎及男方亲友环节结束；079揉肩与078捶腿独立展示，085–086、087–088、090–091、094–095合组。"
+    "last": "118",
+    "next": "119",
+    "notes": "099–118共20张完成；119和120已用于相似画面预览。119不同角度车标独立；120与116为相同轮毂极相似帧，下一批归入116同镜头参考，不当独立机位。"
   },
   "shotGroups": [
     {
@@ -9563,8 +9703,268 @@
         }
       ],
       "taskId": "legacy-groom-12-3"
+    },
+    {
+      "id": "shot-099",
+      "type": "continuous",
+      "title": "下车脚步",
+      "technique": "特写 · 斜俯 · 车门框住脚步 · 固定",
+      "direction": "“慢慢迈出一只脚，再站稳。”",
+      "frames": [
+        {
+          "imageId": "099",
+          "path": "assets/9eb6f16b-ad3c-4c83-9cb8-29a4ccd6f33b.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "100",
+          "path": "assets/8c2404c2-0148-48ee-bd89-8d35f7931880.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "3a1ae94f-26e1-491b-892d-5478a46ba9ad"
+    },
+    {
+      "id": "shot-101",
+      "type": "continuous",
+      "title": "手持捧花下车",
+      "technique": "中景至中远景 · 侧前方 · 车门框景 · 拉出",
+      "direction": "“拿稳捧花，慢慢从车里探身出来。”",
+      "frames": [
+        {
+          "imageId": "101",
+          "path": "assets/66c2ddbf-38e4-4511-a349-a39cd1ed31e6.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "102",
+          "path": "assets/c4be2f45-4375-4507-a4c9-038e3b5cafbe.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "3a1ae94f-26e1-491b-892d-5478a46ba9ad"
+    },
+    {
+      "id": "shot-103",
+      "type": "single",
+      "title": "打开婚车门",
+      "technique": "特写 · 侧面 · 门把手与反光 · 固定",
+      "direction": "“握住把手，完整打开车门。”",
+      "frames": [
+        {
+          "imageId": "103",
+          "path": "assets/8fdeeaa2-04a6-4259-b3f3-1deaef1ce490.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "3a1ae94f-26e1-491b-892d-5478a46ba9ad"
+    },
+    {
+      "id": "shot-104",
+      "type": "single",
+      "title": "伴郎列队迎接",
+      "technique": "全景 · 侧面 · 新郎与伴郎对置 · 固定",
+      "direction": "“伴郎站一排，新郎下车后打招呼。”",
+      "frames": [
+        {
+          "imageId": "104",
+          "path": "assets/7a38c8b0-1284-4321-a778-728801189ed0.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "56c98898-76e5-4440-b6f8-b5b84fa162b8"
+    },
+    {
+      "id": "shot-105",
+      "type": "continuous",
+      "title": "婚车旁欢呼",
+      "technique": "中景至中远景 · 正面 · 新郎居中、伴郎围入 · 拉出",
+      "direction": "“新郎举起捧花，伴郎一起凑过来欢呼。”",
+      "frames": [
+        {
+          "imageId": "105",
+          "path": "assets/d24cbbf5-b0ea-42d8-bda6-d792d9d22eed.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "106",
+          "path": "assets/966d8973-a53a-4e80-a08d-70d8b0d504d8.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "5e534350-a399-4842-82e7-7cdd238b3180"
+    },
+    {
+      "id": "shot-107",
+      "type": "single",
+      "title": "上车前击掌",
+      "technique": "全景 · 低机位侧前方 · 群体与建筑 · 固定",
+      "direction": "“上车前跟兄弟们击掌，动作自然。”",
+      "frames": [
+        {
+          "imageId": "107",
+          "path": "assets/7a299019-8537-4cab-aa76-4ae6306588bd.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "b90f0a9f-21d8-44b9-9005-be6c53bb4af6"
+    },
+    {
+      "id": "shot-108",
+      "type": "single",
+      "title": "伴郎打开车门",
+      "technique": "中近景 · 侧后方 · 人物与车门 · 跟拍",
+      "direction": "伴郎打开门，新郎走近后顺势上车。",
+      "frames": [
+        {
+          "imageId": "108",
+          "path": "assets/c1428056-c418-45a8-9a13-1cbc3a9a5ede.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "b90f0a9f-21d8-44b9-9005-be6c53bb4af6"
+    },
+    {
+      "id": "shot-109",
+      "type": "single",
+      "title": "车内迎拍上车",
+      "technique": "中景 · 车内低机位 · 门框构图 · 固定",
+      "direction": "“拿着捧花坐进来，别挡住花。”",
+      "frames": [
+        {
+          "imageId": "109",
+          "path": "assets/e94a4c12-4891-401d-9c4b-aba44646a9a7.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4dfd252e-7e2c-450c-81b4-1be9ef7a5679"
+    },
+    {
+      "id": "shot-110",
+      "type": "single",
+      "title": "车窗内新郎侧脸",
+      "technique": "中近景 · 车外低机位 · 车窗框景 · 固定",
+      "direction": "“坐好，看向前方。”",
+      "frames": [
+        {
+          "imageId": "110",
+          "path": "assets/b51107c9-91da-4b83-b861-29dc201a024b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4dfd252e-7e2c-450c-81b4-1be9ef7a5679"
+    },
+    {
+      "id": "shot-111",
+      "type": "single",
+      "title": "行驶车轮",
+      "technique": "特写 · 侧面低机位 · 轮毂居中 · 跟拍",
+      "direction": "在安全位置拍摄车辆缓慢驶过。",
+      "frames": [
+        {
+          "imageId": "111",
+          "path": "assets/559013dc-68d9-4dae-9f94-d8cb2ff57400.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4dfd252e-7e2c-450c-81b4-1be9ef7a5679"
+    },
+    {
+      "id": "shot-112",
+      "type": "continuous",
+      "title": "婚车车头整体",
+      "technique": "中景至全景 · 侧前方略俯 · 花饰与车身 · 拉出",
+      "direction": "停稳婚车，交代车头花饰和后方拱门。",
+      "frames": [
+        {
+          "imageId": "112",
+          "path": "assets/c071387c-6f33-4b45-9649-2775aef6542c.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "113",
+          "path": "assets/e30a627e-441a-4dde-b841-451087bc6b62.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "846e7b12-cbb6-4d51-ad8c-789a571a47df"
+    },
+    {
+      "id": "shot-114",
+      "type": "continuous",
+      "title": "花饰与车标",
+      "technique": "近景 · 斜俯转侧前方 · 花饰与车标同框 · 横移",
+      "direction": "整理花饰，避免遮住车标。",
+      "frames": [
+        {
+          "imageId": "114",
+          "path": "assets/8cd19e4a-4622-4802-8165-769aa0c877f6.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "115",
+          "path": "assets/3c257659-6297-4bb7-ba1e-ae00d640c9f8.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "e0044c2b-de23-40b3-8942-daa173aa04e1"
+    },
+    {
+      "id": "shot-116",
+      "type": "single",
+      "title": "轮毂车标",
+      "technique": "特写 · 斜侧 · 标志居中、轮辐放射 · 固定",
+      "direction": "车辆停稳后对准轮毂中心。",
+      "frames": [
+        {
+          "imageId": "116",
+          "path": "assets/ba630457-326a-47e4-8920-d07ef7606b6e.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "e0044c2b-de23-40b3-8942-daa173aa04e1"
+    },
+    {
+      "id": "shot-117",
+      "type": "continuous",
+      "title": "车头标志推进",
+      "technique": "特写至大特写 · 斜俯 · 标志居中 · 推进",
+      "direction": "控制车漆反光，保持车标清晰。",
+      "frames": [
+        {
+          "imageId": "117",
+          "path": "assets/59926bd1-21c3-482e-a451-73e98d4ee269.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "118",
+          "path": "assets/9a7680d5-4a35-4ed4-acef-301b0e1ecd6f.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "e0044c2b-de23-40b3-8942-daa173aa04e1"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 81
+  "displayShotCount": 95
 }
