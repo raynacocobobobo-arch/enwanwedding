@@ -329,6 +329,19 @@ function splitTaskOwnership(input){
 }
 function sceneViews(data,m){const id=m.canonicalSceneId||m.id;return data.roles.flatMap(r=>r.stages.flatMap(s=>s.modules.filter(x=>(x.canonicalSceneId||x.id)===id).map(x=>({r,s,m:x}))))}
 
+function referencePhotoScene(data,scene){
+ const sourceId=scene?.photoReferenceSceneId;
+ if(typeof sourceId!=='string'||!sourceId||sourceId===scene.id)return null;
+ for(const r of data.roles)for(const s of r.stages){
+  const m=s.modules.find(item=>item.id===sourceId);
+  if(m){
+   const shots=m.shots.filter(x=>photoPaths(x).length);
+   return {r,s,m,shots,count:shots.reduce((n,x)=>n+photoPaths(x).length,0)};
+  }
+ }
+ return null;
+}
+
 function fieldCards(m,role){return m.shots.filter(x=>!x.pending||photoPaths(x).length).map(x=>x.mergedIds?.length?{...x,memberIds:[x.id,...x.mergedIds]}:x)}
 function fieldTasks(m,role){return fieldCards(m,role).filter(x=>!x.pending)}
 function fieldStats(r){const raw=routeStats(r),tasks=r.stages.flatMap(s=>s.modules.flatMap(m=>fieldTasks(m,r.id)));return {...raw,tasks:tasks.length,required:tasks.filter(x=>x.priority==='必拍').length,optional:tasks.filter(x=>x.priority==='选拍').length}}
@@ -483,4 +496,4 @@ async function optimizeLocalDraft(draft,onProgress=()=>{}){
 async function published(){const r=await fetch('guide.json',{cache:'no-cache'});if(!r.ok)throw Error('手册加载失败：'+r.status);return validate(await r.json())}
 function url(path,images={}){return images[path]||path}
 function download(name,obj){const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-return {REPO,id,el,validate,readDraft,writeDraft,published,url,download,routes,shotsFor,photoPaths,setPhotos,photoNotes,tasksFor,sourcesFor,routeStats,readUpgradeBackup,backupBeforeUpgrade,attachCard,originalSceneAlias,directoryMatch,photoLocations,findDuplicatePhotos,migrateDraft,cardGroup,groupLabel,groupedCards,sceneViews,canonicalSourceCount,fieldCards,fieldTasks,fieldStats,sameOriginalDuplicates,moveScene,mobilePhoto,optimizeLocalDraft};})();
+return {REPO,id,el,validate,readDraft,writeDraft,published,url,download,routes,shotsFor,photoPaths,setPhotos,photoNotes,tasksFor,sourcesFor,routeStats,readUpgradeBackup,backupBeforeUpgrade,attachCard,originalSceneAlias,directoryMatch,photoLocations,findDuplicatePhotos,migrateDraft,cardGroup,groupLabel,groupedCards,sceneViews,referencePhotoScene,canonicalSourceCount,fieldCards,fieldTasks,fieldStats,sameOriginalDuplicates,moveScene,mobilePhoto,optimizeLocalDraft};})();
