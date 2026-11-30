@@ -1,0 +1,38 @@
+/* V26: field-first mobile reader. Desktop remains V22. */
+@media(max-width:760px){
+body.field-mobile{background:#f4f4ef;color:#212820}
+.field-mobile .site-top{position:static;min-height:42px;padding:8px 12px;gap:8px;backdrop-filter:none}
+.field-mobile .brand{font-size:16px}.field-mobile .brand span{font-size:9px}.field-mobile .reader-top-actions small{font-size:9px}.field-mobile .quiet{font-size:12px}
+.field-mobile .site-shell{padding:12px 10px 32px;width:100%;max-width:none}
+.field-mobile .field-home-head{margin:4px 2px 14px}.field-mobile h1{font-size:23px;letter-spacing:-.6px}
+.field-home-head p{margin-top:5px;font-size:12px}.field-home-group{background:white;border:1px solid #d8ddd5;border-radius:10px;margin:0 0 12px;overflow:hidden}
+.field-home-title{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#e9ede6;gap:8px}.field-home-title h2{font-size:17px}.field-home-title span{font-size:12px;color:#34463b;white-space:nowrap}
+.field-home-stage{display:grid;grid-template-columns:24px minmax(0,1fr) auto 12px;gap:9px;align-items:center;padding:12px 13px;min-height:52px;border-bottom:1px solid #e9ebe5}.field-home-stage:last-child{border:0}.field-home-stage strong{font-size:15px}.field-home-stage small{font-size:12px;color:#52644e}.field-stage-number{font-size:12px;color:#777e73}
+.field-top{display:flex;gap:12px;align-items:center;margin:0 0 10px}.field-back{font-size:13px;min-height:44px;display:flex;align-items:center;padding:0 4px}.field-top h1{font-size:21px}
+.field-role-tabs,.field-stage-tabs,.field-filter-row{display:flex;gap:6px;min-width:0}.field-role-tabs{margin-bottom:10px}.field-role-tabs a,.field-stage-tabs a,.field-filter-row button{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:white;border:1px solid #d8ddd5;border-radius:7px;font-size:13px;padding:6px 3px;line-height:1.25}
+.field-role-tabs .active,.field-stage-tabs .active,.field-filter-row .active{color:white;background:#34463b;border-color:#34463b;font-weight:650}
+.field-toolbar{position:sticky;top:0;z-index:15;background:#f4f4ef;border-bottom:1px solid #d8ddd5;padding:6px 0 8px;margin-bottom:12px}
+.field-stage-tabs{overflow-x:auto;scrollbar-width:none}.field-stage-tabs a{flex:1 0 auto;padding:6px 9px}
+.field-stage-status{font-size:13px;font-weight:650;color:#34463b;padding:7px 1px}.field-filter-row button{font-size:12px;min-height:44px}
+.field-jump{width:100%;height:44px;margin-top:6px;background:white;border:1px solid #d8ddd5;border-radius:7px;padding:0 9px;font-size:14px}
+.field-stage-note,.field-scene-note{font-size:13px;line-height:1.55;white-space:pre-wrap;margin:0 0 8px;color:#526050}
+.field-scene{scroll-margin-top:180px;margin:0 0 20px;min-width:0}.field-scene-head{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:2px solid #34463b;padding:7px 2px;margin-bottom:9px}
+.field-scene-label{display:flex;align-items:baseline;gap:7px;min-width:0}.field-scene-label h2{font-size:18px;overflow-wrap:anywhere;line-height:1.3}.field-scene-num{font-size:12px;color:#677568;font-weight:700}.field-scene-count{font-size:11px;color:#52644e;white-space:nowrap}
+.field-spec{margin-bottom:8px;font-size:12px;color:#596658}.field-spec summary{padding:7px 3px;cursor:pointer;min-height:36px}.field-spec .source-specs{margin:0}
+.field-task-list{display:grid;gap:7px}.field-mobile .field-task.shot-card{display:block;border:1px solid #d8ddd5;border-radius:9px;min-width:0;overflow:hidden;background:white}
+.field-mobile .field-task.shot-card.single-photo{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:start}
+.field-mobile .field-task.shot-card .shot-copy{padding:10px 10px 6px}.field-task-title{display:flex;align-items:baseline;gap:6px}.field-mobile .field-task.shot-card .shot-copy h2{font-size:16px;line-height:1.35;margin:0;flex:1}
+.field-priority{font-size:11px;font-weight:650;white-space:nowrap;color:#657063}.field-priority.required{color:#a43d2c}
+.field-mobile .field-task .shot-note,.field-mobile .field-task .camera{font-size:13px;line-height:1.55;margin-top:5px}.field-no-photo{font-size:11px;color:#7a8076;display:block;margin-top:4px}
+.field-mobile .field-task.shot-card .task-check-row{margin:3px 0 0;display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:650;color:#34463b}.field-mobile .field-task.shot-card .task-check{width:22px;height:22px;flex:none;accent-color:#34463b;margin:0}
+.field-mobile .field-task.shot-card.is-done{border-left:3px solid #34463b;background:#edf2eb}.field-mobile .field-task.shot-card.is-done .task-check-row{color:#34463b}
+.field-mobile .field-task.shot-card>.shot-gallery:not(.multi){padding:8px 0 8px 8px}.field-mobile .field-task.shot-card>.shot-gallery:not(.multi) .shot-photo{height:auto;aspect-ratio:4/3;object-fit:contain;background:#f0f0eb}
+.field-mobile .field-task.shot-card>.shot-gallery.multi,.field-mobile .field-reference .shot-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 8px 8px;overflow:visible;background:transparent;scroll-snap-type:none}
+.field-mobile .field-task.shot-card>.shot-gallery.multi .shot-figure,.field-mobile .field-reference .shot-figure{margin:0;min-width:0;max-width:none;width:100%;height:auto;flex:none}
+.field-mobile .field-task.shot-card>.shot-gallery.multi .shot-photo,.field-mobile .field-reference .shot-photo{height:auto;aspect-ratio:4/3;object-fit:contain;background:#f0f0eb;width:100%;max-height:none}
+.field-mobile .field-task .photo-button,.field-mobile .field-reference .photo-button{min-height:0;padding:0;border-radius:5px;overflow:hidden}
+.field-mobile .field-task .image-note,.field-mobile .field-reference .image-note{font-size:12px;line-height:1.45;white-space:pre-wrap;padding:4px 2px}
+.field-mobile .field-task .shot-figure{margin:0}.field-mobile .field-reference .shot-gallery:not(.multi){grid-template-columns:minmax(0,50%)}
+.field-shared{background:#e8eee7;border:1px solid #d2ded0;border-radius:8px;padding:8px;margin-bottom:8px}.field-shared h3{font-size:13px;color:#34463b;margin:0 0 6px}.field-reference p{font-size:12px;font-weight:600;margin:5px 8px}.field-empty{font-size:13px;color:#687465;padding:10px;background:white;border-radius:7px}
+.field-next-stage .button{width:100%;min-height:48px}.field-mobile footer{padding:12px}
+}
