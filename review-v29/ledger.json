@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 218,
+  "reviewed": 238,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -6372,7 +6372,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "门边母女站姿相拥，母亲表情可见",
+      "technique": "中景 · 侧面 · 双人居左留白 · 固定",
+      "direction": "“抱抱妈妈，停留一会儿。”",
+      "shotGroupId": "shot-219",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "220",
@@ -6394,7 +6401,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "双手扶住手臂的特写",
+      "technique": "特写 · 侧面 · 双手与手臂居中 · 固定",
+      "direction": "记录轻抚手臂的动作，不打断情绪。",
+      "shotGroupId": "shot-220",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "221",
@@ -6416,7 +6430,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "喜床旁母亲闭眼拥抱红衣新娘",
+      "technique": "中近景 · 侧前方 · 母亲表情为主 · 固定",
+      "direction": "保留拥抱全过程，捕捉母亲真实表情。",
+      "shotGroupId": "shot-221",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "222",
@@ -6438,7 +6459,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "母亲俯身搂住坐姿新娘，两人对视",
+      "technique": "中近景 · 侧面 · 双人关系 · 固定",
+      "direction": "“妈妈靠近女儿，互相看一眼。”",
+      "shotGroupId": "shot-222",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "223",
@@ -6460,7 +6488,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "长辈双手向女子递梳子",
+      "technique": "特写 · 斜俯 · 双方手部居中 · 固定",
+      "direction": "让母亲将梳子交给女儿，动作自然。",
+      "shotGroupId": "shot-223",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "224",
@@ -6482,7 +6517,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "庭院中母亲站在金色礼服新娘身后梳头",
+      "technique": "全景 · 正面 · 人物偏右、庭院留白 · 固定",
+      "direction": "女儿坐稳，母亲慢慢梳理头发。",
+      "shotGroupId": "shot-224",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "225",
@@ -6504,7 +6546,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "喜床边母亲微笑整理新娘头饰",
+      "technique": "中景 · 侧前方 · 母女前后层次 · 固定",
+      "direction": "记录母亲梳理头饰时的表情。",
+      "shotGroupId": "shot-225",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "226",
@@ -6526,7 +6575,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "金色礼服新娘与父母庭院合影",
+      "technique": "中景 · 正面 · 新娘居中 · 固定",
+      "direction": "“爸妈靠近女儿，一起比手势。”",
+      "shotGroupId": "shot-226",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "227",
@@ -6548,7 +6604,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父母从两侧亲吻新娘",
+      "technique": "中景 · 正面 · 三人对称 · 固定",
+      "direction": "“爸爸妈妈同时亲一下女儿的脸颊。”",
+      "shotGroupId": "shot-227",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "228",
@@ -6570,7 +6633,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘与父母共持红色喜字",
+      "technique": "中景 · 正面 · 三人紧凑排列 · 固定",
+      "direction": "“一起扶着喜字，靠近一点，看镜头。”",
+      "shotGroupId": "shot-228",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "229",
@@ -6592,7 +6662,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "婚纱女子从背后拥抱父亲",
+      "technique": "中近景 · 侧前方 · 双人面部同框 · 固定",
+      "direction": "“从背后抱住爸爸，逗他笑一下。”",
+      "shotGroupId": "shot-229",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "230",
@@ -6614,7 +6691,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父亲闭眼含泪抱住女儿",
+      "technique": "近景 · 越肩 · 父亲表情居中 · 固定",
+      "direction": "自然记录父亲的表情与拥抱，不催促。",
+      "shotGroupId": "shot-230",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "231",
@@ -6636,7 +6720,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "七人于喜字门前合影",
+      "technique": "中全景 · 正面 · 新娘居中、亲友分列 · 固定",
+      "direction": "“大家向中间靠，面向镜头。”",
+      "shotGroupId": "shot-231",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "232",
@@ -6658,7 +6749,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘与两名女性坐在婚床边比心",
+      "technique": "中景 · 正面 · 三人并列 · 固定",
+      "direction": "“靠紧一点，一起比心。”",
+      "shotGroupId": "shot-232",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "233",
@@ -6680,7 +6778,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "亲友分别手持贴喜字水果",
+      "technique": "中景 · 正面 · 人群纵深、喜果前景 · 固定",
+      "direction": "“把喜果举起来，朝镜头展示。”",
+      "shotGroupId": "shot-233",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "234",
@@ -6702,7 +6807,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "长辈和孩子站于门口，孩子持福字",
+      "technique": "中全景 · 正面 · 门框构图 · 固定",
+      "direction": "“拿好福字，一起向镜头打招呼。”",
+      "shotGroupId": "shot-234",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "235",
@@ -6724,7 +6836,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "多名男子围住双喜木门",
+      "technique": "中景 · 背面 · 人群与喜门居中 · 固定",
+      "direction": "在侧后方记录敲门、喊话，避开拥挤处。",
+      "shotGroupId": "shot-235",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "236",
@@ -6746,7 +6865,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "西装男士排队进门，墙上大喜字",
+      "technique": "中景 · 侧后方 · 门框与队伍纵深 · 跟拍",
+      "direction": "预留通道，从侧后方记录开门进门。",
+      "shotGroupId": "shot-236",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "237",
@@ -6768,7 +6894,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎持花站在喜门前，旁人持红包",
+      "technique": "中景 · 侧面 · 门与新郎同框 · 固定",
+      "direction": "捕捉递红包、喊话及伴郎表情。",
+      "shotGroupId": "shot-237",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "238",
@@ -6790,7 +6923,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "庭院中多人接红包并笑",
+      "technique": "中近景 · 越肩 · 红包与接收者表情 · 固定",
+      "direction": "跟住递红包的手，保留亲友笑容。",
+      "shotGroupId": "shot-238",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "239",
@@ -8999,11 +9139,11 @@
       "status": "pending"
     }
   ],
-  "next": "219",
+  "next": "239",
   "checkpoint": {
-    "last": "218",
-    "next": "219",
-    "notes": "199–218共20张；姐妹横幅、母亲布置喜字合组。219已预览，母女拥抱另设镜头。"
+    "last": "238",
+    "next": "239",
+    "notes": "219–238共20张完成，女方家人互动已完成，进入接亲；239–240已预览。"
   },
   "shotGroups": [
     {
@@ -12103,8 +12243,328 @@
         }
       ],
       "taskId": "legacy-bride-16-3"
+    },
+    {
+      "id": "shot-219",
+      "type": "single",
+      "title": "母女相拥",
+      "technique": "中景 · 侧面 · 双人居左留白 · 固定",
+      "direction": "“抱抱妈妈，停留一会儿。”",
+      "frames": [
+        {
+          "imageId": "219",
+          "path": "assets/2e284532-8113-4834-9f3f-e8f353a04ac6.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-3"
+    },
+    {
+      "id": "shot-220",
+      "type": "single",
+      "title": "母女相扶细节",
+      "technique": "特写 · 侧面 · 双手与手臂居中 · 固定",
+      "direction": "记录轻抚手臂的动作，不打断情绪。",
+      "frames": [
+        {
+          "imageId": "220",
+          "path": "assets/cd478abd-39ee-47d4-b035-ebe20761a83a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-4"
+    },
+    {
+      "id": "shot-221",
+      "type": "single",
+      "title": "母亲拥抱女儿",
+      "technique": "中近景 · 侧前方 · 母亲表情为主 · 固定",
+      "direction": "保留拥抱全过程，捕捉母亲真实表情。",
+      "frames": [
+        {
+          "imageId": "221",
+          "path": "assets/b5aaa487-f895-49c5-83df-c88e0eb87b34.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-4"
+    },
+    {
+      "id": "shot-222",
+      "type": "single",
+      "title": "母女依偎对视",
+      "technique": "中近景 · 侧面 · 双人关系 · 固定",
+      "direction": "“妈妈靠近女儿，互相看一眼。”",
+      "frames": [
+        {
+          "imageId": "222",
+          "path": "assets/d75e666e-6199-4696-9539-a3ce325320df.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-16-4"
+    },
+    {
+      "id": "shot-223",
+      "type": "single",
+      "title": "传递梳子",
+      "technique": "特写 · 斜俯 · 双方手部居中 · 固定",
+      "direction": "让母亲将梳子交给女儿，动作自然。",
+      "frames": [
+        {
+          "imageId": "223",
+          "path": "assets/cf6b13b7-5095-48a0-be0e-c7164e2241b0.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "a3015791-95f3-4b76-b01e-294b6b02391f"
+    },
+    {
+      "id": "shot-224",
+      "type": "single",
+      "title": "母亲为女儿梳头",
+      "technique": "全景 · 正面 · 人物偏右、庭院留白 · 固定",
+      "direction": "女儿坐稳，母亲慢慢梳理头发。",
+      "frames": [
+        {
+          "imageId": "224",
+          "path": "assets/4f0afe5a-f26c-4b46-8469-6849d74dca20.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "a3015791-95f3-4b76-b01e-294b6b02391f"
+    },
+    {
+      "id": "shot-225",
+      "type": "single",
+      "title": "母亲整理头发",
+      "technique": "中景 · 侧前方 · 母女前后层次 · 固定",
+      "direction": "记录母亲梳理头饰时的表情。",
+      "frames": [
+        {
+          "imageId": "225",
+          "path": "assets/6c4003ff-6f1d-4f0f-9e49-f87d5478aeb5.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "a3015791-95f3-4b76-b01e-294b6b02391f"
+    },
+    {
+      "id": "shot-226",
+      "type": "single",
+      "title": "庭院一家三口合影",
+      "technique": "中景 · 正面 · 新娘居中 · 固定",
+      "direction": "“爸妈靠近女儿，一起比手势。”",
+      "frames": [
+        {
+          "imageId": "226",
+          "path": "assets/65716c60-4aa9-415e-8c8e-7744b891f1a8.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "beb3ee70-e938-4f1e-b291-2d003755edc8"
+    },
+    {
+      "id": "shot-227",
+      "type": "single",
+      "title": "父母亲吻新娘",
+      "technique": "中景 · 正面 · 三人对称 · 固定",
+      "direction": "“爸爸妈妈同时亲一下女儿的脸颊。”",
+      "frames": [
+        {
+          "imageId": "227",
+          "path": "assets/20069825-5c7b-4cf4-bcf0-efcbc529a785.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "beb3ee70-e938-4f1e-b291-2d003755edc8"
+    },
+    {
+      "id": "shot-228",
+      "type": "single",
+      "title": "喜字前家庭合影",
+      "technique": "中景 · 正面 · 三人紧凑排列 · 固定",
+      "direction": "“一起扶着喜字，靠近一点，看镜头。”",
+      "frames": [
+        {
+          "imageId": "228",
+          "path": "assets/981414e5-3a27-43fa-88a5-c41f2c6756d1.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "beb3ee70-e938-4f1e-b291-2d003755edc8"
+    },
+    {
+      "id": "shot-229",
+      "type": "single",
+      "title": "父女亲昵背抱",
+      "technique": "中近景 · 侧前方 · 双人面部同框 · 固定",
+      "direction": "“从背后抱住爸爸，逗他笑一下。”",
+      "frames": [
+        {
+          "imageId": "229",
+          "path": "assets/2d40fef6-10df-424d-afdd-65eeb9de4a1e.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "81a06d8f-a8b0-4468-99b0-ad0703d2b8dd"
+    },
+    {
+      "id": "shot-230",
+      "type": "single",
+      "title": "父女拥抱情绪",
+      "technique": "近景 · 越肩 · 父亲表情居中 · 固定",
+      "direction": "自然记录父亲的表情与拥抱，不催促。",
+      "frames": [
+        {
+          "imageId": "230",
+          "path": "assets/ac038e16-263b-415a-a9fb-c6285d81cca2.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "81a06d8f-a8b0-4468-99b0-ad0703d2b8dd"
+    },
+    {
+      "id": "shot-231",
+      "type": "single",
+      "title": "新娘亲友合影",
+      "technique": "中全景 · 正面 · 新娘居中、亲友分列 · 固定",
+      "direction": "“大家向中间靠，面向镜头。”",
+      "frames": [
+        {
+          "imageId": "231",
+          "path": "assets/f77d94af-ca2a-42c3-8ae1-76649745eef0.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-17-3"
+    },
+    {
+      "id": "shot-232",
+      "type": "single",
+      "title": "新娘与亲友比心",
+      "technique": "中景 · 正面 · 三人并列 · 固定",
+      "direction": "“靠紧一点，一起比心。”",
+      "frames": [
+        {
+          "imageId": "232",
+          "path": "assets/b1f89eef-fc52-44b5-8f13-d2e11997f648.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-17-3"
+    },
+    {
+      "id": "shot-233",
+      "type": "single",
+      "title": "亲友展示喜果",
+      "technique": "中景 · 正面 · 人群纵深、喜果前景 · 固定",
+      "direction": "“把喜果举起来，朝镜头展示。”",
+      "frames": [
+        {
+          "imageId": "233",
+          "path": "assets/f8866eee-f453-4e1c-a255-08795040cfe8.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "d5139ede-d1ec-4452-bc3c-cca4c425e8e8"
+    },
+    {
+      "id": "shot-234",
+      "type": "single",
+      "title": "长辈与孩子送福",
+      "technique": "中全景 · 正面 · 门框构图 · 固定",
+      "direction": "“拿好福字，一起向镜头打招呼。”",
+      "frames": [
+        {
+          "imageId": "234",
+          "path": "assets/fcb7add6-6f98-4ee3-8405-65dd91c9748b.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "d5139ede-d1ec-4452-bc3c-cca4c425e8e8"
+    },
+    {
+      "id": "shot-235",
+      "type": "single",
+      "title": "门外接亲敲门",
+      "technique": "中景 · 背面 · 人群与喜门居中 · 固定",
+      "direction": "在侧后方记录敲门、喊话，避开拥挤处。",
+      "frames": [
+        {
+          "imageId": "235",
+          "path": "assets/e5dcf1b9-35c8-425d-8df5-9d1bb8c06f10.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-17-1"
+    },
+    {
+      "id": "shot-236",
+      "type": "single",
+      "title": "开门进入婚房",
+      "technique": "中景 · 侧后方 · 门框与队伍纵深 · 跟拍",
+      "direction": "预留通道，从侧后方记录开门进门。",
+      "frames": [
+        {
+          "imageId": "236",
+          "path": "assets/086f2fde-df92-4241-92fe-199342550b9a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-17-1"
+    },
+    {
+      "id": "shot-237",
+      "type": "single",
+      "title": "门外递红包",
+      "technique": "中景 · 侧面 · 门与新郎同框 · 固定",
+      "direction": "捕捉递红包、喊话及伴郎表情。",
+      "frames": [
+        {
+          "imageId": "237",
+          "path": "assets/d51a0737-c2de-4e34-8a27-506dbd632a78.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-17-2"
+    },
+    {
+      "id": "shot-238",
+      "type": "single",
+      "title": "向亲友发红包",
+      "technique": "中近景 · 越肩 · 红包与接收者表情 · 固定",
+      "direction": "跟住递红包的手，保留亲友笑容。",
+      "frames": [
+        {
+          "imageId": "238",
+          "path": "assets/3a4d47a9-6ff4-44df-ad2b-12c7674df80f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-18-3"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 179
+  "displayShotCount": 199
 }
