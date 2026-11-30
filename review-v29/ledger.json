@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 178,
+  "reviewed": 198,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -5212,7 +5212,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色透明团扇遮挡新娘半张脸",
+      "technique": "近景·正面·团扇与面部平衡·固定",
+      "direction": "团扇轻遮半边脸，目光看向镜头。",
+      "shotGroupId": "shot-179",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "180",
@@ -5234,7 +5241,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "白色花饰团扇与红色秀禾服新娘下半脸",
+      "technique": "近景·侧前方·花扇前景·固定",
+      "direction": "持花饰团扇靠近胸口，轻轻微笑。",
+      "shotGroupId": "shot-180",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "181",
@@ -5256,7 +5270,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "手指与珍珠花饰团扇",
+      "technique": "特写·斜侧·手部与扇柄·轻移",
+      "direction": "双手轻扶扇柄，慢慢转动扇面。",
+      "shotGroupId": "shot-181",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "182",
@@ -5278,7 +5299,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "凤凰团扇前景，新娘侧脸局部",
+      "technique": "近景·侧前方转正面·团扇遮挡构图·轻移",
+      "direction": "团扇置于脸侧，缓慢转头看镜头。",
+      "shotGroupId": "shot-182",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "183",
@@ -5300,7 +5328,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一凤凰团扇移至脸侧，新娘正面露出",
+      "technique": "近景·侧前方转正面·团扇遮挡构图·轻移",
+      "direction": "团扇置于脸侧，缓慢转头看镜头。",
+      "shotGroupId": "shot-182",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "184",
@@ -5322,7 +5357,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红色礼服胸腰部与凤凰团扇",
+      "technique": "特写·正面·扇面及礼服纹样·固定",
+      "direction": "持扇于腰腹位置，完整露出纹样。",
+      "shotGroupId": "shot-184",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "185",
@@ -5344,7 +5386,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "粉色中式礼服女子侧脸和部分发饰",
+      "technique": "近景·侧前方·面部居左·固定",
+      "direction": "望向侧方，轻轻微笑。",
+      "shotGroupId": "shot-185",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "186",
@@ -5366,7 +5415,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘坐在婚床上，红色红包飞舞",
+      "technique": "中全景·正面·新娘居中·固定",
+      "direction": "坐在婚床上，把红包向上轻抛。",
+      "shotGroupId": "shot-186",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "187",
@@ -5388,7 +5444,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女子举粉色泡泡机，气泡前景",
+      "technique": "近景·正面·泡泡前景·固定",
+      "direction": "举起泡泡机对着镜头，俏皮互动。",
+      "shotGroupId": "shot-187",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "188",
@@ -5410,7 +5473,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘侧身低头，背景大红喜字",
+      "technique": "中景·侧面·喜字背景·轻移",
+      "direction": "侧身站好，低头后轻轻回望。",
+      "shotGroupId": "shot-188",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "189",
@@ -5432,7 +5502,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘抱狗，四位伴娘围绕合影",
+      "technique": "中景·斜俯·新娘居中群像·固定",
+      "direction": "新娘抱宠物，伴娘围合，变换手势微笑。",
+      "shotGroupId": "shot-189",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "190",
@@ -5454,7 +5531,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一组合，伴娘改变手势",
+      "technique": "中景·斜俯·新娘居中群像·固定",
+      "direction": "新娘抱宠物，伴娘围合，变换手势微笑。",
+      "shotGroupId": "shot-189",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "191",
@@ -5476,7 +5560,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘持扇，伴娘两侧举手互动",
+      "technique": "中景·正面·新娘居中·固定",
+      "direction": "新娘和两侧姐妹轮流挥手、说笑。",
+      "shotGroupId": "shot-191",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "192",
@@ -5498,7 +5589,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一队形，新娘转头笑着举手",
+      "technique": "中景·正面·新娘居中·固定",
+      "direction": "新娘和两侧姐妹轮流挥手、说笑。",
+      "shotGroupId": "shot-191",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "193",
@@ -5520,7 +5618,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "金色礼服新娘与伴娘站在门框内",
+      "technique": "中景·正面·门框对称·固定",
+      "direction": "新娘伸手扶门框，伴娘从后围住，笑着喊话。",
+      "shotGroupId": "shot-193",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "194",
@@ -5542,7 +5647,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同组人物身体前倾，开心喊话",
+      "technique": "中景·正面·门框对称·固定",
+      "direction": "新娘伸手扶门框，伴娘从后围住，笑着喊话。",
+      "shotGroupId": "shot-193",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "195",
@@ -5564,7 +5676,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "四位女子靠在一起自拍，低分辨率参考",
+      "technique": "中近景·正面·紧凑群像·固定",
+      "direction": "大家靠近镜头，变换手势，连续记录。",
+      "shotGroupId": "shot-195",
+      "frameOrder": 1,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "196",
@@ -5586,7 +5705,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "同一组女子变换姿势合影，低分辨率参考",
+      "technique": "中近景·正面·紧凑群像·固定",
+      "direction": "大家靠近镜头，变换手势，连续记录。",
+      "shotGroupId": "shot-195",
+      "frameOrder": 2,
+      "frameCount": 2,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "197",
@@ -5608,7 +5734,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "五位女子围在一起看手机自拍",
+      "technique": "中景·正面·前后两排·固定",
+      "direction": "新娘举手机，大家靠近一起笑。",
+      "shotGroupId": "shot-197",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "198",
@@ -5630,7 +5763,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "金色礼服新娘抱狗，与四位伴娘合照",
+      "technique": "中景·正面·新娘居中·固定",
+      "direction": "新娘抱宠物，伴娘从两侧贴近合影。",
+      "shotGroupId": "shot-198",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；原始文件Git blob SHA核对一致；运镜为拍摄建议"
     },
     {
       "id": "199",
@@ -8719,11 +8859,11 @@
       "status": "pending"
     }
   ],
-  "next": "179",
+  "next": "199",
   "checkpoint": {
-    "last": "178",
-    "next": "179",
-    "notes": "159–178共20张；晨袍姐妹、喜字互动、床边坐姿、窗边回眸及团扇侧脸合组。179–182已跨批预览，后续保存。"
+    "last": "198",
+    "next": "199",
+    "notes": "179–198共20张；凤凰团扇、宠物群像、姐妹互动、堵门及自拍合组。"
   },
   "shotGroups": [
     {
@@ -11253,8 +11393,278 @@
         }
       ],
       "taskId": "legacy-bride-11-2"
+    },
+    {
+      "id": "shot-179",
+      "type": "single",
+      "title": "团扇遮半脸",
+      "technique": "近景·正面·团扇与面部平衡·固定",
+      "direction": "团扇轻遮半边脸，目光看向镜头。",
+      "frames": [
+        {
+          "imageId": "179",
+          "path": "assets/6c845a9a-8180-46b9-ae99-4319955d7cdc.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-11-2"
+    },
+    {
+      "id": "shot-180",
+      "type": "single",
+      "title": "花饰团扇与微笑",
+      "technique": "近景·侧前方·花扇前景·固定",
+      "direction": "持花饰团扇靠近胸口，轻轻微笑。",
+      "frames": [
+        {
+          "imageId": "180",
+          "path": "assets/77dbaf49-fcc5-446b-acb8-fbb61fc8f1ee.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-11-2"
+    },
+    {
+      "id": "shot-181",
+      "type": "single",
+      "title": "团扇手部特写",
+      "technique": "特写·斜侧·手部与扇柄·轻移",
+      "direction": "双手轻扶扇柄，慢慢转动扇面。",
+      "frames": [
+        {
+          "imageId": "181",
+          "path": "assets/d220d0b6-6d82-48c1-b50e-beba4c7ae902.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-11-2"
+    },
+    {
+      "id": "shot-182",
+      "type": "continuous",
+      "title": "凤凰团扇遮脸展示",
+      "technique": "近景·侧前方转正面·团扇遮挡构图·轻移",
+      "direction": "团扇置于脸侧，缓慢转头看镜头。",
+      "frames": [
+        {
+          "imageId": "182",
+          "path": "assets/b75c4892-5bcc-4350-b773-5b0b76b81cd1.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "183",
+          "path": "assets/c7baa1a5-da56-4523-af74-2bc2f266afea.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-11-2"
+    },
+    {
+      "id": "shot-184",
+      "type": "single",
+      "title": "刺绣礼服与团扇",
+      "technique": "特写·正面·扇面及礼服纹样·固定",
+      "direction": "持扇于腰腹位置，完整露出纹样。",
+      "frames": [
+        {
+          "imageId": "184",
+          "path": "assets/0f36894c-e0a2-4608-a8fd-84cf2514f060.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-11-3"
+    },
+    {
+      "id": "shot-185",
+      "type": "single",
+      "title": "新娘妆容头饰",
+      "technique": "近景·侧前方·面部居左·固定",
+      "direction": "望向侧方，轻轻微笑。",
+      "frames": [
+        {
+          "imageId": "185",
+          "path": "assets/5e6c3042-4a0b-4f7f-a124-30dc4035fd3e.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-11-3"
+    },
+    {
+      "id": "shot-186",
+      "type": "single",
+      "title": "婚床撒红包",
+      "technique": "中全景·正面·新娘居中·固定",
+      "direction": "坐在婚床上，把红包向上轻抛。",
+      "frames": [
+        {
+          "imageId": "186",
+          "path": "assets/5589dbba-cac5-4a25-9548-ec219a46e774.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "8a80dfd5-6108-4b92-a340-5321ef6e60a5"
+    },
+    {
+      "id": "shot-187",
+      "type": "single",
+      "title": "泡泡机道具互动",
+      "technique": "近景·正面·泡泡前景·固定",
+      "direction": "举起泡泡机对着镜头，俏皮互动。",
+      "frames": [
+        {
+          "imageId": "187",
+          "path": "assets/84eefe81-6bda-4360-b9e2-3062ddaa972f.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "8a80dfd5-6108-4b92-a340-5321ef6e60a5"
+    },
+    {
+      "id": "shot-188",
+      "type": "single",
+      "title": "喜字前低头侧身",
+      "technique": "中景·侧面·喜字背景·轻移",
+      "direction": "侧身站好，低头后轻轻回望。",
+      "frames": [
+        {
+          "imageId": "188",
+          "path": "assets/a5784045-8eb5-4bc1-b108-228c9c37d0e7.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "714bd9f7-760d-4b1b-9284-59d3779099b5"
+    },
+    {
+      "id": "shot-189",
+      "type": "continuous",
+      "title": "新娘伴娘宠物造型",
+      "technique": "中景·斜俯·新娘居中群像·固定",
+      "direction": "新娘抱宠物，伴娘围合，变换手势微笑。",
+      "frames": [
+        {
+          "imageId": "189",
+          "path": "assets/73b82b09-5f50-454f-9021-87cbb6bd35f3.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "190",
+          "path": "assets/663975f3-0063-465b-a4d3-06b50ed78b3b.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-12-1"
+    },
+    {
+      "id": "shot-191",
+      "type": "continuous",
+      "title": "姐妹击掌式互动",
+      "technique": "中景·正面·新娘居中·固定",
+      "direction": "新娘和两侧姐妹轮流挥手、说笑。",
+      "frames": [
+        {
+          "imageId": "191",
+          "path": "assets/49b5a829-d49f-4bbb-bf71-830ba7bb59f5.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "192",
+          "path": "assets/0985e88a-8cb9-42ea-ad9d-bf61a16e48db.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-12-2"
+    },
+    {
+      "id": "shot-193",
+      "type": "continuous",
+      "title": "新娘姐妹堵门",
+      "technique": "中景·正面·门框对称·固定",
+      "direction": "新娘伸手扶门框，伴娘从后围住，笑着喊话。",
+      "frames": [
+        {
+          "imageId": "193",
+          "path": "assets/4246661a-6293-4cca-95df-b0d7cbdb2d79.webp",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "194",
+          "path": "assets/2d51fff0-6f6c-478c-80fb-3680b00df1d7.webp",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "a320d805-a8f2-4c48-b2b9-074988d040f4"
+    },
+    {
+      "id": "shot-195",
+      "type": "continuous",
+      "title": "姐妹自拍合影参考",
+      "technique": "中近景·正面·紧凑群像·固定",
+      "direction": "大家靠近镜头，变换手势，连续记录。",
+      "frames": [
+        {
+          "imageId": "195",
+          "path": "assets/8fdfea2f-78e9-4bcf-b163-d0988233cad0.jpg",
+          "order": 1,
+          "label": "起幅"
+        },
+        {
+          "imageId": "196",
+          "path": "assets/fabf02c6-f61b-4909-b4b3-945c1427f458.jpg",
+          "order": 2,
+          "label": "落幅"
+        }
+      ],
+      "taskId": "legacy-bride-12-3"
+    },
+    {
+      "id": "shot-197",
+      "type": "single",
+      "title": "姐妹手机自拍",
+      "technique": "中景·正面·前后两排·固定",
+      "direction": "新娘举手机，大家靠近一起笑。",
+      "frames": [
+        {
+          "imageId": "197",
+          "path": "assets/d8a733ca-0840-497c-b152-eb329583551d.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-12-3"
+    },
+    {
+      "id": "shot-198",
+      "type": "single",
+      "title": "伴娘团抱宠物合照",
+      "technique": "中景·正面·新娘居中·固定",
+      "direction": "新娘抱宠物，伴娘从两侧贴近合影。",
+      "frames": [
+        {
+          "imageId": "198",
+          "path": "assets/bb758250-e178-4157-9dc8-431e0b41a617.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "8e00ab49-2679-40eb-9773-727c8e44582a"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 146
+  "displayShotCount": 161
 }
