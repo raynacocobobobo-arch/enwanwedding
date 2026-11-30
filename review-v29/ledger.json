@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 258,
+  "reviewed": 278,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -7532,7 +7532,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "长辈持筷子，新人面对面接食",
+      "technique": "中近景 · 侧面 · 新人与长辈同框 · 固定",
+      "direction": "记录长辈喂饭、新人同时接食的互动。",
+      "shotGroupId": "shot-259",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "260",
@@ -7554,7 +7561,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "庭院中父女相拥，新郎与另一位长辈互动",
+      "technique": "中景 · 侧前方 · 绿植前景、两组人物 · 固定",
+      "direction": "自然记录拥抱和祝福，不催促。",
+      "shotGroupId": "shot-260",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "261",
@@ -7576,7 +7590,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父母坐前排，新人站后排举手",
+      "technique": "全景 · 正面 · 前坐后站、庭院留白 · 固定",
+      "direction": "“爸妈坐好，新人站在后面，一起看镜头。”",
+      "shotGroupId": "shot-261",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "262",
@@ -7598,7 +7619,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人跪姿递茶，父母坐沙发，亲友围观",
+      "technique": "中全景 · 侧面 · 新人与父母对置 · 固定不断机",
+      "direction": "完整记录新人递茶、父母接茶与改口。",
+      "shotGroupId": "shot-262",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "263",
@@ -7620,7 +7648,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎与父亲、新娘与母亲同时拥抱",
+      "technique": "中景 · 侧面 · 两组拥抱关系 · 固定",
+      "direction": "捕捉新人分别拥抱长辈的自然情绪。",
+      "shotGroupId": "shot-263",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "264",
@@ -7656,7 +7691,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人并排持红色茶杯",
+      "technique": "中近景 · 正面斜侧 · 新人并列 · 固定",
+      "direction": "保留端茶、递茶动作与新人表情。",
+      "shotGroupId": "shot-264",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "265",
@@ -7692,7 +7734,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "母亲饮茶，父亲坐旁",
+      "technique": "中近景 · 越肩 · 父母并列、茶杯清晰 · 固定",
+      "direction": "从新人身侧拍长辈接茶、饮茶及反应。",
+      "shotGroupId": "shot-265",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "266",
@@ -7714,7 +7763,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "橙衣新娘微笑，后方亲友鼓掌",
+      "technique": "中近景 · 正面 · 新娘居中、亲友虚化 · 固定",
+      "direction": "对焦新娘，捕捉改口后的笑容。",
+      "shotGroupId": "shot-266",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "267",
@@ -7736,7 +7792,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣袖与浅色袖交接红色红包",
+      "technique": "特写 · 侧面 · 双方手部居中 · 固定",
+      "direction": "完整记录红包交接，避免手部出画。",
+      "shotGroupId": "shot-267",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "268",
@@ -7758,7 +7821,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人和父母并排坐在沙发上",
+      "technique": "中景 · 正面 · 四人横向并列 · 固定",
+      "direction": "“挨近一点，互相看看，再看镜头。”",
+      "shotGroupId": "shot-268",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "269",
@@ -7780,7 +7850,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "双喜墙前多人合影",
+      "technique": "全景 · 正面 · 喜字居中、前后两排 · 固定",
+      "direction": "“长辈坐前排，其余站后排，大家看镜头。”",
+      "shotGroupId": "shot-269",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "270",
@@ -7802,7 +7879,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎双手扶住新娘脚部，婚床作背景",
+      "technique": "特写 · 斜俯 · 手与脚部居中 · 固定",
+      "direction": "记录新郎扶住脚踝、穿鞋的完整动作。",
+      "shotGroupId": "shot-270",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "271",
@@ -7824,7 +7908,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新娘面部近景，父母举红盖头",
+      "technique": "中近景 · 正面 · 新娘居中、盖头横向 · 固定",
+      "direction": "盖头缓慢放下，保留新娘低头表情。",
+      "shotGroupId": "shot-271",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "272",
@@ -7846,7 +7937,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父母共同举盖头，新娘站中间，亲友围观",
+      "technique": "全景 · 正面 · 父母分列、新娘居中 · 固定",
+      "direction": "完整记录父母为新娘盖头及现场反应。",
+      "shotGroupId": "shot-272",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "273",
@@ -7868,7 +7966,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新郎背新娘走红毯，亲友持礼花筒",
+      "technique": "全景 · 正面 · 红毯纵深、伞与亲友同框 · 后退跟拍",
+      "direction": "保持通道畅通，跟拍背新娘出门。",
+      "shotGroupId": "shot-273",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "274",
@@ -7890,7 +7995,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父母站立为新娘喂饭，宾客在后",
+      "technique": "中全景 · 侧前方 · 新娘与父母围合 · 固定",
+      "direction": "记录父母喂饭、叮嘱及亲友反应。",
+      "shotGroupId": "shot-274",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "275",
@@ -7912,7 +8024,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父亲将食物递至新娘嘴边，母亲前景",
+      "technique": "中近景 · 侧面 · 面部与手部同框 · 固定",
+      "direction": "靠近拍新娘低头接食和父亲神情。",
+      "shotGroupId": "shot-275",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "276",
@@ -7934,7 +8053,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人持伞走出门，亲友两侧释放礼花",
+      "technique": "全景 · 正面 · 新人居中、门框对称 · 固定",
+      "direction": "新人走出门时记录两侧礼花绽放，保持安全距离。",
+      "shotGroupId": "shot-276",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "277",
@@ -7956,7 +8082,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车内新娘向窗外亲友挥手，新郎伸手",
+      "technique": "全景 · 车内正面 · 新人并列、车窗框景 · 固定",
+      "direction": "记录新娘向窗外告别、新郎安慰的动作。",
+      "shotGroupId": "shot-277",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "278",
@@ -7978,7 +8111,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车窗两侧母女交握双手",
+      "technique": "特写 · 车内侧面 · 车窗与交握双手 · 固定",
+      "direction": "自然记录母女牵手与松手的瞬间。",
+      "shotGroupId": "shot-278",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "279",
@@ -9279,11 +9419,11 @@
       "status": "pending"
     }
   ],
-  "next": "259",
+  "next": "279",
   "checkpoint": {
-    "last": "258",
-    "next": "259",
-    "notes": "239–258共20张完成；游戏、献花、单膝跪地已审，259跨批预览。"
+    "last": "278",
+    "next": "279",
+    "notes": "259–278共20张完成；敬茶、盖头、喂饭采用独立全景与近景指导，母女告别279–281已预览。"
   },
   "shotGroups": [
     {
@@ -13013,8 +13153,328 @@
         }
       ],
       "taskId": "legacy-groom-21-2"
+    },
+    {
+      "id": "shot-259",
+      "type": "single",
+      "title": "新人同食",
+      "technique": "中近景 · 侧面 · 新人与长辈同框 · 固定",
+      "direction": "记录长辈喂饭、新人同时接食的互动。",
+      "frames": [
+        {
+          "imageId": "259",
+          "path": "assets/1fbbab8e-fdd9-45e9-aa86-17de58795bd0.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-2"
+    },
+    {
+      "id": "shot-260",
+      "type": "single",
+      "title": "长辈拥抱祝福",
+      "technique": "中景 · 侧前方 · 绿植前景、两组人物 · 固定",
+      "direction": "自然记录拥抱和祝福，不催促。",
+      "frames": [
+        {
+          "imageId": "260",
+          "path": "assets/19a15f4e-032d-41ef-af8f-bd7b7c204d9d.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-4"
+    },
+    {
+      "id": "shot-261",
+      "type": "single",
+      "title": "新人及父母合影",
+      "technique": "全景 · 正面 · 前坐后站、庭院留白 · 固定",
+      "direction": "“爸妈坐好，新人站在后面，一起看镜头。”",
+      "frames": [
+        {
+          "imageId": "261",
+          "path": "assets/ee3a1ddc-061a-4b7c-914b-24727da571f0.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "3e78286e-666a-49a7-9432-a4cf2e93be54"
+    },
+    {
+      "id": "shot-262",
+      "type": "single",
+      "title": "敬茶仪式全景",
+      "technique": "中全景 · 侧面 · 新人与父母对置 · 固定不断机",
+      "direction": "完整记录新人递茶、父母接茶与改口。",
+      "frames": [
+        {
+          "imageId": "262",
+          "path": "assets/9dcba674-4c84-4b71-889b-b17e10f019b3.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-3"
+    },
+    {
+      "id": "shot-263",
+      "type": "single",
+      "title": "敬茶后拥抱",
+      "technique": "中景 · 侧面 · 两组拥抱关系 · 固定",
+      "direction": "捕捉新人分别拥抱长辈的自然情绪。",
+      "frames": [
+        {
+          "imageId": "263",
+          "path": "assets/2c02e70f-ed1c-4b45-89d0-1d4c6d380ac6.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-3"
+    },
+    {
+      "id": "shot-264",
+      "type": "single",
+      "title": "新人持茶杯",
+      "technique": "中近景 · 正面斜侧 · 新人并列 · 固定",
+      "direction": "保留端茶、递茶动作与新人表情。",
+      "frames": [
+        {
+          "imageId": "264",
+          "path": "assets/fc7b8675-6e15-41b0-aff2-0c73b850b113.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-3"
+    },
+    {
+      "id": "shot-265",
+      "type": "single",
+      "title": "长辈饮茶",
+      "technique": "中近景 · 越肩 · 父母并列、茶杯清晰 · 固定",
+      "direction": "从新人身侧拍长辈接茶、饮茶及反应。",
+      "frames": [
+        {
+          "imageId": "265",
+          "path": "assets/cec3d4af-82a7-4001-8c88-ed1f2f04b7b0.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-21-3"
+    },
+    {
+      "id": "shot-266",
+      "type": "single",
+      "title": "改口后新娘反应",
+      "technique": "中近景 · 正面 · 新娘居中、亲友虚化 · 固定",
+      "direction": "对焦新娘，捕捉改口后的笑容。",
+      "frames": [
+        {
+          "imageId": "266",
+          "path": "assets/782a92ca-bc7a-4eeb-9a4a-95781fb69ad2.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "4d297d51-1051-497c-932b-f40bbe76548e"
+    },
+    {
+      "id": "shot-267",
+      "type": "single",
+      "title": "接红包手部",
+      "technique": "特写 · 侧面 · 双方手部居中 · 固定",
+      "direction": "完整记录红包交接，避免手部出画。",
+      "frames": [
+        {
+          "imageId": "267",
+          "path": "assets/a98fc735-f314-49b1-a3d8-6ea0fe7055bf.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "d175f398-82a0-49f5-8da9-7cb5aaf65e02"
+    },
+    {
+      "id": "shot-268",
+      "type": "single",
+      "title": "新人父母沙发合照",
+      "technique": "中景 · 正面 · 四人横向并列 · 固定",
+      "direction": "“挨近一点，互相看看，再看镜头。”",
+      "frames": [
+        {
+          "imageId": "268",
+          "path": "assets/8c1f82ce-6712-48b8-bb6d-16fd14e15124.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "34412141-361b-4ef1-a89c-b988dc0f3e6a"
+    },
+    {
+      "id": "shot-269",
+      "type": "single",
+      "title": "全家大合影",
+      "technique": "全景 · 正面 · 喜字居中、前后两排 · 固定",
+      "direction": "“长辈坐前排，其余站后排，大家看镜头。”",
+      "frames": [
+        {
+          "imageId": "269",
+          "path": "assets/79c5b079-33eb-4ef0-84c5-4305a92bb688.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "34412141-361b-4ef1-a89c-b988dc0f3e6a"
+    },
+    {
+      "id": "shot-270",
+      "type": "single",
+      "title": "为新娘穿婚鞋",
+      "technique": "特写 · 斜俯 · 手与脚部居中 · 固定",
+      "direction": "记录新郎扶住脚踝、穿鞋的完整动作。",
+      "frames": [
+        {
+          "imageId": "270",
+          "path": "assets/2bbc6cd7-fe1f-4458-bfef-66436f6efc43.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-4"
+    },
+    {
+      "id": "shot-271",
+      "type": "single",
+      "title": "盖头面部近景",
+      "technique": "中近景 · 正面 · 新娘居中、盖头横向 · 固定",
+      "direction": "盖头缓慢放下，保留新娘低头表情。",
+      "frames": [
+        {
+          "imageId": "271",
+          "path": "assets/25bfad4a-2978-4a02-8920-f56df632a994.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-1"
+    },
+    {
+      "id": "shot-272",
+      "type": "single",
+      "title": "盖盖头仪式全景",
+      "technique": "全景 · 正面 · 父母分列、新娘居中 · 固定",
+      "direction": "完整记录父母为新娘盖头及现场反应。",
+      "frames": [
+        {
+          "imageId": "272",
+          "path": "assets/4ab5b200-ebce-4457-8ccd-eaf0f83efd92.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-1"
+    },
+    {
+      "id": "shot-273",
+      "type": "single",
+      "title": "背新娘出门",
+      "technique": "全景 · 正面 · 红毯纵深、伞与亲友同框 · 后退跟拍",
+      "direction": "保持通道畅通，跟拍背新娘出门。",
+      "frames": [
+        {
+          "imageId": "273",
+          "path": "assets/f6bf5993-28b0-4ff0-a9ff-2c4bc475b7c2.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-bride-22-3"
+    },
+    {
+      "id": "shot-274",
+      "type": "single",
+      "title": "上轿饭全景",
+      "technique": "中全景 · 侧前方 · 新娘与父母围合 · 固定",
+      "direction": "记录父母喂饭、叮嘱及亲友反应。",
+      "frames": [
+        {
+          "imageId": "274",
+          "path": "assets/1094ca22-ae95-408b-a727-cf77e747889a.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-2"
+    },
+    {
+      "id": "shot-275",
+      "type": "single",
+      "title": "上轿饭近景",
+      "technique": "中近景 · 侧面 · 面部与手部同框 · 固定",
+      "direction": "靠近拍新娘低头接食和父亲神情。",
+      "frames": [
+        {
+          "imageId": "275",
+          "path": "assets/7d5a6fc0-6dfe-46d0-97a3-3ba86fd48d32.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-2"
+    },
+    {
+      "id": "shot-276",
+      "type": "single",
+      "title": "出门礼花",
+      "technique": "全景 · 正面 · 新人居中、门框对称 · 固定",
+      "direction": "新人走出门时记录两侧礼花绽放，保持安全距离。",
+      "frames": [
+        {
+          "imageId": "276",
+          "path": "assets/eeaa6e53-7f94-41e5-903a-60a5dd0bd260.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "b14cad3b-e35f-4c64-9218-db31220ef210"
+    },
+    {
+      "id": "shot-277",
+      "type": "single",
+      "title": "车内挥手告别",
+      "technique": "全景 · 车内正面 · 新人并列、车窗框景 · 固定",
+      "direction": "记录新娘向窗外告别、新郎安慰的动作。",
+      "frames": [
+        {
+          "imageId": "277",
+          "path": "assets/1ae40e91-f1c1-4cf3-898d-d2bd9cb4fff0.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-6"
+    },
+    {
+      "id": "shot-278",
+      "type": "single",
+      "title": "车窗母女牵手",
+      "technique": "特写 · 车内侧面 · 车窗与交握双手 · 固定",
+      "direction": "自然记录母女牵手与松手的瞬间。",
+      "frames": [
+        {
+          "imageId": "278",
+          "path": "assets/79c53c2a-d148-4f81-b819-caaf3e6d734d.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-6"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 218
+  "displayShotCount": 238
 }
