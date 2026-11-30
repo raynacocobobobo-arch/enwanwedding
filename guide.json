@@ -2199,11 +2199,15 @@
                   "priority": "必拍",
                   "note": "",
                   "source": "groom-2",
-                  "image": "",
+                  "image": "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg",
                   "camera": "",
                   "pending": false,
-                  "images": [],
-                  "imageNotes": [],
+                  "images": [
+                    "assets/d1925d5a-2692-4e38-9899-ec024f1245ed.jpg"
+                  ],
+                  "imageNotes": [
+                    ""
+                  ],
                   "previousRole": "groom"
                 },
                 {
@@ -2212,11 +2216,17 @@
                   "priority": "选拍",
                   "note": "交代场景，注意收好杂物",
                   "source": "groom-2",
-                  "image": "",
+                  "image": "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
                   "camera": "",
                   "pending": false,
-                  "images": [],
-                  "imageNotes": [],
+                  "images": [
+                    "assets/93f3266a-f37d-4156-862a-1f7e7995a7c2.jpg",
+                    "assets/be472bd7-16f8-40f4-a4fc-39cdecbf0460.jpg"
+                  ],
+                  "imageNotes": [
+                    "",
+                    ""
+                  ],
                   "previousRole": "groom"
                 },
                 {
@@ -2394,45 +2404,6 @@
                       "role": "bride"
                     }
                   ]
-                },
-                {
-                  "id": "legacy-groom-3-4",
-                  "title": "气球与背景墙布置",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-5",
-                  "title": "灯光与窗帘细节",
-                  "priority": "选拍",
-                  "note": "逆光拍纱帘更有质感",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
-                },
-                {
-                  "id": "legacy-groom-3-6",
-                  "title": "客厅 / 餐厅整体环境",
-                  "priority": "选拍",
-                  "note": "",
-                  "source": "groom-3",
-                  "image": "",
-                  "camera": "",
-                  "pending": false,
-                  "images": [],
-                  "imageNotes": [],
-                  "previousRole": "groom"
                 },
                 {
                   "id": "legacy-groom-3-7",
