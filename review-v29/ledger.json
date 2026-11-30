@@ -3,7 +3,7 @@
   "baseCommit": "5e9c3e9bbbf781d4449f67a9ba0b056eda49dcc6",
   "guideBlob": "7a57121ad8b998500ec2f5461352b4949fd927f0",
   "total": 337,
-  "reviewed": 278,
+  "reviewed": 298,
   "order": "共同开场→男方→女方→其余共同",
   "rules": [
     "逐张查看真实图像，不依据文件名或任务标题猜测",
@@ -8140,7 +8140,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "母女双手相握，红色与金色衣袖",
+      "technique": "特写 · 斜俯 · 双手居中、服饰虚化 · 固定",
+      "direction": "记录母女握手与松手，不打断情绪。",
+      "shotGroupId": "shot-279",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "280",
@@ -8162,7 +8169,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "母亲俯身靠近车窗，新娘在车内",
+      "technique": "中景 · 车外侧面 · 车窗框景 · 固定",
+      "direction": "记录母亲隔车窗叮嘱、新娘回应。",
+      "shotGroupId": "shot-280",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "281",
@@ -8184,7 +8198,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "父母在车外挥手，新娘回应",
+      "technique": "中近景 · 斜侧 · 父母与车中新娘同框 · 固定",
+      "direction": "记录挥手、眼神与最后的叮嘱。",
+      "shotGroupId": "shot-281",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "282",
@@ -8206,7 +8227,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车门开启，新娘侧脸与花饰前景",
+      "technique": "中近景 · 低机位侧前方 · 车身花饰前景 · 固定",
+      "direction": "新娘低头入座，保留上车动作。",
+      "shotGroupId": "shot-282",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "283",
@@ -8228,7 +8256,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "从车内拍新娘上车及亲友",
+      "technique": "中全景 · 车内侧面 · 车门框景 · 固定",
+      "direction": "提前在车内取景，记录新娘踏入车门。",
+      "shotGroupId": "shot-283",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "284",
@@ -8250,7 +8285,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣新娘坐于敞开车门内挥手",
+      "technique": "中景 · 车外侧面 · 车门框景 · 固定",
+      "direction": "“坐稳，朝车外亲友挥挥手。”",
+      "shotGroupId": "shot-284",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "285",
@@ -8272,7 +8314,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "车内视角，金衣新郎与持花新娘",
+      "technique": "中景 · 车内斜侧 · 前座与车门前景 · 固定",
+      "direction": "记录新郎护送新娘靠近车门。",
+      "shotGroupId": "shot-285",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "286",
@@ -8294,7 +8343,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "长辈在车外向新娘递红苹果",
+      "technique": "中景 · 侧面 · 车门框住交接动作 · 固定",
+      "direction": "记录长辈递苹果、新娘双手接住。",
+      "shotGroupId": "shot-286",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "287",
@@ -8316,7 +8372,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红衣新娘坐车内，双手举苹果",
+      "technique": "中近景 · 车外正侧面 · 车门框景 · 固定",
+      "direction": "“双手举起苹果，微笑看镜头。”",
+      "shotGroupId": "shot-287",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "288",
@@ -8338,7 +8401,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人坐在车门内牵手看镜头",
+      "technique": "中景 · 车外正侧面 · 新人居中 · 固定",
+      "direction": "“靠近一点，牵手一起看镜头。”",
+      "shotGroupId": "shot-288",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "289",
@@ -8360,7 +8430,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "新人在门前，伴郎伴娘两侧鼓掌",
+      "technique": "中景 · 正面 · 门框、两侧亲友前景 · 后退跟拍",
+      "direction": "新人牵手走来，亲友自然鼓掌。",
+      "shotGroupId": "shot-289",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "290",
@@ -8382,7 +8459,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "从前座之间拍后排新人",
+      "technique": "中景 · 车内正面 · 前座框景 · 固定",
+      "direction": "“靠近坐好，放松看镜头。”",
+      "shotGroupId": "shot-290",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "291",
@@ -8404,7 +8488,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "透过车窗拍男子面部，非明确婚礼人物",
+      "technique": "近景 · 车外侧面 · 玻璃反射框景 · 固定",
+      "direction": "对焦人物眼神，保留车窗反光层次。",
+      "shotGroupId": "shot-291",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "292",
@@ -8426,7 +8517,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红金衣袖与手镯，手放扶手",
+      "technique": "特写 · 斜俯 · 手与服饰细节 · 固定",
+      "direction": "“手自然放在扶手上，别遮住饰品。”",
+      "shotGroupId": "shot-292",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "293",
@@ -8448,7 +8546,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "红金礼服新人双手交握",
+      "technique": "特写 · 斜俯 · 双手居中、柔光 · 固定",
+      "direction": "“把手轻轻握在一起，保持自然。”",
+      "shotGroupId": "shot-293",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "294",
@@ -8470,7 +8575,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "暗光下交握的双手",
+      "technique": "特写 · 侧面 · 双手居中、暗背景 · 固定",
+      "direction": "在安全的静止车内记录自然握手。",
+      "shotGroupId": "shot-294",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "295",
@@ -8492,7 +8604,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "夜间车内情侣依偎，非婚礼装束",
+      "technique": "中近景 · 车内正侧面 · 双人紧凑构图 · 固定",
+      "direction": "“靠着对方肩膀，放松聊天。”",
+      "shotGroupId": "shot-295",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "296",
@@ -8514,7 +8633,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "门内长辈迎接归家人，情景参考",
+      "technique": "中景 · 越肩 · 门框纵深 · 固定",
+      "direction": "提前对准迎接者，拍开门后的笑容。",
+      "shotGroupId": "shot-296",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "297",
@@ -8536,7 +8662,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "女性打开门惊喜，男性在后方",
+      "technique": "中景 · 门外正面 · 双人前后层次 · 固定",
+      "direction": "记录开门第一反应与自然招呼。",
+      "shotGroupId": "shot-297",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "298",
@@ -8558,7 +8691,14 @@
           "camera": ""
         }
       ],
-      "status": "pending"
+      "status": "reviewed",
+      "observation": "关闭的深色门上红色福字",
+      "technique": "近景 · 正面 · 福字居中 · 固定",
+      "direction": "先拍门饰，随后记录门被打开。",
+      "shotGroupId": "shot-298",
+      "frameOrder": 1,
+      "frameCount": 1,
+      "reviewBasis": "逐张视觉检查；运镜为拍摄建议"
     },
     {
       "id": "299",
@@ -9419,11 +9559,11 @@
       "status": "pending"
     }
   ],
-  "next": "279",
+  "next": "299",
   "checkpoint": {
-    "last": "278",
-    "next": "279",
-    "notes": "259–278共20张完成；敬茶、盖头、喂饭采用独立全景与近景指导，母女告别279–281已预览。"
+    "last": "298",
+    "next": "299",
+    "notes": "279–298共20张完成；298与299为门饰开门连续幅，下一批合组；各车内外独立机位分别展示。"
   },
   "shotGroups": [
     {
@@ -13473,8 +13613,328 @@
         }
       ],
       "taskId": "legacy-groom-22-6"
+    },
+    {
+      "id": "shot-279",
+      "type": "single",
+      "title": "母女握手告别",
+      "technique": "特写 · 斜俯 · 双手居中、服饰虚化 · 固定",
+      "direction": "记录母女握手与松手，不打断情绪。",
+      "frames": [
+        {
+          "imageId": "279",
+          "path": "assets/347c0ad3-32bc-4b82-9227-89700cd67eb8.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-6"
+    },
+    {
+      "id": "shot-280",
+      "type": "single",
+      "title": "车外母亲告别",
+      "technique": "中景 · 车外侧面 · 车窗框景 · 固定",
+      "direction": "记录母亲隔车窗叮嘱、新娘回应。",
+      "frames": [
+        {
+          "imageId": "280",
+          "path": "assets/999b1c4e-fc44-4063-99a9-18e491da5256.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-6"
+    },
+    {
+      "id": "shot-281",
+      "type": "single",
+      "title": "父母车窗送别",
+      "technique": "中近景 · 斜侧 · 父母与车中新娘同框 · 固定",
+      "direction": "记录挥手、眼神与最后的叮嘱。",
+      "frames": [
+        {
+          "imageId": "281",
+          "path": "assets/25d99a00-58a5-4422-8c31-089bc12d8ebd.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-6"
+    },
+    {
+      "id": "shot-282",
+      "type": "single",
+      "title": "车外拍新娘入座",
+      "technique": "中近景 · 低机位侧前方 · 车身花饰前景 · 固定",
+      "direction": "新娘低头入座，保留上车动作。",
+      "frames": [
+        {
+          "imageId": "282",
+          "path": "assets/570d5d1a-7ddb-4863-9375-e281fb0b7562.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-5"
+    },
+    {
+      "id": "shot-283",
+      "type": "single",
+      "title": "车内拍新娘上车",
+      "technique": "中全景 · 车内侧面 · 车门框景 · 固定",
+      "direction": "提前在车内取景，记录新娘踏入车门。",
+      "frames": [
+        {
+          "imageId": "283",
+          "path": "assets/ad6fffc6-95bc-407b-83ea-3d3cee5fed04.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-5"
+    },
+    {
+      "id": "shot-284",
+      "type": "single",
+      "title": "新娘车门挥手",
+      "technique": "中景 · 车外侧面 · 车门框景 · 固定",
+      "direction": "“坐稳，朝车外亲友挥挥手。”",
+      "frames": [
+        {
+          "imageId": "284",
+          "path": "assets/1bf15b7d-d395-4110-b0b3-1bad738211e4.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-5"
+    },
+    {
+      "id": "shot-285",
+      "type": "single",
+      "title": "新郎护送新娘上车",
+      "technique": "中景 · 车内斜侧 · 前座与车门前景 · 固定",
+      "direction": "记录新郎护送新娘靠近车门。",
+      "frames": [
+        {
+          "imageId": "285",
+          "path": "assets/f771c11f-aa45-4cda-b142-be1094d18f8c.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-5"
+    },
+    {
+      "id": "shot-286",
+      "type": "single",
+      "title": "长辈送苹果",
+      "technique": "中景 · 侧面 · 车门框住交接动作 · 固定",
+      "direction": "记录长辈递苹果、新娘双手接住。",
+      "frames": [
+        {
+          "imageId": "286",
+          "path": "assets/20da3c8f-dcbe-4b38-b2b4-04d1e544e097.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-3"
+    },
+    {
+      "id": "shot-287",
+      "type": "single",
+      "title": "新娘展示苹果",
+      "technique": "中近景 · 车外正侧面 · 车门框景 · 固定",
+      "direction": "“双手举起苹果，微笑看镜头。”",
+      "frames": [
+        {
+          "imageId": "287",
+          "path": "assets/d56c6175-5de8-444b-8927-7da38bf034f2.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-22-3"
+    },
+    {
+      "id": "shot-288",
+      "type": "single",
+      "title": "新人车门互动",
+      "technique": "中景 · 车外正侧面 · 新人居中 · 固定",
+      "direction": "“靠近一点，牵手一起看镜头。”",
+      "frames": [
+        {
+          "imageId": "288",
+          "path": "assets/d838635e-508d-4359-8015-44e4ed4ccca0.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "2f382758-22b7-4ae7-b39a-f371b70729fd"
+    },
+    {
+      "id": "shot-289",
+      "type": "single",
+      "title": "新人接受亲友迎接",
+      "technique": "中景 · 正面 · 门框、两侧亲友前景 · 后退跟拍",
+      "direction": "新人牵手走来，亲友自然鼓掌。",
+      "frames": [
+        {
+          "imageId": "289",
+          "path": "assets/d0f59f00-bd7c-43a9-be98-8ce382bd4ae6.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "9fd0560e-4c68-45c1-8480-d2d33d0923e2"
+    },
+    {
+      "id": "shot-290",
+      "type": "single",
+      "title": "车内双人静态肖像",
+      "technique": "中景 · 车内正面 · 前座框景 · 固定",
+      "direction": "“靠近坐好，放松看镜头。”",
+      "frames": [
+        {
+          "imageId": "290",
+          "path": "assets/f32fd896-91af-454c-9873-0dec8011a659.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-24-1"
+    },
+    {
+      "id": "shot-291",
+      "type": "single",
+      "title": "车窗人物神情",
+      "technique": "近景 · 车外侧面 · 玻璃反射框景 · 固定",
+      "direction": "对焦人物眼神，保留车窗反光层次。",
+      "frames": [
+        {
+          "imageId": "291",
+          "path": "assets/c196c3b5-dcb9-4e67-a97c-028874000e23.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-24-1"
+    },
+    {
+      "id": "shot-292",
+      "type": "single",
+      "title": "新娘车内手部",
+      "technique": "特写 · 斜俯 · 手与服饰细节 · 固定",
+      "direction": "“手自然放在扶手上，别遮住饰品。”",
+      "frames": [
+        {
+          "imageId": "292",
+          "path": "assets/c9c29a09-2815-40f2-a610-000347330cdc.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-24-1"
+    },
+    {
+      "id": "shot-293",
+      "type": "single",
+      "title": "新人牵手细节",
+      "technique": "特写 · 斜俯 · 双手居中、柔光 · 固定",
+      "direction": "“把手轻轻握在一起，保持自然。”",
+      "frames": [
+        {
+          "imageId": "293",
+          "path": "assets/e78135a0-dd25-416d-80ff-f7bba3078482.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-24-2"
+    },
+    {
+      "id": "shot-294",
+      "type": "single",
+      "title": "暗光牵手",
+      "technique": "特写 · 侧面 · 双手居中、暗背景 · 固定",
+      "direction": "在安全的静止车内记录自然握手。",
+      "frames": [
+        {
+          "imageId": "294",
+          "path": "assets/4e7212bc-393d-453f-b136-d0b53d865b65.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-24-2"
+    },
+    {
+      "id": "shot-295",
+      "type": "single",
+      "title": "车内依偎",
+      "technique": "中近景 · 车内正侧面 · 双人紧凑构图 · 固定",
+      "direction": "“靠着对方肩膀，放松聊天。”",
+      "frames": [
+        {
+          "imageId": "295",
+          "path": "assets/eec01dc6-9b71-43b8-8b24-17ddf989a603.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "legacy-groom-24-2"
+    },
+    {
+      "id": "shot-296",
+      "type": "single",
+      "title": "家人开门迎接",
+      "technique": "中景 · 越肩 · 门框纵深 · 固定",
+      "direction": "提前对准迎接者，拍开门后的笑容。",
+      "frames": [
+        {
+          "imageId": "296",
+          "path": "assets/ec57044b-d5b3-4938-8dc9-529aa7d26014.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "bc93ed0c-b2ad-4202-928f-21704759a59c"
+    },
+    {
+      "id": "shot-297",
+      "type": "single",
+      "title": "长辈开门反应",
+      "technique": "中景 · 门外正面 · 双人前后层次 · 固定",
+      "direction": "记录开门第一反应与自然招呼。",
+      "frames": [
+        {
+          "imageId": "297",
+          "path": "assets/e42f0f2c-b4e0-43b6-8f3f-5891e7235795.jpg",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "bc93ed0c-b2ad-4202-928f-21704759a59c"
+    },
+    {
+      "id": "shot-298",
+      "type": "single",
+      "title": "福字门饰与开门",
+      "technique": "近景 · 正面 · 福字居中 · 固定",
+      "direction": "先拍门饰，随后记录门被打开。",
+      "frames": [
+        {
+          "imageId": "298",
+          "path": "assets/3a97a000-c448-4f7e-8db9-cce27fa57453.webp",
+          "order": 1,
+          "label": ""
+        }
+      ],
+      "taskId": "bc93ed0c-b2ad-4202-928f-21704759a59c"
     }
   ],
   "displaySchema": 1,
-  "displayShotCount": 238
+  "displayShotCount": 258
 }
