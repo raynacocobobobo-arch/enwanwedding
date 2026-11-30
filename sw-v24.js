@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='enwanwedding-offline-v24-mobilephoto1',PREFIX='enwanwedding-offline-';
+const CACHE='enwanwedding-offline-v24-autophoto2',PREFIX='enwanwedding-offline-';
 const root=new URL(self.registration.scope),url=p=>new URL(p,root).href;
 const shell=['index.html','admin.html','guide-v24.js','app-v24.js','admin-v24.js','reader-v22.css','style-v2.css?v=24','guide.json','offline-v24.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(shell.map(p=>new Request(url(p),{cache:'reload'})));const response=await cache.match(url('guide.json'));const guide=await response.json();const refs=new Set();for(const r of guide.roles||[]){if(r.cover)refs.add(r.cover);for(const s of r.stages||[])for(const m of s.modules||[])for(const x of m.shots||[])for(const p of x.images||[x.image])if(p)refs.add(p)}const safe=[...refs].filter(p=>/^assets\/[a-zA-Z0-9._/-]+$/.test(p)&&!p.includes('..'));if(safe.length)await cache.addAll(safe.map(p=>new Request(url(p),{cache:'reload'})));await self.skipWaiting()}catch(err){await caches.delete(CACHE);throw err}})()));
