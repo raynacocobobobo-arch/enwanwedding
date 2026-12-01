@@ -27,6 +27,7 @@ jobs:
           node --check guide-v33.js
           node --check admin-v38.js
           node --check app-v38.js
+          node --check review-v40.js
           node --check review-v39.js
           node --check review-v38.js
           node --check app-v37.js
@@ -45,7 +46,7 @@ jobs:
       - name: Verify real browser editing
         run: |
           python3 -m http.server 8080 > /tmp/enwan-server.log 2>&1 &
-          node tests/review-v39-audit.mjs
+          node tests/review-v40-audit.mjs
           node tests/stream-v31.mjs
           node tests/editor-v36.mjs
       - uses: actions/configure-pages@v5
@@ -54,7 +55,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html mobile-v34.html mobile-v35.html admin.html guide-v33.js guide.json admin-v32-1.js admin-v36.js admin-v37.js admin-v38.js guide-v36.js review-v36.js review-v37.js review-v38.js review-v39.js editor-drag-v36.css editor-v37.css editor-v38.css app-v33.js app-v34.js app-v35.js app-v37.js app-v38.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css field-v34.css field-v35.css sw-v33.js offline-v33.js .nojekyll _site/
+          cp index.html mobile-v34.html mobile-v35.html admin.html guide-v33.js guide.json admin-v32-1.js admin-v36.js admin-v37.js admin-v38.js guide-v36.js review-v36.js review-v37.js review-v38.js review-v39.js review-v40.js editor-drag-v36.css editor-v37.css editor-v38.css app-v33.js app-v34.js app-v35.js app-v37.js app-v38.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css field-v34.css field-v35.css sw-v33.js offline-v33.js .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
