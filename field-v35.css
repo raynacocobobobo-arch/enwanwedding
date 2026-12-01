@@ -213,3 +213,6 @@ body{background:#f2f3ef;color:#202620}
  .stream-mode .stream-card.single-task-card .stream-view,.stream-mode .stream-card.single-task-card .stream-undo{flex:1;min-width:0;padding:4px}
  .stream-mode .stream-card.single-task-card.is-done{background:#e2eadf;border-color:#c9d7c7}
 }
+
+/* Prevent browser scroll anchoring from undoing explicit next-task placement after card collapse. */
+.stream-mode .stream-list{overflow-anchor:none}
