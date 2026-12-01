@@ -6,12 +6,18 @@ const cleanContext=vm.createContext({});vm.runInContext(fs.readFileSync('guide-v
 const browser=await chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width:402,height:874},isMobile:true,hasTouch:true,deviceScaleFactor:3,serviceWorkers:'block'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));const root='http://127.0.0.1:8080/';
 try{
  await p.goto(root);await p.locator('.field-entry').first().waitFor();assert.equal(await p.locator('.field-entry').count(),2);
+ assert.equal(await p.locator('.field-entry .role-illustration').count(),2);
+ assert.equal(await p.locator('details.field-settings').count(),0);
+ const alignment=await p.evaluate(()=>{const a=document.querySelector('.wedding-select').getBoundingClientRect(),b=document.querySelector('.wedding-add').getBoundingClientRect();return Math.abs(a.top-b.top)<1&&Math.abs(a.height-b.height)<1});assert.ok(alignment,'wedding controls aligned');
+ await p.locator('.wedding-add').click();const dateName=await p.evaluate(()=>{const d=new Date();return d.getFullYear()+' '+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')});assert.equal(await p.locator('.wedding-name-input').inputValue(),dateName);
+ await p.locator('.wedding-create-cancel').click();
+
 
 
  const allAssets=new Set();
  for(const r of routes){
   for(const phase of ['prepare','meet','return','ceremony']){
-   await p.goto(root+'index.html#'+r.id+'/'+phase);await p.locator('.phase-summary[data-phase="'+phase+'"]').waitFor();
+   await p.goto(root+'index.html#'+r.id+'/'+phase);await p.locator('.phase-summary[data-phase="'+phase+'"]').waitFor();assert.ok(await p.locator('body').evaluate((n,id)=>n.classList.contains('role-'+id),r.id));
    const toggle=p.locator('.phase-toggle-all');if(await toggle.getAttribute('aria-pressed')!=='true')await toggle.click();
    const expected=r.stages.flatMap(s=>s.modules.filter(m=>{
     const returnModule=s.id==='groom-meet'&&['groom-meet-7','1fdf2528-8284-4a20-a8e0-58ff6b1ed201'].includes(m.id);
