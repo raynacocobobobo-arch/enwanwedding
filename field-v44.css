@@ -514,3 +514,58 @@ body.role-bride.phase-mode>#phase-fixed-nav{grid-template-columns:repeat(7,minma
 .role-bride.phase-mode .phase-tab-label{font-size:11px;white-space:nowrap;line-height:1.2}
 .role-bride.phase-mode .phase-tab-count{font-size:10px;white-space:nowrap}
 @media(max-width:359px){body.role-bride.phase-mode>#phase-fixed-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}}
+
+/* V51: mobile-first reading rhythm and consistent role typography. */
+body:not(.phase-mode) .site-shell>.page-title{text-align:center;margin:4px 0 20px}
+body:not(.phase-mode) .site-shell>.page-title h1{font-size:clamp(25px,4vw,34px);line-height:1.25;letter-spacing:.04em}
+.home-grid .role-card{border-radius:13px}
+.home-grid .field-entry{border-radius:12px}
+.home-grid .entry-info{position:relative;justify-content:center;min-height:52px;padding:10px 24px}
+.home-grid .entry-copy{width:100%;text-align:center}
+.home-grid .entry-copy h2{font-weight:650;letter-spacing:.015em}
+.home-grid .entry-arrow{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:500;opacity:.8}
+.field-settings{margin-top:18px;padding:14px;border-radius:12px}
+.field-settings .wedding-settings-title{text-align:center;font-weight:650;margin-bottom:13px}
+.field-settings .wedding-picker{border:0;background:transparent;box-shadow:none;gap:7px}
+.field-settings .wedding-label{font-size:12px;font-weight:550}
+.field-settings .wedding-controls,.field-settings .wedding-create-form{align-items:center}
+.field-settings .wedding-select,.field-settings .wedding-add,.field-settings .wedding-create-form input,.field-settings .wedding-create-form button{box-shadow:none}
+.field-settings .wedding-add,.field-settings .wedding-create-form button{text-align:center;justify-content:center}
+.phase-mode .stream-topline{align-items:center;min-height:36px}
+.phase-mode .stream-progress,.phase-mode .phase-percentage,.phase-mode .phase-module-progress,.phase-mode .phase-tab-count{font-variant-numeric:tabular-nums}
+.phase-mode .phase-title-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.phase-mode .phase-title{grid-column:2;text-align:center;font-size:14px;font-weight:700;white-space:nowrap}
+.phase-mode .phase-percentage{grid-column:3;justify-self:end;white-space:nowrap}
+.phase-mode .phase-track{height:4px;margin:5px 0 8px;border-radius:3px}
+.phase-mode .phase-module-grid{justify-content:center;gap:5px;padding:0 0 3px}
+.phase-mode .phase-module{justify-content:center;min-height:33px;padding:5px 8px;border-radius:7px;text-align:center}
+.phase-mode .phase-module-name{font-weight:650}
+.phase-mode .phase-active-bar{align-items:center;gap:8px;padding-top:7px;margin-top:5px}
+.phase-mode .phase-shot-index{gap:2px 10px}
+.phase-mode .phase-shot-link{line-height:1.4;min-height:30px}
+.phase-mode .phase-batch-done{min-height:34px;white-space:nowrap;border-radius:7px}
+.phase-mode .phase-main{padding-top:7px}
+.phase-mode .stream-scene-heading.compact-subheading{font-size:15px;text-align:center;line-height:1.45;padding:7px 0 9px;font-weight:650}
+.phase-mode .field-requirements{border-radius:9px;margin-bottom:9px}
+.phase-mode .field-requirements summary{font-size:13px;line-height:1.5;padding:9px 0}
+.phase-mode .stream-task-head{align-items:center;gap:6px}
+.phase-mode .stream-task-title{align-items:center;gap:5px}
+.phase-mode .stream-task-title h2{font-size:16px;line-height:1.45;font-weight:650;text-align:left}
+.phase-mode .stream-task-title .priority{font-size:11px;align-self:center}
+.phase-mode .shot-card{border-radius:10px}
+.phase-mode .shot-card .review-groups{gap:9px}
+.phase-mode .shot-card .review-group .review-title{font-size:13px;line-height:1.45;font-weight:650}
+.phase-mode .review-title-copy{flex:1;text-align:center}
+.phase-mode .review-group .review-title .fold-indicator{margin-left:0}
+.phase-mode .shot-card .review-group .unified-guidance{padding:6px 8px 10px;gap:6px;text-align:left}
+.phase-mode .shot-card .review-group .unified-guidance p,.phase-mode .shot-card .review-group.single-group .unified-guidance p{font-size:13px;line-height:1.6;text-align:left;word-break:normal;overflow-wrap:anywhere}
+.phase-mode .shot-card .review-group .unified-guidance .review-frame-direction{font-weight:600;line-height:1.5}
+.role-bride.phase-mode .stream-scene-heading,.role-bride.phase-mode .review-frame-direction,.role-bride.phase-mode .camera,.role-bride.phase-mode .review-group.is-folded .review-title-copy{color:#75434f}
+.role-groom.phase-mode .stream-scene-heading,.role-groom.phase-mode .review-frame-direction,.role-groom.phase-mode .camera,.role-groom.phase-mode .review-group.is-folded .review-title-copy{color:#345678}
+.phase-mode .stream-task-content .shot-note{line-height:1.65;text-align:left}
+.phase-mode .phase-tab{justify-content:center;align-items:center;text-align:center;gap:2px;min-height:52px}
+.phase-mode .phase-tab-label{font-weight:600;line-height:1.25}
+.phase-mode .phase-tab-count{line-height:1.2}
+.role-bride.phase-mode .phase-tab{gap:2px;min-height:52px}
+@media(max-width:360px){.home-grid .entry-info{padding-left:17px;padding-right:17px}.home-grid .entry-arrow{right:6px;font-size:13px}.home-grid .entry-copy h2{font-size:14px}.phase-mode .stream-task-title h2{font-size:15px}.phase-mode .shot-card .review-group .unified-guidance p,.phase-mode .shot-card .review-group.single-group .unified-guidance p{font-size:12px}}
+@media(min-width:700px){.home-grid .entry-info{min-height:64px;padding:12px 30px}.home-grid .entry-arrow{right:16px;font-size:20px}.phase-mode .stream-task-title h2{font-size:18px}.phase-mode .shot-card .review-group .unified-guidance p,.phase-mode .shot-card .review-group.single-group .unified-guidance p{font-size:14px}}
