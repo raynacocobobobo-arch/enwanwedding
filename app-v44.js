@@ -88,7 +88,7 @@ function home(){
  for(const r of frontRoutes().sort((a,b)=>Number(b.id==='bride')-Number(a.id==='bride'))){
   const card=el('section','role-card'),entry=a('',link(r),'field-entry '+r.id),body=el('div','entry-copy');
   body.append(el('h2','',r.id==='groom'?'男方摄影师':'女方摄影师'));
-  const art=el('div','role-illustration');art.setAttribute('role','img');art.setAttribute('aria-label',r.id==='groom'?'新郎单人插画':'新娘单人插画');const originalArt=new Image();originalArt.onload=()=>{art.style.backgroundImage=`url("assets/role-${r.id}-v46.png")`};originalArt.src=`assets/role-${r.id}-v46.png`;const info=el('div','entry-info');info.append(body,el('span','entry-arrow','→'));entry.append(art,info);card.append(entry);grid.append(card)
+  const art=el('div','role-illustration');art.setAttribute('role','img');art.setAttribute('aria-label',r.id==='groom'?'新郎单人插画':'新娘单人插画');const info=el('div','entry-info');info.append(body,el('span','entry-arrow','→'));entry.append(art,info);card.append(entry);grid.append(card)
  }
  app.append(grid);
  const settings=el('section','field-settings');settings.append(el('h2','wedding-settings-title','婚礼设置'),weddingPicker());app.append(settings);
