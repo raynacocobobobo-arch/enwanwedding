@@ -41,6 +41,10 @@ try{
  const toggle=p.locator('.phase-toggle-all');if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
  const moduleId='groom-morning-4',scene=p.locator('.stream-scene').filter({has:p.locator('[data-scene-id="'+moduleId+'"]')});
  await scene.waitFor();const first=scene.locator('.stream-card').first(),firstId=await first.getAttribute('data-shot-id');
+ const foldCard=scene.locator('.stream-card').first(),foldTitle=foldCard.locator('.stream-task-title');
+ await foldTitle.click();assert.equal(await foldTitle.getAttribute('aria-expanded'),'false');assert.equal(await foldCard.locator('.stream-task-content').isVisible(),false);assert.equal(await foldCard.locator('.task-check').isChecked(),false);
+ await foldTitle.click();assert.equal(await foldCard.locator('.stream-task-content').isVisible(),true);
+ const paired=scene.locator('.review-group.continuous-group[role="button"]').first();if(await paired.count()){await paired.click();assert.equal(await paired.getAttribute('aria-expanded'),'false');assert.equal(await paired.locator('.shot-gallery').isVisible(),false);await paired.click();assert.equal(await paired.locator('.shot-gallery').isVisible(),true)}
  const countBefore=await scene.locator('.stream-card').count();assert.equal(await p.locator('.phase-shot-link').count(),countBefore);await p.locator('.phase-shot-link').last().click();await p.locator('.phase-shot-link').first().click();
  await first.locator('.stream-done').click();assert.equal(await scene.locator('.stream-card').count(),countBefore-1);assert.equal(await p.locator('[data-shot-id="'+firstId+'"]').count(),0);assert.equal(await p.locator('.phase-shot-link[data-target="'+firstId+'"]').count(),0);
  await p.locator('.phase-undo-batch').click();assert.equal(await p.locator('[data-shot-id="'+firstId+'"] .stream-done').getAttribute('aria-pressed'),'false');
