@@ -585,3 +585,11 @@ body:not(.phase-mode) .site-shell>.page-title h1{font-size:clamp(25px,4vw,34px);
 .phase-mode .shot-card .review-group .review-technique-heading{font-size:12px;font-weight:550;line-height:1.5}
 .phase-mode .shot-card .review-group .unified-guidance .review-frame-direction{font-weight:400;line-height:1.6}
 .phase-mode .phase-module-grid:empty{display:none}
+
+/* V54: separate spoken on-site cues from technical direction. */
+.field-speech{min-width:0;margin-top:5px;padding:7px 8px;border-radius:6px;background:#f1f1ed;text-align:left;color:#343632;line-height:1.55}
+.field-speech-label{display:block;font-size:10px;font-weight:650;letter-spacing:.04em;margin-bottom:3px;color:#62685f}
+.phase-mode .shot-card .review-group .unified-guidance .field-speech-copy,.field-speech-copy{font-size:13px;line-height:1.6;font-weight:500;margin:0;text-align:left;overflow-wrap:anywhere}
+.role-bride .field-speech{background:#f9edf1;border-left:2px solid #d2a5b4;color:#633b4a}.role-bride .field-speech-label{color:#87586a}
+.role-groom .field-speech{background:#edf3fa;border-left:2px solid #a3bdd7;color:#345678}.role-groom .field-speech-label{color:#52769b}
+.stream-task-content>.field-speech{margin:8px}
