@@ -26,6 +26,7 @@ jobs:
         run: |
           node --check guide-v33.js
           node --check admin-v38.js
+          node --check app-v43-5.js
           node --check app-v43-4.js
           node --check app-v43-3.js
           node --check app-v43-2.js
@@ -62,7 +63,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html mobile-v34.html mobile-v35.html admin.html guide-v33.js guide.json admin-v32-1.js admin-v36.js admin-v37.js admin-v38.js guide-v36.js review-v36.js review-v37.js review-v38.js review-v39.js review-v40.js review-v41.js review-v42.js editor-drag-v36.css editor-v37.css editor-v38.css app-v33.js app-v34.js app-v35.js app-v37.js app-v38.js app-v43.js app-v43-1.js app-v43-2.js app-v43-3.js app-v43-4.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css field-v34.css field-v35.css field-v42.css field-v43.css field-v43-1.css field-v43-2.css field-v43-3.css field-v43-4.css sw-v33.js offline-v33.js .nojekyll _site/
+          cp index.html mobile-v34.html mobile-v35.html admin.html guide-v33.js guide.json admin-v32-1.js admin-v36.js admin-v37.js admin-v38.js guide-v36.js review-v36.js review-v37.js review-v38.js review-v39.js review-v40.js review-v41.js review-v42.js editor-drag-v36.css editor-v37.css editor-v38.css app-v33.js app-v34.js app-v35.js app-v37.js app-v38.js app-v43.js app-v43-1.js app-v43-2.js app-v43-3.js app-v43-4.js app-v43-5.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css field-v34.css field-v35.css field-v42.css field-v43.css field-v43-1.css field-v43-2.css field-v43-3.css field-v43-4.css sw-v33.js offline-v33.js .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:

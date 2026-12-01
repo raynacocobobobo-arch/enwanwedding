@@ -41,9 +41,12 @@ try{
  const moduleId='groom-morning-4',scene=p.locator('.stream-scene').filter({has:p.locator('[data-scene-id="'+moduleId+'"]')});
  await scene.waitFor();const first=scene.locator('.stream-card').first(),firstId=await first.getAttribute('data-shot-id');
  const countBefore=await scene.locator('.stream-card').count();
- await first.locator('.stream-done').click();assert.equal(await first.locator('.stream-done').getAttribute('aria-pressed'),'true');assert.equal(await scene.locator('.stream-card').count(),countBefore);assert.equal(await first.locator('.stream-task-content').isVisible(),true);
- await first.locator('.stream-done').click();assert.equal(await first.locator('.stream-done').getAttribute('aria-pressed'),'false');
- await first.locator('.stream-done').click();await p.locator('.phase-undo-batch').click();assert.equal(await first.locator('.stream-done').getAttribute('aria-pressed'),'false');
+ await first.locator('.stream-done').click();assert.equal(await scene.locator('.stream-card').count(),countBefore-1);assert.equal(await p.locator('[data-shot-id="'+firstId+'"]').count(),0);
+ await p.locator('.phase-undo-batch').click();assert.equal(await p.locator('[data-shot-id="'+firstId+'"] .stream-done').getAttribute('aria-pressed'),'false');
+ await p.locator('[data-shot-id="'+firstId+'"] .stream-done').click();await toggle.click();
+ assert.equal(await p.locator('[data-shot-id="'+firstId+'"] .stream-done').getAttribute('aria-pressed'),'true');
+ assert.equal(await scene.locator('.stream-card').count(),countBefore);
+ await p.locator('[data-shot-id="'+firstId+'"] .stream-done').click();await toggle.click();assert.equal(await scene.locator('.stream-card').count(),countBefore);
  const optionalIds=await scene.locator('.stream-card').evaluateAll(ns=>ns.filter(n=>n.querySelector('.priority')?.textContent==='选拍').map(n=>n.dataset.shotId));
  let prompts=0;const reject=d=>{prompts++;d.dismiss()};p.on('dialog',reject);
  await p.locator('.phase-batch-done').click();await p.waitForFunction(id=>!document.querySelector('.phase-module[data-tab="'+id+'"]'),moduleId);
