@@ -41,10 +41,8 @@ function shotGallery(shot,paths=Guide.photoPaths(shot),foldable=false,onGroupCha
   const guidance=el('div','review-frame-guidance unified-guidance');
   if(technique&&!techniqueAsHeading)guidance.append(el('p','review-frame-technique',technique));
   if(direction)guidance.append(el('p','review-frame-direction',direction));
-  if(values.speech||values.state){const cue=speechBlock(values.speech,Review.cueLabel(values.timing));
-   if(values.state)cue.prepend(el('p','field-state-target','目标状态：'+values.state));
-   guidance.append(cue)}
-  const covered=[technique,direction,values.originalDirection,values.speech,values.state].map(normalizeText);
+  if(values.speech)guidance.append(speechBlock(values.speech,Review.cueLabel(values.timing)));
+  const covered=[technique,direction,values.originalDirection,values.speech].map(normalizeText);
   const extra=[...new Set(g.frames.map(f=>notes[f.index]).filter(Boolean))].filter(n=>!covered.some(v=>v.includes(normalizeText(n))));
   if(extra.length)guidance.append(el('p','image-note',extra.join('；')));
   if(guidance.children.length)group.append(guidance);
@@ -308,7 +306,7 @@ function render(restoreScroll=0){
     const card=el('article','shot-card stream-card'+(x.pending?' pending-card':''));card.dataset.shotId=x.id;
     const paths=Guide.photoPaths(x);if(paths.length===1)card.classList.add('single-task-card',cards.children.length%2?'tone-b':'tone-a');const head=el('div','stream-task-head'),title=el('div','stream-task-title'),priority=el('span','priority '+(x.priority==='必拍'?'required':''),x.priority);
     title.append(priority,el('h2','',x.title));head.append(title);
-    const content=el('div','stream-task-content');const camera=Guide.cleanFieldText(x.camera),note=Guide.cleanFieldText(x.note);let gallery=null,markTask=null;if(camera)content.append(el('p','camera',camera));if(note)content.append(el('p','shot-note',note));if(paths.length){gallery=shotGallery(x,paths,true,allFolded=>{if(markTask&&allFolded!==entry.done)markTask(allFolded,true)});content.append(gallery)}else {content.append(el('p','stream-no-photo','无参考图'));const v=Review.taskGuidance(data,x);if(v.speech||v.state){const cue=speechBlock(v.speech,Review.cueLabel(v.timing));if(v.state)cue.prepend(el('p','field-state-target','目标状态：'+v.state));content.append(cue)}}
+    const content=el('div','stream-task-content');const camera=Guide.cleanFieldText(x.camera),note=Guide.cleanFieldText(x.note);let gallery=null,markTask=null;if(camera)content.append(el('p','camera',camera));if(note)content.append(el('p','shot-note',note));if(paths.length){gallery=shotGallery(x,paths,true,allFolded=>{if(markTask&&allFolded!==entry.done)markTask(allFolded,true)});content.append(gallery)}else {content.append(el('p','stream-no-photo','无参考图'));const v=Review.taskGuidance(data,x);if(v.speech)content.append(speechBlock(v.speech,Review.cueLabel(v.timing)))}
     const entry={x,m,s,card,done:false,expanded:false,head,content};entries.push(entry);
     const taskKey=foldKey(x),indicator=el('span','fold-indicator','⌃');indicator.setAttribute('aria-hidden','true');title.append(indicator);
     title.setAttribute('role','button');title.tabIndex=0;title.setAttribute('aria-label',x.title+'，展开或收起');

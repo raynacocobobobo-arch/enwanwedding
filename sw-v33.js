@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='enwanwedding-offline-v58-shared-guidance-editor',PREFIX='enwanwedding-offline-';
+const CACHE='enwanwedding-offline-v59-matching-card-fields',PREFIX='enwanwedding-offline-';
 const root=new URL(self.registration.scope),url=p=>new URL(p,root).href;
 const shell=['index.html','mobile-v34.html','mobile-v35.html','admin.html','guide-v33.js','app-v44.js','review-v29-1.js','review-v29-1.css','admin-v38.js','guide-v36.js','review-v42.js','editor-v38.css','reader-v22.css','field-v44.css','assets/role-bride-v46.png','assets/role-groom-v46.png','style-v2.css?v=24','guide.json','offline-v33.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(shell.map(p=>new Request(url(p),{cache:'reload'})));const response=await cache.match(url('guide.json'));const guide=await response.json();const refs=new Set();for(const r of guide.roles||[]){if(r.cover)refs.add(r.cover);for(const s of r.stages||[])for(const m of s.modules||[])for(const x of m.shots||[])for(const p of x.images||[x.image])if(p)refs.add(p)}const safe=[...refs].filter(p=>/^assets\/[a-zA-Z0-9._/-]+$/.test(p)&&!p.includes('..'));if(safe.length)await cache.addAll(safe.map(p=>new Request(url(p),{cache:'reload'})));await self.skipWaiting()}catch(err){await caches.delete(CACHE);throw err}})()));
