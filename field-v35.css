@@ -186,9 +186,9 @@ body{background:#f2f3ef;color:#202620}
 /* V35: two images per row; one semantic card per continuous take. */
 .shot-card .review-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
 .shot-card .review-group{min-width:0;display:flex;flex-direction:column;border:1px solid #d7ded3;border-radius:8px;overflow:hidden}
-.shot-card .review-group.continuous-group{grid-column:1/-1;background:#f2f6f0;border-color:#cbd8ca}
-.shot-card .review-group.single-group.tone-a,.stream-card.single-task-card.tone-a{background:#edf3eb;border-color:#c9d7c7}
-.shot-card .review-group.single-group.tone-b,.stream-card.single-task-card.tone-b{background:#f7f0e7;border-color:#dfd1bc}
+.shot-card .review-group.continuous-group{grid-column:1/-1}
+.shot-card .review-group.tone-a,.stream-card.single-task-card.tone-a{background:#e7efe5;border-color:#c9d7c7}
+.shot-card .review-group.tone-b,.stream-card.single-task-card.tone-b{background:#fff;border-color:#d7ded3}
 .shot-card .review-group .review-title{background:transparent;line-height:1.4;padding:7px 8px;border-color:rgba(55,66,50,.12);overflow-wrap:anywhere}
 .shot-card .review-group .shot-gallery,.shot-card .review-group .shot-gallery.multi{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:6px;background:transparent}
 .shot-card .review-group .shot-gallery.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
