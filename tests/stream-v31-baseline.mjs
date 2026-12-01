@@ -35,34 +35,31 @@ try{
  }
  assert.equal(allAssets.size,337);
 
+
  await p.goto(root+'index.html#groom/groom-preparation/groom-morning-4');await p.locator('.phase-summary').waitFor();
  const toggle=p.locator('.phase-toggle-all');if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
  const moduleId='groom-morning-4',scene=p.locator('.stream-scene').filter({has:p.locator('[data-scene-id="'+moduleId+'"]')});
- await scene.waitFor();assert.equal(await p.locator('.stream-scene').count(),1);
- const first=scene.locator('.stream-card').first(),firstId=await first.getAttribute('data-shot-id');
- await first.locator('.stream-done').click();await p.waitForFunction(id=>!document.querySelector('[data-shot-id="'+id+'"]'),firstId);
- await toggle.click();await p.waitForFunction(()=>document.querySelector('.phase-toggle-all')?.getAttribute('aria-pressed')==='true');
- assert.equal(await p.locator('[data-shot-id="'+firstId+'"] .task-check').isChecked(),true);
- await p.locator('[data-shot-id="'+firstId+'"] .stream-undo').click();
- await toggle.click();await p.waitForFunction(()=>document.querySelector('.phase-toggle-all')?.getAttribute('aria-pressed')==='false');
+ await scene.waitFor();const first=scene.locator('.stream-card').first(),firstId=await first.getAttribute('data-shot-id');
+ const countBefore=await scene.locator('.stream-card').count();
+ await first.locator('.stream-done').click();assert.equal(await first.locator('.stream-done').getAttribute('aria-pressed'),'true');assert.equal(await scene.locator('.stream-card').count(),countBefore);assert.equal(await first.locator('.stream-task-content').isVisible(),true);
+ await first.locator('.stream-done').click();assert.equal(await first.locator('.stream-done').getAttribute('aria-pressed'),'false');
+ await first.locator('.stream-done').click();await p.locator('.phase-undo-batch').click();assert.equal(await first.locator('.stream-done').getAttribute('aria-pressed'),'false');
  const optionalIds=await scene.locator('.stream-card').evaluateAll(ns=>ns.filter(n=>n.querySelector('.priority')?.textContent==='选拍').map(n=>n.dataset.shotId));
  let prompts=0;const reject=d=>{prompts++;d.dismiss()};p.on('dialog',reject);
- await p.locator('.phase-batch-done').click();
- await p.waitForFunction(id=>!document.querySelector('.phase-module[data-tab="'+id+'"]'),moduleId);
- assert.equal(prompts,0,'batch completion should not prompt');p.off('dialog',reject);
- assert.equal(await scene.count(),0);await p.locator('.phase-undo-batch').click();await scene.waitFor();
- assert.ok(await p.locator('.phase-module[data-tab="'+moduleId+'"]').count());
+ await p.locator('.phase-batch-done').click();await p.waitForFunction(id=>!document.querySelector('.phase-module[data-tab="'+id+'"]'),moduleId);
+ assert.equal(prompts,0);p.off('dialog',reject);
+ await p.locator('.phase-undo-batch').click();await scene.waitFor();assert.ok(await p.locator('.phase-module[data-tab="'+moduleId+'"]').count());
  await p.locator('.phase-batch-done').click();await p.waitForFunction(id=>!document.querySelector('.phase-module[data-tab="'+id+'"]'),moduleId);
  await p.reload();await p.locator('.phase-summary').waitFor();assert.equal(await p.locator('.phase-module[data-tab="'+moduleId+'"]').count(),0);
  await toggle.click();await p.locator('.phase-module[data-tab="'+moduleId+'"]').click();await p.waitForFunction(id=>document.querySelector('.phase-module.active')?.dataset.tab===id,moduleId);
  await scene.waitFor();for(const id of optionalIds)assert.equal(await p.locator('[data-shot-id="'+id+'"] .task-check').isChecked(),false);
- const doneCard=scene.locator('.stream-card.is-done').first();await doneCard.locator('.shot-photo').first().click();await p.locator('#lightbox').waitFor();await p.locator('#close-image').click();
- await doneCard.locator('.stream-undo').click();await toggle.click();assert.ok(await scene.count());
+ const doneCard=scene.locator('.stream-card.is-done').first();assert.equal(await doneCard.locator('button.photo-button').count(),0);assert.equal(await p.locator('#lightbox').count(),0);assert.equal(await doneCard.locator('.static-reference').first().evaluate(n=>getComputedStyle(n).pointerEvents),'none');
+ await doneCard.locator('.stream-done').click();await toggle.click();assert.ok(await scene.count());
  await p.locator('.phase-tab[data-phase="ceremony"]').click();await p.locator('.phase-summary[data-phase="ceremony"]').waitFor();
  await p.locator('.phase-tab[data-phase="prepare"]').click();await p.locator('.phase-summary[data-phase="prepare"]').waitFor();
  await p.goto(root+'index.html#bride/prepare');await p.waitForFunction(()=>document.querySelector('.stream-role')?.textContent.includes('女方'));assert.equal(await p.locator('.stream-card.is-done').count(),0);
  const failures=await p.evaluate(async refs=>{const failed=[];for(let i=0;i<refs.length;i+=12){const batch=await Promise.all(refs.slice(i,i+12).map(path=>new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(null);img.onerror=()=>resolve(path);img.src=path})));failed.push(...batch.filter(Boolean))}return failed},[...assets]);assert.deepEqual(failures,[]);
  await p.setViewportSize({width:1280,height:900});await p.goto(root+'admin.html');assert.equal(await p.locator('#cloud-save,#cloud-reload').count(),0);assert.equal(await p.locator('script[src*="cloud-"]').count(),0);assert.equal(await p.getByText('授权发布到 GitHub',{exact:true}).count(),0);await p.locator('.role-tabs button').nth(2).click();const target=p.locator('[data-directory-id="shared-morning-house"]');if(!await target.count())await p.locator('[data-stage-id="shared-morning"] .tree-toggle').click();await target.click();assert.equal(await p.locator('.image-note-input,.review-frame-editor,.compact-supplement').count(),0);assert.equal(await p.getByText('补充机位',{exact:true}).count(),0);assert.equal(await p.getByText('补充要求',{exact:true}).count(),0);assert.equal(await p.getByText('V29',{exact:true}).count(),0);assert.ok(await p.locator('.review-editor-group').first().locator('.editor-photo').first().evaluate(n=>n.getBoundingClientRect().top<n.closest('.review-editor-group').querySelector('.inline-technique').getBoundingClientRect().top),'reference photos must precede guidance');
- const field=p.locator('.review-editor-group textarea.inline-technique').first();await field.waitFor();await field.fill('V31 草稿验证 · 固定');await p.locator('#save').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('已自动保存'));const url=root+'index.html?draft=1#groom/groom-morning/shared-morning-house';await p.goto(url);const draftScene=p.locator('.stream-scene').filter({has:p.locator('[data-scene-id="shared-morning-house"]')});await draftScene.locator('.review-frame-technique').first().waitFor();assert.equal(await draftScene.locator('.review-frame-technique').first().textContent(),'V31 草稿验证 · 固定');await p.goto(url.replace('?draft=1',''));await p.locator('.phase-summary').waitFor();if(await p.locator('.phase-toggle-all').getAttribute('aria-pressed')!=='true')await p.locator('.phase-toggle-all').click();await p.locator('.phase-module[data-tab="opening"]').click();await p.waitForFunction(()=>document.querySelector('.phase-module.active')?.dataset.tab==='opening');await draftScene.locator('.stream-card').first().waitFor();const reviewed=draftScene.locator('.stream-card').first();if(!await reviewed.locator('.stream-task-content').isVisible()&&await reviewed.locator('.stream-view').isVisible())await reviewed.locator('.stream-view').click();await draftScene.locator('.review-frame-technique').first().waitFor();assert.notEqual(await draftScene.locator('.review-frame-technique').first().textContent(),'V31 草稿验证 · 固定');
+ const field=p.locator('.review-editor-group textarea.inline-technique').first();await field.waitFor();await field.fill('V31 草稿验证 · 固定');await p.locator('#save').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('已自动保存'));const url=root+'index.html?draft=1#groom/groom-morning/shared-morning-house';await p.goto(url);const draftScene=p.locator('.stream-scene').filter({has:p.locator('[data-scene-id="shared-morning-house"]')});await draftScene.locator('.review-frame-technique').first().waitFor();assert.equal(await draftScene.locator('.review-frame-technique').first().textContent(),'V31 草稿验证 · 固定');await p.goto(url.replace('?draft=1',''));await p.locator('.phase-summary').waitFor();if(await p.locator('.phase-toggle-all').getAttribute('aria-pressed')!=='true')await p.locator('.phase-toggle-all').click();await p.locator('.phase-module[data-tab="opening"]').click();await p.waitForFunction(()=>document.querySelector('.phase-module.active')?.dataset.tab==='opening');await draftScene.locator('.stream-card').first().waitFor();const reviewed=draftScene.locator('.stream-card').first();await draftScene.locator('.review-frame-technique').first().waitFor();assert.notEqual(await draftScene.locator('.review-frame-technique').first().textContent(),'V31 草稿验证 · 固定');
  assert.deepEqual(errors,[]);console.log('PASS four phase pages, full task/image coverage, stage filters, module completion, role progress, responsive navigation and admin draft isolation');
 }finally{await browser.close()}
