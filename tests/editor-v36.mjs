@@ -26,7 +26,7 @@ try{
  d=await draft();assert.equal(find(d,moduleId).shots[0].id,fresh.id,'whole task reordered');
  await drag(p.locator('[data-shot-id="'+fresh.id+'"] .drag-grip'),p.locator('[data-directory-id="'+otherModule+'"]'));
  d=await draft();assert.ok(find(d,otherModule).shots.some(x=>x.id===fresh.id));assert.ok(!find(d,moduleId).shots.some(x=>x.id===fresh.id));
- await p.locator('[data-shot-id="'+fresh.id+'"]').getByRole('button',{name:'移除',exact:true}).click();
+ await p.locator('[data-shot-id="'+fresh.id+'"] .compact-photo-menu summary').click();await p.locator('[data-shot-id="'+fresh.id+'"]').getByRole('button',{name:'移除',exact:true}).click();
  d=await draft();assert.equal(d.data.photoTrash.length,1);assert.equal(d.data.photoTrash[0].path,old[1]);assert.equal(find(d,otherModule).shots.find(x=>x.id===fresh.id).images.length,0);
  await p.reload();await p.locator('#photo-trash').waitFor();await p.waitForFunction(()=>document.querySelector('#photo-trash').textContent.includes('1'));
  await p.locator('#photo-trash').click();await p.getByRole('button',{name:'恢复到其他目录',exact:true}).click();
