@@ -1,0 +1,15 @@
+/* V50: explicit status filter, matching the existing role palettes. */
+.phase-mode .phase-status-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;margin:8px 0 7px;border:1px solid var(--line,#d5e2ef);border-radius:10px;background:rgba(255,255,255,.62)}
+.phase-mode .phase-status-option{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:38px;border:0;border-radius:7px;background:transparent;color:#64717e;padding:5px 6px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+.phase-mode .phase-status-option[aria-pressed="true"]{background:#456e95;color:#fff;box-shadow:0 1px 2px #0001}
+.phase-mode .phase-status-count{font-size:12px;font-variant-numeric:tabular-nums;font-weight:600;opacity:.85}
+.role-bride .phase-status-filter{border-color:#e5cbd4;background:#fff6f8}
+.role-bride .phase-status-option{color:#925767}
+.role-bride .phase-status-option[aria-pressed="true"]{background:#925767;color:#fff}
+.role-groom .phase-status-filter{border-color:#cbdced;background:#f7faff}
+.role-groom .phase-status-option{color:#456e95}
+.role-groom .phase-status-option[aria-pressed="true"]{background:#456e95;color:#fff}
+.phase-mode .phase-status-option:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.phase-mode .phase-empty{margin:20px 0;padding:24px 12px;text-align:center;line-height:1.6}
+@media(min-width:900px){.phase-mode .phase-status-filter{max-width:480px;margin:8px auto}}
+@media(max-width:360px){.phase-mode .phase-status-option{font-size:13px;gap:4px;min-height:36px}}
