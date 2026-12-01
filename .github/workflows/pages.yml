@@ -39,13 +39,14 @@ jobs:
         run: |
           python3 -m http.server 8080 > /tmp/enwan-server.log 2>&1 &
           node tests/stream-v31.mjs
+          node tests/editor-v36.mjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html mobile-v34.html mobile-v35.html admin.html guide-v33.js guide.json admin-v32-1.js app-v33.js app-v34.js app-v35.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css field-v34.css field-v35.css sw-v33.js offline-v33.js .nojekyll _site/
+          cp index.html mobile-v34.html mobile-v35.html admin.html guide-v33.js guide.json admin-v32-1.js editor-drag-v36.css app-v33.js app-v34.js app-v35.js style-v2.css reader-v22.css review-v29-1.js review-v29-1.css field-v31-2.css field-v34.css field-v35.css sw-v33.js offline-v33.js .nojekyll _site/
           if [ -d assets ]; then cp -r assets _site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
