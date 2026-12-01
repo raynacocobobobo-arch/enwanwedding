@@ -1,14 +1,14 @@
 {
-  "version": "V49-production",
-  "source_commit": "17aecbd3bb0952fda8378ae1df9c19dd4546746d",
+  "version": "V50-preview",
+  "source_commit": "d5ea5d461d8fab5ce583c3288375a050b4e6ccae",
   "entries": {
     "frontend": "index.html",
     "admin": "admin.html",
     "admin_versioned": "admin-v49.html",
     "studio_preview": "studio-reader-v49.html"
   },
-  "file_count": 367,
-  "total_bytes": 31626095,
+  "file_count": 368,
+  "total_bytes": 31629393,
   "hash_algorithm": "git-blob-sha1",
   "files": [
     {
@@ -42,14 +42,14 @@
       "sha": "b8c57e4c7380d633e9131a880b884d85ff95e730"
     },
     {
-      "path": "app-v48.js",
-      "size": 51245,
-      "sha": "c6371d7a4fbeaef9534c6ca7b2e05c6c4e4b2c8b"
-    },
-    {
       "path": "app-v49.js",
       "size": 51365,
       "sha": "523ddeda8110043b50ab96b85510d02b7c3ed37e"
+    },
+    {
+      "path": "app-v50.js",
+      "size": 52789,
+      "sha": "0dcd234b22ae1dbfe84af94048a0a4d53d909819"
     },
     {
       "path": "assets/00174713-33de-4864-9081-f220f77ade23.jpg",
@@ -1767,6 +1767,11 @@
       "sha": "73cb6343b265521318bb04066a78c8c9a0595564"
     },
     {
+      "path": "field-status-v50.css",
+      "size": 1577,
+      "sha": "34f0961ad0f1f4a6d08f893c3a135ff3f8a545da"
+    },
+    {
       "path": "field-v44.css",
       "size": 53815,
       "sha": "133791e2ca7510672577bea28368e419a6a52d1d"
@@ -1788,18 +1793,18 @@
     },
     {
       "path": "index.html",
-      "size": 1029,
-      "sha": "2436752b9902e984364c2ba0540b3248440e2c18"
+      "size": 1080,
+      "sha": "ed6758e9b3b98a8bc22d1bc8db825fbf0ff661c5"
     },
     {
       "path": "mobile-v34.html",
-      "size": 1029,
-      "sha": "2436752b9902e984364c2ba0540b3248440e2c18"
+      "size": 1080,
+      "sha": "ed6758e9b3b98a8bc22d1bc8db825fbf0ff661c5"
     },
     {
       "path": "mobile-v35.html",
-      "size": 1029,
-      "sha": "2436752b9902e984364c2ba0540b3248440e2c18"
+      "size": 1080,
+      "sha": "ed6758e9b3b98a8bc22d1bc8db825fbf0ff661c5"
     },
     {
       "path": "offline-v33.js",
@@ -1843,8 +1848,8 @@
     },
     {
       "path": "sw-v33.js",
-      "size": 3289,
-      "sha": "aa2a8c80c6e9925b14f840dc4cca2a005522e072"
+      "size": 3313,
+      "sha": "d1a12e9eb112e46834e4293b935f3f007ade34f6"
     }
   ]
 }

@@ -16,7 +16,7 @@ function speechBlock(value,label='现场话术'){const block=el('div','field-spe
 function shotGallery(shot,paths=Guide.photoPaths(shot),foldable=false,onGroupChange=()=>{}){
  const clean=Guide.cleanFieldText,notes=Guide.photoNotes(shot).map(clean),section=el('div','review-groups');
  const groups=Review.groups(data,shot,paths),controls=[];
- const initiallyDone=foldable&&taskDone(getDone(renderedRole),shot)&&new URLSearchParams(location.search).get('draft')!=='1';
+ const initiallyDone=foldable&&viewFilter!=='done'&&taskDone(getDone(renderedRole),shot)&&new URLSearchParams(location.search).get('draft')!=='1';
  for(const [index,g] of groups.entries()){
   const paired=g.frames.length>1;
   const group=el('section','review-group '+(paired?'continuous-group':'single-group')+' '+(index%2?'tone-b':'tone-a'));group.dataset.reviewGroup=g.id;
@@ -53,7 +53,7 @@ function shotGallery(shot,paths=Guide.photoPaths(shot),foldable=false,onGroupCha
    group.setAttribute('role','button');group.tabIndex=0;
    group.addEventListener('click',e=>{e.stopPropagation();if(window.getSelection()?.toString())return;change()});
    group.addEventListener('keydown',e=>{if(e.target===group&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();change()}});
-   controls.push({key,node:group,apply,change});apply(initiallyDone||foldedGroups.has(key),false)
+   controls.push({key,node:group,apply,change});apply(viewFilter!=='done'&&(initiallyDone||foldedGroups.has(key)),false)
   }
   section.append(group);
  }
@@ -215,7 +215,10 @@ function moduleFinished(r,m){const p=scope(r,[m]);return p.total>0&&(p.required?
 // Compact navigation groups: related original modules share a visible tab, but retain their identities.
 function tabTasks(r,t){return t.items.flatMap(({m})=>Guide.fieldTasks(m,r.id))}
 function tabFinished(r,t){const all=tabTasks(r,t),must=all.filter(x=>x.priority==='必拍'),targets=must.length?must:all,done=getDone(r.id);return targets.length>0&&targets.every(x=>taskDone(done,x))}
-let viewFilter='pending',filterContext='',lastBatch=null;
+function statusMatches(mode,done,x){return mode==='all'||(!x.pending&&(mode==='done'?taskDone(done,x):!taskDone(done,x)))}
+function statusCounts(tasks,done){const eligible=tasks.filter(x=>!x.pending),completed=eligible.filter(x=>taskDone(done,x)).length;return {all:eligible.length,pending:eligible.length-completed,done:completed}}
+function statusTabs(tabs,mode,done,readTasks){return mode==='all'?tabs:tabs.filter(t=>readTasks(t).some(x=>statusMatches(mode,done,x)))}
+let viewFilter='pending',filterContext='',lastBatch=null;const roleFilters=new Map();
 function render(restoreScroll=0){
  if(studioMode&&inlineEdit){if(!endInline())return}
  stopStreamTracking();document.getElementById('phase-fixed-nav')?.remove();app.replaceChildren();document.body.classList.remove('field-scene-mode','field-route-mode','stream-mode','phase-mode','role-groom','role-bride');
@@ -243,11 +246,12 @@ function render(restoreScroll=0){
  let selected=list.find(x=>x.s.id===parts[1]&&x.m.id===parts[2]);
  if(!selected&&parts[2]&&parts[2]!=='all')selected=list.find(x=>x.m.id===parts[2]);
  if(!selected&&parts[2]!=='all'&&requestedStage)selected=list.find(x=>x.s.id===requestedStage.id);
- const ctx=r.id+':'+phase.id;
- if(filterContext!==ctx){viewFilter=new URLSearchParams(location.search).get('draft')==='1'?'all':'pending';filterContext=ctx}
+ const ctx=progressKey(r.id);
+ if(filterContext!==ctx){viewFilter=studioMode?'all':roleFilters.get(ctx)||'pending';filterContext=ctx}
+ const phaseDone=getDone(r.id),phaseTasks=allModules.flatMap(m=>Guide.fieldTasks(m,r.id));
  const tabs=groupTabs(list,r);
  const isVisible=x=>true;
- const available=tabs.filter(t=>viewFilter==='all'||!tabFinished(r,t));
+ const available=statusTabs(tabs,viewFilter,phaseDone,t=>tabTasks(r,t));
  const requestedTab=parts[2]?.startsWith('tab:')?parts[2].slice(4):null;
  let active=tabs.find(t=>t.id===requestedTab)||tabs.find(t=>selected&&t.items.some(x=>x.m.id===selected.m.id));
  if(active&&!available.includes(active))active=null;
@@ -262,15 +266,15 @@ function render(restoreScroll=0){
  const work=el('div','stream-content phase-content'),toolbar=el('div','stream-toolbar phase-toolbar'),row=el('div','stream-topline');
  const roleSwitch=a(FieldLayout.roleTitle(r)+' ↔','#home','stream-role');
  const progressLabel=el('small','stream-progress');
- const showAll=el('button','phase-toggle-all',viewFilter==='all'?'仅待拍':'全部');showAll.type='button';showAll.setAttribute('aria-pressed',String(viewFilter==='all'));
- showAll.onclick=()=>{viewFilter=viewFilter==='all'?'pending':'all';render(app.scrollTop)};
- row.append(roleSwitch,progressLabel,showAll);toolbar.append(row);
+ const statusBar=el('div','phase-status-filter'),statusButtons=new Map();statusBar.setAttribute('role','group');statusBar.setAttribute('aria-label','本阶段拍摄状态筛选');
+ for(const [mode,label] of [['all','全部'],['pending','未拍'],['done','已拍']]){const b=el('button','phase-status-option');b.type='button';b.dataset.status=mode;b.setAttribute('aria-pressed',String(viewFilter===mode));b.append(el('span','phase-status-label',label),el('span','phase-status-count'));b.onclick=()=>{if(viewFilter===mode)return;viewFilter=mode;roleFilters.set(ctx,mode);render()};statusBar.append(b);statusButtons.set(mode,b)}
+ row.append(roleSwitch,progressLabel);toolbar.append(row);
  const undoBatch=el('button','phase-undo-batch','撤销');undoBatch.type='button';
  undoBatch.onclick=()=>{const record=lastBatch;if(!record||record.key!==progressKey(r.id))return;try{const current=getDone(r.id);for(const id of record.ids)current.delete(id);for(const id of record.prior)current.add(id);localStorage.setItem(record.key,JSON.stringify([...current]));for(const st of r.stages)for(const m of st.modules)for(const task of Guide.fieldTasks(m,r.id))if(record.ids.includes(task.id))clearTaskFolds(task);lastBatch=null;history.replaceState(null,'',record.hash);render(record.scroll||0)}catch(e){alert('撤销失败：'+e.message)}};
- if(lastBatch?.key===progressKey(r.id))row.insertBefore(undoBatch,showAll);
+ if(lastBatch?.key===progressKey(r.id))row.append(undoBatch);
  const summary=el('section','phase-summary');summary.dataset.phase=phase.id;
  const titleRow=el('div','phase-title-row'),heading=el('strong','phase-title',phase.label),percentage=el('small','phase-percentage');titleRow.append(heading,percentage);if(studioMode)titleRow.append(editControl('编辑阶段',{kind:'phase',role:r.id,phase:phase.id}));summary.append(titleRow);
- const progressTrack=el('div','phase-track'),progressFill=el('div','phase-fill');progressTrack.append(progressFill);summary.append(progressTrack);toolbar.append(summary);
+ const progressTrack=el('div','phase-track'),progressFill=el('div','phase-fill');progressTrack.append(progressFill);summary.append(progressTrack);toolbar.append(summary);if(!studioMode)toolbar.append(statusBar);
  const grid=el('nav','phase-module-grid'),moduleButtons=new Map();grid.setAttribute('aria-label','拍摄环节');
  for(const t of available){
   const b=a('',phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(t.id),'phase-module'+(active?.id===t.id?' active':''));
@@ -290,20 +294,20 @@ function render(restoreScroll=0){
    const all=tabTasks(r,active),required=all.filter(x=>x.priority==='必拍'),eligible=required.length?required:all,wasComplete=tabFinished(r,active),targets=eligible.filter(x=>wasComplete||!taskDone(getDone(r.id),x));if(!targets.length)return;
    try{const key=progressKey(r.id),done=getDone(r.id),ids=new Set(targets.flatMap(t=>[...(t.memberIds||[t.id]),t.id,...(t.previousShotId?[t.previousShotId]:[])])),prior=[...ids].filter(id=>done.has(id));for(const id of ids)done.delete(id);if(!wasComplete)for(const t of targets)done.add(t.id);localStorage.setItem(key,JSON.stringify([...done]));for(const t of targets)clearTaskFolds(t);
     lastBatch={key,ids:[...ids],prior,hash:location.hash,scroll:app.scrollTop};
-    if(!wasComplete&&viewFilter!=='all'){const i=tabs.indexOf(active),following=tabs.slice(i+1).find(t=>!tabFinished(r,t))||tabs.slice(0,i).find(t=>!tabFinished(r,t));history.replaceState(null,'',following?phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(following.id):phaseHash(r,phase.id))}
+    if(viewFilter==='pending'&&!tabTasks(r,active).some(x=>statusMatches('pending',getDone(r.id),x))){const i=tabs.indexOf(active),next=statusTabs([...tabs.slice(i+1),...tabs.slice(0,i)],'pending',getDone(r.id),t=>tabTasks(r,t))[0];history.replaceState(null,'',next?phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(next.id):phaseHash(r,phase.id))}
     render()
    }catch(e){alert('拍摄进度未能保存：'+e.message)}
-  };if(!studioMode)activeBar.append(batchButton);toolbar.append(activeBar)
+  };if(!studioMode&&viewFilter!=='done')activeBar.append(batchButton);toolbar.append(activeBar)
  }
  work.append(toolbar);
  const layout=el('div','phase-layout'),sidebar=el('nav','phase-navigation');sidebar.setAttribute('aria-label','拍摄阶段');sidebar.id='phase-fixed-nav';
  const navButtons=new Map();
  for(const p of phases){const b=a('',phaseHash(r,p.id),'phase-tab'+(p.id===phase.id?' active':''));b.dataset.phase=p.id;if(p.id===phase.id)b.setAttribute('aria-current','page');b.append(phaseIcon(p.icon),el('span','phase-tab-label',p.label),el('small','phase-tab-count'));sidebar.append(b);navButtons.set(p.id,b)}
  const main=el('div','phase-main');layout.append(main);work.append(layout);
- if(!active)main.append(el('p','phase-empty','本阶段待拍环节已完成。点击“全部”可查看或修改。'));
+ if(!active)main.append(el('p','phase-empty',viewFilter==='done'?'本阶段暂无已拍任务。':viewFilter==='pending'?'本阶段所有拍摄任务已完成。':'本阶段暂无拍摄任务。'));
  const entries=[],stageList=el('div','stream-list'),indexLinks=new Map(),sectionNodes=new Map();
  const shown=activeItems;
- const matches=x=>viewFilter==='all'||(!x.pending&&!taskDone(getDone(r.id),x));
+ const matches=x=>statusMatches(viewFilter,phaseDone,x);
  const grouped=shown.length>1;
  function jumpTo(node){if(!node?.isConnected)return;const offset=toolbar.getBoundingClientRect().bottom;app.scrollTop+=node.getBoundingClientRect().top-offset-6;}
  function addIndex(id,label,node){const b=el('button','phase-shot-link',label);b.type='button';b.dataset.target=id;b.onclick=()=>jumpTo(node);shotIndex.append(b);indexLinks.set(id,b);return b}
@@ -319,7 +323,7 @@ function render(restoreScroll=0){
     const card=el('article','shot-card stream-card'+(x.pending?' pending-card':''));card.dataset.shotId=x.id;
     const paths=Guide.photoPaths(x);if(paths.length===1)card.classList.add('single-task-card',cards.children.length%2?'tone-b':'tone-a');const head=el('div','stream-task-head'),title=el('div','stream-task-title'),priority=el('span','priority '+(x.priority==='必拍'?'required':''),x.priority);
     title.append(priority,el('h2','',x.title));head.append(title);
-    const content=el('div','stream-task-content');const camera=Guide.cleanFieldText(x.camera),note=Guide.cleanFieldText(x.note);let gallery=null,markTask=null;if(camera)content.append(el('p','camera',camera));if(note)content.append(el('p','shot-note',note));if(paths.length){gallery=shotGallery(x,paths,true,allFolded=>{if(markTask&&allFolded!==entry.done)markTask(allFolded,true)});content.append(gallery)}else {content.append(el('p','stream-no-photo','无参考图'));const v=Review.taskGuidance(data,x);if(v.speech)content.append(speechBlock(v.speech,Review.cueLabel(v.timing)))}
+    const content=el('div','stream-task-content');const camera=Guide.cleanFieldText(x.camera),note=Guide.cleanFieldText(x.note);let gallery=null,markTask=null;if(camera)content.append(el('p','camera',camera));if(note)content.append(el('p','shot-note',note));if(paths.length){gallery=shotGallery(x,paths,true,allFolded=>{if(viewFilter!=='done'&&markTask&&allFolded!==entry.done)markTask(allFolded,true)});content.append(gallery)}else {content.append(el('p','stream-no-photo','无参考图'));const v=Review.taskGuidance(data,x);if(v.speech)content.append(speechBlock(v.speech,Review.cueLabel(v.timing)))}
     if(studioMode)head.append(editButton('编辑',()=>editTask(card,content,x,m,r,phase),'task-inline-edit'));const entry={x,m,s,card,done:false,expanded:false,head,content};entries.push(entry);
     const taskKey=foldKey(x),indicator=el('span','fold-indicator','⌃');indicator.setAttribute('aria-hidden','true');title.append(indicator);
     title.setAttribute('role','button');title.tabIndex=0;title.setAttribute('aria-label',x.title+'，展开或收起');
@@ -327,7 +331,7 @@ function render(restoreScroll=0){
     const toggleTask=()=>{if(foldedTasks.has(taskKey)){applyTaskFold(false);return}if(gallery?.foldControls.length===1&&!x.pending){gallery.toggleOnly();return}applyTaskFold(true)};
     card.addEventListener('click',e=>{if(card.classList.contains('inline-editing')||e.target.closest('button,input,a,select,textarea,[data-review-group][role="button"]')||window.getSelection()?.toString())return;toggleTask()});
     title.addEventListener('keydown',e=>{if(e.target===title&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleTask()}});
-    applyTaskFold(foldedTasks.has(taskKey));
+    applyTaskFold(viewFilter!=='done'&&foldedTasks.has(taskKey));
     if(!grouped){const indexButton=addIndex(x.id,x.title.trim(),card);indexButton.onclick=()=>{applyTaskFold(false);jumpTo(card)}}
     if(!x.pending){
      const action=el('button','stream-done compact-task-done');action.type='button';
@@ -338,17 +342,17 @@ function render(restoreScroll=0){
       const key=progressKey(r.id),ids=[...new Set([...(x.memberIds||[x.id]),x.id,...(x.previousShotId?[x.previousShotId]:[])])],before=getDone(r.id),prior=ids.filter(id=>before.has(id));
       if(!setDone(r.id,x,on)){input.checked=entry.done;return}
       lastBatch={key,ids,prior,hash:location.hash,scroll:app.scrollTop};entry.done=on;if(!fromFold||on)clearTaskFolds(x);if(!fromFold){applyTaskFold(false);gallery?.setAllFolded(on)}state();
-      if(viewFilter!=='all'&&active&&tabFinished(r,active)){
-       const i=tabs.indexOf(active),following=tabs.slice(i+1).find(t=>!tabFinished(r,t))||tabs.slice(0,i).find(t=>!tabFinished(r,t));
+      if(viewFilter==='pending'&&active&&!tabTasks(r,active).some(t=>statusMatches('pending',getDone(r.id),t))){
+       const i=tabs.indexOf(active),following=statusTabs([...tabs.slice(i+1),...tabs.slice(0,i)],'pending',getDone(r.id),t=>tabTasks(r,t))[0];
        history.replaceState(null,'',following?phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(following.id):phaseHash(r,phase.id));render()
-      }else{
-       if(viewFilter!=='all'&&on){
+      }else if(viewFilter==='done'&&!on){render(app.scrollTop)}else{
+       if(viewFilter==='pending'&&on){
         const next=entries.slice(entries.indexOf(entry)+1).find(e=>e.card.isConnected&&!e.done);
         const nextTop=next?.card.getBoundingClientRect().top,oldTop=card.getBoundingClientRect().top,barBottom=toolbar.getBoundingClientRect().bottom;
         card.remove();if(!grouped){indexLinks.get(x.id)?.remove();indexLinks.delete(x.id)}if(!cards.querySelector('.stream-card')){section.remove();indexLinks.get(m.id)?.remove();indexLinks.delete(m.id)}
         if(next?.card.isConnected&&nextTop>barBottom&&oldTop<barBottom){const top=next.card.getBoundingClientRect().top;if(top<barBottom)app.scrollTop+=top-barBottom-5}
        }
-       if(!undoBatch.isConnected)row.insertBefore(undoBatch,showAll);
+       if(!undoBatch.isConnected)row.append(undoBatch);
        updateProgress()
       }
      }
@@ -360,17 +364,18 @@ function render(restoreScroll=0){
   scene.append(cards);section.append(scene);stageList.append(section)
  }
  const completion=el('p','stream-completion');
- completion.textContent=entries.length?'':(viewFilter==='required'?'本范围必拍任务已全部完成':viewFilter==='pending'?'本阶段待拍环节已完成':viewFilter==='done'?'本范围暂无已拍任务':'本范围暂无拍摄任务');
+ completion.textContent=entries.length||!active?'':(viewFilter==='pending'?'本环节无未拍任务':viewFilter==='done'?'本环节暂无已拍任务':'本环节暂无拍摄任务');
  main.append(stageList,completion);app.append(work);document.body.append(sidebar);
  function updateProgress(){
   const total=progress(r),p=scope(r,allModules),pct=p.total?Math.round(p.count/p.total*100):0;
   progressLabel.textContent='全天必拍剩 '+total.requiredRemaining;
+  const counts=statusCounts(phaseTasks,getDone(r.id));for(const [mode,b] of statusButtons){b.querySelector('.phase-status-count').textContent=counts[mode];b.setAttribute('aria-label',({all:'全部',pending:'未拍',done:'已拍'})[mode]+' '+counts[mode]+' 项，本阶段');}
   percentage.textContent='必拍 '+(p.required-p.missing)+'/'+p.required;progressFill.style.width=(p.required?Math.round((p.required-p.missing)/p.required*100):pct)+'%';
   for(const [key,b] of navButtons){const phaseList=groupTabs(phaseEntries(r,key),r),n=phaseList.filter(t=>tabFinished(r,t)).length;b.querySelector('.phase-tab-count').textContent=n+'/'+phaseList.length;b.classList.toggle('complete',phaseList.length>0&&n===phaseList.length)}
   for(const t of tabs){const b=moduleButtons.get(t.id);if(!b)continue;const v=scope(r,t.items.map(x=>x.m)),done=tabFinished(r,t);b.classList.toggle('complete',done);b.querySelector('.phase-module-progress').textContent=done?'✓':v.required?(v.required-v.missing)+'/'+v.required:v.count+'/'+v.total;}
   for(const [id,b] of indexLinks){const entry=entries.find(e=>e.x.id===id);const module=shown.find(({m})=>m.id===id);b.classList.toggle('complete',entry?entry.done:module?moduleFinished(r,module.m):false)}
   if(active&&batchButton){const tasks=tabTasks(r,active),must=tasks.filter(t=>t.priority==='必拍'),target=must.length?must:tasks,done=getDone(r.id),n=target.filter(t=>taskDone(done,t)).length;
-   const complete=target.length>0&&n===target.length;batchButton.disabled=studioMode||target.length===0;batchButton.textContent=complete?'✓ 已完成':'本环节拍完';batchButton.classList.toggle('complete',complete);batchButton.setAttribute('aria-pressed',String(complete));batchButton.setAttribute('aria-label',active.title+(complete?'取消完成':must.length?'必拍拍完':'拍完'))
+   const complete=target.length>0&&n===target.length;batchButton.disabled=studioMode||target.length===0;batchButton.textContent=complete?(must.length?'✓ 必拍完成':'✓ 已完成'):must.length?'必拍拍完':'本环节拍完';batchButton.classList.toggle('complete',complete);batchButton.setAttribute('aria-pressed',String(complete));batchButton.setAttribute('aria-label',active.title+(complete?'取消完成':must.length?'必拍拍完':'拍完'))
   }
  }
  updateProgress();
