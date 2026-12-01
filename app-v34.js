@@ -25,8 +25,8 @@ function shotGallery(shot,paths=Guide.photoPaths(shot)){
    button.append(picture(f.path,'shot-photo',g.title+' · '+num(i)));
    if(f.label)button.append(el('span','review-frame-label',f.label));
    button.onclick=()=>openPhoto(groupPaths,i,groupNotes);
-   const figure=el('figure','shot-figure');figure.append(button);
-   const detail=el('div','review-frame-guidance');detail.dataset.reviewPath=f.path;
+   const figure=el('figure','shot-figure');figure.dataset.reviewPath=f.path;figure.append(button);
+   const detail=el('div','review-frame-guidance');
    const technique=common.technique?'':clean(f.technique),direction=common.direction?'':clean(f.direction);if(technique)detail.append(el('p','review-frame-technique',technique));
    if(direction)detail.append(el('p','review-frame-direction',direction));
    if(detail.children.length)figure.append(detail);
