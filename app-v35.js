@@ -135,7 +135,7 @@ function fieldSceneStatus(r,m){const p=scope(r,[m]);return p.count+'/'+p.total+'
 const LAST_ROLE='enwan-field-last-role-v31';
 let initialRender=true,renderedRole='',stopStreamTracking=()=>{};
 function sceneHeading(s,m){const head=el('h3','stream-scene-heading',m.title);head.dataset.sceneId=m.id;return head}
-function scrollTask(node,behavior='instant'){if(node){if(behavior==='instant')node.scrollIntoView({block:'start',behavior:'instant'});else requestAnimationFrame(()=>node.scrollIntoView({block:'start',behavior}))}}
+function scrollTask(node,behavior='instant'){if(!node)return;const move=()=>{const toolbar=document.querySelector('.stream-toolbar'),offset=toolbar?toolbar.getBoundingClientRect().height+8:105;const top=Math.max(0,window.scrollY+node.getBoundingClientRect().top-offset);window.scrollTo({top,behavior:'instant'})};if(behavior==='instant')move();else requestAnimationFrame(()=>requestAnimationFrame(move))}
 function render(){
  const oldY=scrollY;stopStreamTracking();app.replaceChildren();document.body.classList.remove('field-scene-mode','field-route-mode','stream-mode');
  let parts;try{parts=location.hash.slice(1).split('/').map(decodeURIComponent)}catch{parts=[]}
