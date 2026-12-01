@@ -1,5 +1,5 @@
 {
-  "version": "V50-preview",
+  "version": "V50-production",
   "source_commit": "d5ea5d461d8fab5ce583c3288375a050b4e6ccae",
   "entries": {
     "frontend": "index.html",
