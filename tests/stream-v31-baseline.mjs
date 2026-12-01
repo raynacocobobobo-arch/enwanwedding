@@ -57,6 +57,11 @@ try{
  await p.reload();await p.locator('.phase-summary').waitFor();assert.equal(await p.locator('.phase-module[data-tab="'+moduleId+'"]').count(),0);
  await toggle.click();await p.locator('.phase-module[data-tab="'+moduleId+'"]').click();await p.waitForFunction(id=>document.querySelector('.phase-module.active')?.dataset.tab===id,moduleId);
  await scene.waitFor();for(const id of optionalIds)assert.equal(await p.locator('[data-shot-id="'+id+'"] .task-check').isChecked(),false);
+ assert.equal(await p.locator('.phase-batch-done').getAttribute('aria-pressed'),'true');assert.equal(await p.locator('.phase-batch-done').isEnabled(),true);
+ await p.locator('.phase-batch-done').click();assert.equal(await p.locator('.phase-batch-done').getAttribute('aria-pressed'),'false');assert.equal(await scene.locator('.stream-card.is-done').count(),0);
+ await p.locator('.phase-batch-done').click();assert.equal(await p.locator('.phase-batch-done').getAttribute('aria-pressed'),'true');
+ for(const id of optionalIds)assert.equal(await p.locator('[data-shot-id="'+id+'"] .task-check').isChecked(),false);
+
  const doneCard=scene.locator('.stream-card.is-done').first();assert.equal(await doneCard.locator('button.photo-button').count(),0);assert.equal(await p.locator('#lightbox').count(),0);assert.equal(await doneCard.locator('.static-reference').first().evaluate(n=>getComputedStyle(n).pointerEvents),'none');
  await doneCard.locator('.stream-done').click();await toggle.click();assert.ok(await scene.count());
  await p.locator('.phase-tab[data-phase="ceremony"]').click();await p.locator('.phase-summary[data-phase="ceremony"]').waitFor();
