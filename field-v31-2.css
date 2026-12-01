@@ -151,3 +151,26 @@ body{background:#f2f3ef;color:#202620}
 .stream-mode .shot-card .review-group .photo-button{aspect-ratio:4/3}
 .stream-mode .shot-card .review-group .shot-photo,.stream-mode .shot-card .review-group .shot-gallery.multi .shot-photo{height:100%;min-height:0;max-height:none;object-fit:contain}
 @media(max-width:370px){.stream-menus select{font-size:14px}}
+
+/* Mobile continuous-shot groups: compare two adjacent frames at a glance. */
+@media(max-width:699px){
+ .shot-card .review-group .shot-gallery.multi{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;align-items:start;
+ }
+ .shot-card .review-group .shot-gallery.multi .shot-figure{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:0;margin:0;border:0;width:100%;height:auto;align-self:start;
+ }
+ .shot-card .review-group .shot-gallery.multi .photo-button{
+  aspect-ratio:16/9;position:relative;width:100%;min-height:0;
+ }
+ .shot-card .review-group .shot-gallery.multi .shot-photo{
+  height:100%;width:100%;min-height:0;max-height:none;object-fit:contain;
+ }
+ .shot-card .review-group .shot-gallery.multi .review-frame-guidance{
+  grid-column:1;padding:0 2px;gap:4px;
+ }
+ .shot-card .review-group .shot-gallery.multi .review-frame-guidance p{font-size:12px;line-height:1.5}
+ .shot-card .review-group .shot-gallery.multi .image-note{
+  grid-column:1;padding:0 2px;font-size:12px;line-height:1.5;
+ }
+}
