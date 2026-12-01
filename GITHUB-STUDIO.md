@@ -1,4 +1,3 @@
-# V34.2 GitHub 网页编辑（免费 Render 方案）
-仅在 feature/github-login 分支运行授权后台，不改 GitHub Pages 正式站代码。Render 免费实例，自动 HTTPS；无须付费磁盘或数据库。会话凭据由服务端 AES-256-GCM 加密后存于 Secure、HttpOnly、SameSite=Lax cookie，密钥从 GitHub App Client Secret 派生，休眠重启后仍可恢复。仅允许指定账号，自动刷新 GitHub 用户授权；超过授权有效期、清理 cookie、撤销授权或刷新失败时须重新登录。退出清除本机 cookie；如需撤销全部授权请在 GitHub 设置中撤销应用。刷新冲突由短时内存缓存处理；极少数重启期间的并发刷新可能要求重新登录。
-部署先启动未配置模式，健康接口 /healthz 返回 githubConfigured:false；所有授权和仓库写入接口关闭。创建私有 GitHub App，Homepage URL 为 Render HTTPS 域名，Callback URL 为域名/auth/callback，关闭 Webhook，启用 Expire user authorization tokens，Contents: Read and write，Metadata: Read。仅安装在 enwanwedding 仓库。Render 环境变量 GITHUB_CLIENT_ID、GITHUB_CLIENT_SECRET、ENWAN_LOGIN=raynacocobobobo-arch。Client Secret 仅直接输入 Render 环境变量，绝不发聊天或写仓库。服务自动使用 RENDER_EXTERNAL_URL。无需其他服务。
-当前未验证真实 OAuth 或写入，必须在完成 GitHub App 配置后验收。保存只提交 guide.json 和新增引用图片，已删除的图片不再被正式数据引用但不物理删除历史文件。正式站 CI 需兼容用户增删任务，见后续发布校验改动。
+# V34.3 网页 GitHub 授权
+Render 免费服务已关联原仓库。打开 /auth/setup，使用现有 GitHub 账号在 GitHub 官方页面确认创建预配置的私有 App，安装时仅选择 enwanwedding，然后确认登录。没有手填令牌或客户端密钥步骤。
+服务使用 ENWAN_SETUP_KEY 加密 Secure HttpOnly SameSite=Lax Cookie，App 配置和用户会话分开存储，不持久化任何明文凭据，不保存 manifest 返回的私钥。仅允许 raynacocobobobo-arch 登录，OAuth 使用 PKCE/state，安装范围必须为指定单仓库，所有写入限制 guide.json 和新增 assets 图片。免费实例休眠后 cookie 仍有效；仅当前浏览器保持授权，换设备、清理 cookie 或授权撤销时需重新配置/登录。若以后需要跨浏览器共享应用配置，可改用 Render 环境变量 GITHUB_CLIENT_ID、GITHUB_CLIENT_SECRET（仅服务端存放）。初始真实授权必须由账号所有者在 GitHub 官方页面确认，尚未进行真实授权验收。
