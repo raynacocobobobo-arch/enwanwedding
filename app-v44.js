@@ -145,7 +145,7 @@ function scrollTask(node,behavior='instant'){if(!node)return;const move=()=>{con
 // Four independent stage pages, with progress built into each page.
 // Keep canonical stage/module hashes and the V42 progress storage keys.
 const PHASES=[{id:'prepare',label:'准备',icon:'camera'},{id:'meet',label:'接亲',icon:'heart'},{id:'return',label:'返程',icon:'car'},{id:'ceremony',label:'典礼',icon:'rings'}];
-const BRIDE_PHASES=[{id:'opening',label:'空镜',icon:'camera'},{id:'robe',label:'晨袍',icon:'robe'},{id:'xiuhe',label:'秀禾',icon:'dress'},{id:'maids',label:'伴娘',icon:'people'},{id:'parents',label:'父母',icon:'family'},...PHASES.slice(1)];
+const BRIDE_PHASES=[{id:'opening',label:'空镜',icon:'camera'},{id:'robe',label:'晨袍',icon:'robe'},{id:'xiuhe',label:'秀禾',icon:'dress'},{id:'relatives',label:'亲属',icon:'family'},...PHASES.slice(1)];
 function phasesFor(r){return r.id==='bride'?BRIDE_PHASES:PHASES}
 const RETURN_MODULES=new Set(['groom-meet-7','1fdf2528-8284-4a20-a8e0-58ff6b1ed201']);
 const ICONS={camera:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',heart:'<path d="M20.8 8.5c0 4.1-8.8 10.2-8.8 10.2S3.2 12.6 3.2 8.5a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/>',car:'<path d="m4 11 2-6h12l2 6M3 11h18v7H3zM6 18v3M18 18v3M6 14h2m8 0h2"/>',rings:'<circle cx="9" cy="14" r="6"/><circle cx="15" cy="10" r="6"/>'};
@@ -160,9 +160,8 @@ function phaseOf(r,s,m){
   if(/空镜/.test(t)||s.id==='bride-morning'||s.id==='shared-morning')return 'opening';
   if(/秀禾/.test(t))return 'xiuhe';
   if(/晨袍|化妆/.test(t))return 'robe';
-  if(/父母|亲友|情感/.test(t))return 'parents';
-  if(/伴娘/.test(t))return 'maids';
-  return s.id==='bride-family'?'parents':'robe';
+  if(/父母|亲友|情感|伴娘/.test(t))return 'relatives';
+  return s.id==='bride-family'?'relatives':'robe';
  }
  return 'prepare';
 }
@@ -207,6 +206,7 @@ function render(restoreScroll=0){
  document.body.classList.add('stream-mode','phase-mode','role-'+r.id);
  const requestedStage=r.stages.find(s=>s.id===parts[1]),requestedModule=requestedStage?.modules.find(m=>m.id===parts[2]);
  const phases=phasesFor(r);
+ if(r.id==='bride'&&['maids','parents'].includes(parts[1]))parts[1]='relatives';
  let phase=phases.find(p=>p.id===parts[1]);
  // Migrate legacy bride prepare links (including tab ids) without changing task IDs.
  if(!phase&&r.id==='bride'&&parts[1]==='prepare'){
