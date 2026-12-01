@@ -593,3 +593,6 @@ body:not(.phase-mode) .site-shell>.page-title h1{font-size:clamp(25px,4vw,34px);
 .role-bride .field-speech{background:#f9edf1;border-left:2px solid #d2a5b4;color:#633b4a}.role-bride .field-speech-label{color:#87586a}
 .role-groom .field-speech{background:#edf3fa;border-left:2px solid #a3bdd7;color:#345678}.role-groom .field-speech-label{color:#52769b}
 .stream-task-content>.field-speech{margin:8px}
+
+/* V57: explicit target state before actionable direction. */
+.field-state-target,.phase-mode .shot-card .review-group .unified-guidance .field-state-target{font-size:11px;line-height:1.5;font-weight:600;margin:0 0 6px;padding:0 0 5px;border-bottom:1px solid currentColor;opacity:.82}
