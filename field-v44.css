@@ -421,7 +421,7 @@ body.phase-mode>#phase-fixed-nav{position:relative!important;flex:0 0 auto;left:
 /* V44: role choice illustrations and always-visible wedding settings. */
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .home-grid .role-card{min-width:0;overflow:hidden;border:1px solid #d8ddd3}
-.home-grid .field-entry{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;min-height:0;border-radius:11px;overflow:hidden;background:#dce7d8;color:#34463b}
+.home-grid .field-entry{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;min-height:0;border-radius:11px;overflow:hidden;background:#dce8f5;color:#345678}
 .home-grid .field-entry.bride{background:#f4dee2;color:#75424d}
 .role-illustration{width:100%;aspect-ratio:1/1;background-size:contain;background-position:center bottom;background-repeat:no-repeat;background-color:transparent}
 .field-entry.groom .role-illustration{background-image:url('assets/role-groom-v45.svg')}
@@ -471,3 +471,38 @@ body.role-bride{--accent:#925767;--line:#e7d5da;--ink:#4e3540;background:#faf2f4
 .role-bride .field-requirements summary{color:#8b5769}
 .role-bride .shot-card .review-group .photo-button{background:#f0e3e7}
 .role-bride [role="button"]:focus-visible,.role-bride button:focus-visible,.role-bride a:focus-visible{outline-color:#a86d82}
+
+/* V46 groom blue theme */
+body.role-groom{--accent:#456e95;--line:#d6e2ef;--ink:#304761;background:#f1f6fc;color:#304761}
+.role-groom .phase-toolbar{background:#f1f6fcf7;border-bottom-color:#d5e2ef}
+.role-groom .stream-role,.role-groom .phase-title,.role-groom .phase-active-name{color:#345678}
+.role-groom .stream-progress,.role-groom .phase-percentage,.role-groom .phase-module-progress,.role-groom .phase-empty,.role-groom .stream-completion{color:#54799e}
+.role-groom .phase-track{background:#dce7f2}.role-groom .phase-fill{background:#7b9fc3}
+.role-groom .phase-module{color:#456b91;border-color:#cadced;background:#f8fbff}
+.role-groom .phase-module.active,.role-groom .phase-toggle-all[aria-pressed="true"]{color:#345779;background:#d6e5f5;border-color:#8daecc}
+.role-groom .phase-module.complete{color:#456b91;background:#e3edf7;border-color:#b0c8de}
+.role-groom .phase-toggle-all{color:#456b91;border-color:#b6cbdf}
+.role-groom .phase-undo-batch,.role-groom .phase-shot-link{color:#466e95}
+.role-groom .phase-shot-link::after,.role-groom .fold-indicator{color:#819fbd}
+.role-groom .phase-shot-link.complete{color:#8499b0}
+.role-groom .phase-active-bar{border-top-color:#d4e2f0}
+.role-groom .phase-batch-done{background:#527da6;border-color:#527da6;color:white}
+.role-groom .phase-batch-done.complete,.role-groom .phase-batch-done:disabled{background:#d7e6f6;border-color:#a5c0da;color:#416991}
+.role-groom .shot-card,.role-groom .review-group{border-color:#d6e1ec}
+.role-groom .shot-card .review-group.tone-a,.role-groom .stream-card.single-task-card.tone-a{background:#e5eff9;border-color:#cbdef0}
+.role-groom .shot-card .review-group.tone-b,.role-groom .stream-card.single-task-card.tone-b{background:#fff;border-color:#d6e1ec}
+.role-groom .stream-card.is-done,.role-groom .stream-card.single-task-card.is-done,.role-groom .review-group.is-folded{background:#d8e7f6;border-color:#a4c0da}
+.role-groom .stream-card.is-done .stream-task-title h2,.role-groom .review-group.is-folded .review-title-copy,.role-groom .review-group.is-folded .fold-indicator{color:#416991}
+.role-groom .compact-task-done,.role-groom .stream-card.single-task-card .compact-task-done{background:#f7fbff;border-color:#b1c9e0;color:#49759f}
+.role-groom .compact-task-done[aria-pressed="true"]{background:#d4e4f5;border-color:#8fafd0;color:#3d648b}
+.role-groom .phase-navigation{background:#f3f8fe;border-top-color:#cbddef}
+.role-groom .phase-tab{color:#54789c}.role-groom .phase-tab.active{background:#d5e5f5;color:#3f6790}.role-groom .phase-tab.complete .phase-tab-count{color:#557da4}
+.role-groom .scene-tip,.role-groom .field-requirements{background:#e8f0fa;border-color:#c9dbec}
+.role-groom .field-requirements summary{color:#456b91}
+.role-groom .shot-card .review-group .photo-button{background:#e2ebf5}
+.role-groom [role="button"]:focus-visible,.role-groom button:focus-visible,.role-groom a:focus-visible{outline-color:#6088b1}
+.home-grid .role-card:has(.field-entry.groom){border-color:#cbdcec}
+.home-grid .role-card:has(.field-entry.bride){border-color:#e7d5da}
+body.role-groom{--field-accent:#345678;--field-muted:#587895}
+.role-groom .site-top{background:#f1f6fcf7;border-color:#d6e2ef}
+.role-groom .brand,.role-groom .reader-top-actions .quiet{color:#345678}
