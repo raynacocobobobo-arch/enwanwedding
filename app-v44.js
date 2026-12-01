@@ -145,16 +145,28 @@ function scrollTask(node,behavior='instant'){if(!node)return;const move=()=>{con
 // Four independent stage pages, with progress built into each page.
 // Keep canonical stage/module hashes and the V42 progress storage keys.
 const PHASES=[{id:'prepare',label:'准备',icon:'camera'},{id:'meet',label:'接亲',icon:'heart'},{id:'return',label:'返程',icon:'car'},{id:'ceremony',label:'典礼',icon:'rings'}];
+const BRIDE_PHASES=[{id:'opening',label:'空镜',icon:'camera'},{id:'robe',label:'晨袍',icon:'robe'},{id:'xiuhe',label:'秀禾',icon:'dress'},{id:'maids',label:'伴娘',icon:'people'},{id:'parents',label:'父母',icon:'family'},...PHASES.slice(1)];
+function phasesFor(r){return r.id==='bride'?BRIDE_PHASES:PHASES}
 const RETURN_MODULES=new Set(['groom-meet-7','1fdf2528-8284-4a20-a8e0-58ff6b1ed201']);
 const ICONS={camera:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',heart:'<path d="M20.8 8.5c0 4.1-8.8 10.2-8.8 10.2S3.2 12.6 3.2 8.5a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/>',car:'<path d="m4 11 2-6h12l2 6M3 11h18v7H3zM6 18v3M18 18v3M6 14h2m8 0h2"/>',rings:'<circle cx="9" cy="14" r="6"/><circle cx="15" cy="10" r="6"/>'};
+Object.assign(ICONS,{robe:'<path d="m9 3-5 3-2 6 4 2 2-5-1 12h10l-1-12 2 5 4-2-2-6-5-3-3 7z"/><path d="m9 13 6 2"/>',dress:'<path d="m9 3-5 4 3 4 2-2v4l-3 8h12l-3-8V9l2 2 3-4-5-4-3 4z"/><path d="M9 13h6"/>',people:'<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M14 12a6 6 0 0 1 8 6v3"/>',family:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="13" r="2.5"/><path d="M1 19v-3a5 5 0 0 1 8-4M23 19v-3a5 5 0 0 0-8-4M7 22v-2a5 5 0 0 1 10 0v2"/>'});
 function phaseIcon(key){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','23');svg.setAttribute('height','23');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('stroke-linecap','round');svg.setAttribute('aria-hidden','true');svg.innerHTML=ICONS[key];return svg}
-function phaseOf(s,m){
+function phaseOf(r,s,m){
  if(s.id==='groom-hotel'||/酒店|典礼/.test(s.title))return 'ceremony';
  if(s.id==='groom-return'||(s.id==='groom-meet'&&RETURN_MODULES.has(m?.id)))return 'return';
  if(s.id==='groom-meet')return 'meet';
+ if(r.id==='bride'){
+  const t=m?.title||'';
+  if(/空镜/.test(t)||s.id==='bride-morning'||s.id==='shared-morning')return 'opening';
+  if(/秀禾/.test(t))return 'xiuhe';
+  if(/晨袍|化妆/.test(t))return 'robe';
+  if(/父母|亲友|情感/.test(t))return 'parents';
+  if(/伴娘/.test(t))return 'maids';
+  return s.id==='bride-family'?'parents':'robe';
+ }
  return 'prepare';
 }
-function phaseEntries(r,id){return r.stages.flatMap(s=>s.modules.map(m=>({s,m}))).filter(({s,m})=>phaseOf(s,m)===id)}
+function phaseEntries(r,id){return r.stages.flatMap(s=>s.modules.map(m=>({s,m}))).filter(({s,m})=>phaseOf(r,s,m)===id)}
 function phaseHash(r,id){return link(r,{id})}
 function phaseScope(r,list){return scope(r,list.map(x=>x.m))}
 function moduleFinished(r,m){const p=scope(r,[m]);return p.total>0&&(p.required?p.missing===0:p.count===p.total)}
@@ -194,10 +206,17 @@ function render(restoreScroll=0){
  initialRender=false;renderedRole=r.id;try{localStorage.setItem(LAST_ROLE,r.id)}catch{}
  document.body.classList.add('stream-mode','phase-mode','role-'+r.id);
  const requestedStage=r.stages.find(s=>s.id===parts[1]),requestedModule=requestedStage?.modules.find(m=>m.id===parts[2]);
- let phase=PHASES.find(p=>p.id===parts[1]);
- if(!phase&&requestedStage)phase=PHASES.find(p=>p.id===phaseOf(requestedStage,requestedModule));
- if(!phase&&parts.length===1){try{const last=JSON.parse(localStorage.getItem(resumeKey(r))||'null'),s=r.stages.find(s=>s.id===last?.[0]),m=s?.modules.find(m=>m.id===last?.[1]);if(m){phase=PHASES.find(p=>p.id===phaseOf(s,m));parts=[r.id,s.id,m.id]}}catch{}}
- phase=phase||PHASES[0];
+ const phases=phasesFor(r);
+ let phase=phases.find(p=>p.id===parts[1]);
+ // Migrate legacy bride prepare links (including tab ids) without changing task IDs.
+ if(!phase&&r.id==='bride'&&parts[1]==='prepare'){
+  const oldTab=parts[2]?.startsWith('tab:')?parts[2].slice(4):null;
+  const oldItem=r.stages.flatMap(s=>s.modules.map(m=>({s,m}))).find(({s,m})=>oldTab?tabGroup(s,m)[0]===oldTab:m.id===parts[2]);
+  if(oldItem)phase=phases.find(p=>p.id===phaseOf(r,oldItem.s,oldItem.m));
+ }
+ if(!phase&&requestedStage)phase=phases.find(p=>p.id===phaseOf(r,requestedStage,requestedModule));
+ if(!phase&&parts.length===1){try{const last=JSON.parse(localStorage.getItem(resumeKey(r))||'null'),s=r.stages.find(s=>s.id===last?.[0]),m=s?.modules.find(m=>m.id===last?.[1]);if(m){phase=phases.find(p=>p.id===phaseOf(r,s,m));parts=[r.id,s.id,m.id]}}catch{}}
+ phase=phase||phases[0];
  const list=phaseEntries(r,phase.id),allModules=list.map(x=>x.m);
  let selected=list.find(x=>x.s.id===parts[1]&&x.m.id===parts[2]);
  if(!selected&&parts[2]&&parts[2]!=='all')selected=list.find(x=>x.m.id===parts[2]);
@@ -255,7 +274,7 @@ function render(restoreScroll=0){
  work.append(toolbar);
  const layout=el('div','phase-layout'),sidebar=el('nav','phase-navigation');sidebar.setAttribute('aria-label','拍摄阶段');sidebar.id='phase-fixed-nav';
  const navButtons=new Map();
- for(const p of PHASES){const b=a('',phaseHash(r,p.id),'phase-tab'+(p.id===phase.id?' active':''));b.dataset.phase=p.id;if(p.id===phase.id)b.setAttribute('aria-current','page');b.append(phaseIcon(p.icon),el('span','phase-tab-label',p.label),el('small','phase-tab-count'));sidebar.append(b);navButtons.set(p.id,b)}
+ for(const p of phases){const b=a('',phaseHash(r,p.id),'phase-tab'+(p.id===phase.id?' active':''));b.dataset.phase=p.id;if(p.id===phase.id)b.setAttribute('aria-current','page');b.append(phaseIcon(p.icon),el('span','phase-tab-label',p.label),el('small','phase-tab-count'));sidebar.append(b);navButtons.set(p.id,b)}
  const main=el('div','phase-main');layout.append(main);work.append(layout);
  if(!active)main.append(el('p','phase-empty','本阶段待拍环节已完成。点击“全部”可查看或修改。'));
  const entries=[],stageList=el('div','stream-list'),indexLinks=new Map(),sectionNodes=new Map();

@@ -506,3 +506,11 @@ body.role-groom{--accent:#456e95;--line:#d6e2ef;--ink:#304761;background:#f1f6fc
 body.role-groom{--field-accent:#345678;--field-muted:#587895}
 .role-groom .site-top{background:#f1f6fcf7;border-color:#d6e2ef}
 .role-groom .brand,.role-groom .reader-top-actions .quiet{color:#345678}
+
+/* V48: eight independent bride stages in the bottom dock. */
+body.role-bride.phase-mode>#phase-fixed-nav{grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;padding-left:2px;padding-right:2px}
+.role-bride.phase-mode .phase-tab{min-width:0;min-height:48px;padding:3px 0;gap:2px}
+.role-bride.phase-mode .phase-tab svg{width:18px;height:18px}
+.role-bride.phase-mode .phase-tab-label{font-size:11px;white-space:nowrap;line-height:1.2}
+.role-bride.phase-mode .phase-tab-count{font-size:10px;white-space:nowrap}
+@media(max-width:359px){body.role-bride.phase-mode>#phase-fixed-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}}
