@@ -216,3 +216,40 @@ body{background:#f2f3ef;color:#202620}
 
 /* Prevent browser scroll anchoring from undoing explicit next-task placement after card collapse. */
 .stream-mode .stream-list{overflow-anchor:none}
+
+/* Desktop: four image columns while preserving the two-frame group as one card. */
+@media(min-width:700px){
+ .stream-mode .site-shell{max-width:1120px;padding:0 24px 40px}
+ .stream-toolbar{margin:0 -24px;padding:10px 24px;display:flex;align-items:center;gap:24px}
+ .stream-topline{flex:0 0 auto;gap:20px}
+ .stream-role{font-size:16px}
+ .stream-progress{font-size:14px}
+ .stream-menus{flex:1;margin:0;gap:10px;min-width:0}
+ .stream-stage-heading{font-size:24px;padding:22px 0 6px}
+ .stream-scene-heading{font-size:18px;padding:12px 0 9px}
+ .stream-mode .stream-scene>.shot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .stream-mode .stream-scene>.shot-list>.stream-card{grid-column:1/-1;min-width:0}
+ .stream-mode .stream-scene>.shot-list>.stream-card.single-task-card{grid-column:auto}
+ .stream-mode .shot-card .review-groups{gap:12px;padding:0 12px 12px}
+ .stream-mode .shot-card .review-group .review-title{font-size:14px;padding:9px 10px}
+ .stream-mode .shot-card .review-group .shot-gallery,.stream-mode .shot-card .review-group .shot-gallery.multi{padding:8px;gap:8px}
+ .stream-mode .shot-card .review-group .unified-guidance{padding:4px 10px 12px}
+ .stream-mode .shot-card .review-group .unified-guidance p,.stream-mode .shot-card .review-group.single-group .unified-guidance p{font-size:14px;line-height:1.6}
+ .stream-mode .stream-card.single-task-card .review-groups{grid-template-columns:minmax(0,1fr)}
+ .stream-mode .stream-card.single-task-card .review-group{border:0;background:transparent}
+ .stream-mode .stream-card.single-task-card .shot-gallery{padding:0}
+ .stream-mode .stream-card.single-task-card .stream-task-head{flex-wrap:wrap}
+ .stream-mode .stream-card.single-task-card .stream-task-title{flex-basis:100%;flex-wrap:wrap}
+ .stream-mode .stream-card.single-task-card .stream-task-title h2{font-size:16px}
+ .stream-mode .stream-done{min-height:38px;font-size:14px}
+ .stream-mode .stream-card.single-task-card.is-done{background:#e2eadf;border-color:#c9d7c7}
+}
+@media(min-width:1100px){
+ .stream-mode .site-shell{max-width:1440px;padding:0 32px 48px}
+ .stream-toolbar{margin:0 -32px;padding:12px 32px}
+ .stream-mode .stream-scene>.shot-list,.stream-mode .shot-card .review-groups{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .stream-mode .shot-card .review-group.continuous-group{grid-column:span 2}
+ .stream-mode .stream-card.single-task-card .review-groups{grid-template-columns:minmax(0,1fr)}
+ .stream-mode .stream-scene>.shot-list>.stream-card.single-task-card{grid-column:auto}
+ .stream-mode .stream-card:not(.single-task-card) .review-group:only-child.continuous-group{grid-column:span 2}
+}
