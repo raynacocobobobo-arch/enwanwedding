@@ -1,0 +1,304 @@
+'use strict';
+(async()=>{const {el}=Guide,app=document.getElementById('app');let data,images={},draft=false,filter='全部';const num=i=>String(i+1).padStart(2,'0'),link=(...p)=>'#'+p.filter(Boolean).map(x=>encodeURIComponent(x.id)).join('/');function a(t,h,c=''){const v=el('a',c,t);v.href=h;return v}function title(tag,t,sub){const v=el('section','page-title');v.append(el('p','eyebrow',tag),el('h1','',t));if(sub)v.append(el('p','muted',sub));return v}function missingImageInfo(m){const shots=m?.shots||[],total=shots.length,missing=shots.filter(x=>!Guide.photoPaths(x).length).length,source=scenePhotoSource(m),photos=new Set([...shots.flatMap(Guide.photoPaths),...(source?.shots||[]).flatMap(Guide.photoPaths)]).size;return {total,missing,photos,label:photos?'':'无参考图'}}
+function photoSummary(info){return el('small','photo-summary',info.photos+' 张参考图')}
+function missingImageMark(node,label){if(!label)return;node.style.color='#b42318';node.style.fontWeight='600';node.title=label;node.dataset.missingImages='true'}
+function missingImageTag(label){const tag=el('span','',label);tag.style.cssText='color:#b42318;font-size:11px;font-weight:600;white-space:nowrap;background:#fff1f0;border-radius:4px;padding:2px 5px;';return tag}
+
+function scenePhotoSource(m){return Guide.referencePhotoScene?.(data,m)}
+
+// Continuous takes use one concise instruction; per-frame details remain in the lightbox.
+function shotGallery(shot,paths=Guide.photoPaths(shot)){
+ const clean=Guide.cleanFieldText,notes=Guide.photoNotes(shot).map(clean),section=el('div','review-groups');
+ const groups=Review.groups(data,shot,paths);
+ for(const [index,g] of groups.entries()){
+  const paired=g.frames.length>1;
+  const group=el('section','review-group '+(paired?'continuous-group':'single-group')+' '+(index%2?'tone-b':'tone-a'));group.dataset.reviewGroup=g.id;
+  const values=Review.guidance(data,shot,g);const groupTitle=clean(values.title||shot.title);if(groupTitle&&groupTitle!==shot.title)group.append(el('h4','review-title',groupTitle));
+  const gallery=el('div','shot-gallery'+(paired?' multi':''));
+  
+  g.frames.forEach((f,i)=>{
+   const button=el('div','photo-button static-reference');const img=picture(f.path,'shot-photo',(values.title||g.title)+' · '+num(i));img.draggable=false;button.append(img);
+   if(f.label)button.append(el('span','review-frame-label',f.label));
+   const figure=el('figure','shot-figure');figure.dataset.reviewPath=f.path;figure.append(button);gallery.append(figure);
+  });
+  group.append(gallery);
+  const guidance=el('div','review-frame-guidance unified-guidance');
+  if(values.technique)guidance.append(el('p','review-frame-technique',values.technique));
+  if(values.direction)guidance.append(el('p','review-frame-direction',values.direction));
+  const extra=[...new Set(g.frames.map(f=>notes[f.index]).filter(Boolean))];if(extra.length)guidance.append(el('p','image-note',extra.join('；')));
+  if(guidance.children.length)group.append(guidance);
+  section.append(group);
+ }
+ return section;
+}
+
+function sharedPhotoSection(source){
+ const section=el('details','scene-nav shared-photo-section');
+ section.append(el('summary','','共用参考图 · '+source.r.title+' · '+source.count+' 张'));
+ section.append(a(source.m.title,link(source.r,source.s,source.m)));
+ if(!source.count){
+  section.append(el('p','muted','来源环节暂未添加参考图。'));
+  return section;
+ }
+ const cards=el('div','shot-list');
+ for(const shot of source.shots){
+  const card=el('article','shot-card');
+  const caption=el('div','shot-copy');
+  caption.append(el('h3','',shot.title));
+  card.append(shotGallery(shot),caption);
+  cards.append(card);
+ }
+ section.append(cards);
+ return section;
+}
+
+function cover(m){return m?.shots.flatMap(Guide.photoPaths)[0]||scenePhotoSource(m)?.shots.flatMap(Guide.photoPaths)[0]||''}function roleCover(r){return r.cover||r.stages.flatMap(s=>s.modules).map(cover).find(Boolean)||''}function picture(path,cls,alt){const img=el('img',cls);img.src=Guide.url(path,images);img.alt=alt;img.loading='lazy';img.onerror=()=>{img.classList.add('missing-photo');img.alt='参考图无法读取：'+alt};return img}
+function routeRow(r,s,i,active=false){const v=a('',link(r,s),'route-row'+(active?' current':'')),body=el('div','route-row-copy');body.append(el('strong','',s.title),scopeSummary(r,s.modules));v.append(el('span','route-no',num(i)),body,el('span','arrow','↗'));return v}
+function frontRoutes(){
+ const common=data.roles.find(r=>r.id==='shared');
+ return data.roles.filter(r=>r.id==='groom'||r.id==='bride').map(r=>{
+  if(!data.routeSchema)return {...r,stages:[...r.stages,...(common?.stages||[])]};
+  const early=common?.stages.find(s=>s.id==='shared-morning'),own=r.stages.find(s=>s.id===r.id+'-morning');
+  const morning={...(own||early||{id:r.id+'-morning',title:'开场空镜',note:''}),id:r.id+'-morning',modules:[...(early?.modules||[]),...(own?.modules||[])]};
+  return {...r,stages:[...(morning.modules.length?[morning]:[]),...r.stages.filter(s=>s!==own),...(common?.stages||[]).filter(s=>s!==early)]};
+ });
+}
+function home(){
+ app.append(title('','婚礼拍摄',''));
+ const grid=el('div','home-grid');
+ for(const r of frontRoutes()){
+  const card=el('section','role-card'),entry=a('',link(r),'field-entry '+r.id),body=el('div','entry-copy');
+  body.append(el('h2','',r.id==='groom'?'男方摄影师':'女方摄影师'));
+  entry.append(body,el('span','entry-arrow','→'));card.append(entry);grid.append(card)
+ }
+ app.append(grid);
+ const settings=el('details','field-settings');settings.append(el('summary','','婚礼设置'),weddingPicker());app.append(settings);
+}
+
+let taskFilter='全部';
+const WEDDINGS_KEY='enwan-local-weddings-v1',ACTIVE_KEY='enwan-local-wedding-active-v1',DEFAULT_WEDDING='original';
+function weddings(){const raw=localStorage.getItem(WEDDINGS_KEY);if(!raw)return [{id:DEFAULT_WEDDING,name:'当前婚礼（原进度）'}];const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||!parsed.some(x=>x.id===DEFAULT_WEDDING))throw Error('本地婚礼列表格式异常');return parsed}
+function activeWedding(){const active=localStorage.getItem(ACTIVE_KEY)||DEFAULT_WEDDING;return weddings().find(x=>x.id===active)||weddings()[0]}
+function progressKey(role){const w=activeWedding();return w.id===DEFAULT_WEDDING?'enwan-checklist-'+role:'enwan-wedding-'+w.id+'-checklist-'+role}
+function weddingPicker(){
+ const box=el('section','wedding-picker'),label=el('label','wedding-label','当前婚礼'),picker=el('select','wedding-select');
+ try{const all=weddings(),active=activeWedding();for(const w of all){const option=el('option','',w.name);option.value=w.id;picker.append(option)}picker.value=active.id;
+ picker.onchange=()=>{try{localStorage.setItem(ACTIVE_KEY,picker.value);render()}catch(e){alert('切换失败：'+e.message)}};
+ const create=el('button','wedding-add','＋ 新建婚礼');create.type='button';create.onclick=()=>{const name=prompt('输入婚礼名称（例如：12月6日 · 张先生婚礼）','');if(name===null||!name.trim())return;try{const all=weddings(),w={id:crypto.randomUUID(),name:name.trim().slice(0,80)};all.push(w);localStorage.setItem(WEDDINGS_KEY,JSON.stringify(all));localStorage.setItem(ACTIVE_KEY,w.id);render()}catch(e){alert('创建失败：'+e.message)}};
+ label.append(picker);box.append(label,create);
+ }catch(e){box.append(el('p','warning','本地婚礼进度不可用：'+e.message))}return box
+}
+
+function getDone(role){try{return new Set(JSON.parse(localStorage.getItem(progressKey(role))||'[]'))}catch{return new Set()}}
+function taskDone(done,t){return [...(t.memberIds||[t.id]),...(t.previousShotId?[t.previousShotId]:[])].some(id=>done.has(id))}
+function setDone(role,t,on){try{const key=progressKey(role),values=new Set(JSON.parse(localStorage.getItem(key)||'[]')),ids=[...(t.memberIds||[t.id]),...(t.previousShotId?[t.previousShotId]:[])];for(const id of ids)values.delete(id);if(on)values.add(t.id);localStorage.setItem(key,JSON.stringify([...values]));return true}catch(e){alert('拍摄进度未能保存：'+e.message);return false}}
+function scope(r,modules){const done=getDone(r.id),tasks=modules.flatMap(m=>Guide.fieldTasks(m,r.id)),required=tasks.filter(t=>t.priority==='必拍'),count=tasks.filter(t=>taskDone(done,t)).length,missing=required.filter(t=>!taskDone(done,t)).length;return {count,total:tasks.length,missing,required:required.length}}
+function scopeSummary(r,modules){const p=scope(r,modules),v=el('small','scope-summary');v.textContent=p.total?(p.count+'/'+p.total+' 已拍 · '+(p.missing?'必拍剩 '+p.missing:'必拍完成')):'暂无拍摄任务';return v}
+function nextRequired(r){const done=getDone(r.id);for(const s of r.stages)for(const m of s.modules){const task=Guide.fieldTasks(m,r.id).find(t=>t.priority==='必拍'&&!taskDone(done,t));if(task)return {s,m,task}}return null}
+function continueRequired(r){const next=nextRequired(r);if(!next)return el('p','field-complete','本组必拍任务已全部完成');const b=a('继续未拍必拍 · '+next.m.title,link(r,next.s,next.m),'field-continue');b.onclick=e=>{e.preventDefault();const target=link(r,next.s,next.m);filter='必拍';taskFilter='未拍';if(location.hash!==target){preserveFilters=true;location.hash=target}else{preserveFilters=false;render();window.scrollTo(0,0)}};return b}
+let preserveFilters=false;
+function resetProgress(r){if(!confirm('仅清空当前婚礼「'+r.title+'」的拍摄勾选？参考图和拍摄要求不会删除。'))return;try{const all=new Set(r.stages.flatMap(s=>s.modules.flatMap(m=>m.shots.flatMap(x=>[x.id,x.previousShotId,...(x.mergedIds||[])].filter(Boolean)))));const key=progressKey(r.id),set=new Set(JSON.parse(localStorage.getItem(key)||'[]'));for(const id of all)set.delete(id);localStorage.setItem(key,JSON.stringify([...set]));render()}catch(e){alert('进度清空失败：'+e.message)}}
+
+function progress(r){const stats=Guide.fieldStats(r),done=getDone(r.id),tasks=r.stages.flatMap(s=>s.modules.flatMap(m=>Guide.fieldTasks(m,r.id))),count=tasks.filter(t=>taskDone(done,t)).length;const modules=r.stages.flatMap(s=>s.modules),photos=new Set(modules.flatMap(m=>[...m.shots.flatMap(Guide.photoPaths),...(scenePhotoSource(m)?.shots||[]).flatMap(Guide.photoPaths)])).size;return {...stats,photos,count,requiredRemaining:tasks.filter(t=>t.priority==='必拍'&&!taskDone(done,t)).length,remaining:stats.tasks-count,pct:stats.tasks?Math.round(count/stats.tasks*100):0}}
+function refreshProgress(r){const p=progress(r);document.querySelectorAll('[data-role-progress="'+r.id+'"]').forEach(x=>{x.querySelector('.progress-value').textContent=p.count+' / '+p.tasks+' 已拍 · 剩余 '+p.remaining+' · '+p.pct+'%';x.querySelector('.progress-fill').style.width=p.pct+'%';const remaining=x.querySelector('.required-remaining');if(remaining)remaining.textContent='必拍剩余 '+p.requiredRemaining;const next=x.querySelector('.field-next');if(next)next.replaceChildren(continueRequired(r))})}
+function progressBlock(r){const p=progress(r),box=el('section','route-progress');box.dataset.roleProgress=r.id;let weddingName='';try{weddingName=activeWedding().name}catch{}if(weddingName)box.append(el('p','current-wedding','当前婚礼 · '+weddingName));box.append(el('p','route-counts',p.scenes+' 个拍摄环节 · '+p.tasks+' 个拍摄点 · '+p.photos+' 张参考图'),el('p','muted',p.required+' 必拍 · '+p.optional+' 选拍'));const track=el('div','progress-track'),fill=el('div','progress-fill');fill.style.width=p.pct+'%';track.append(fill);box.append(track,el('p','progress-value',p.count+' / '+p.tasks+' 已拍 · 剩余 '+p.remaining+' · '+p.pct+'%'),el('p','required-remaining','必拍剩余 '+p.requiredRemaining));const next=el('div','field-next');next.append(continueRequired(r));box.append(next);return box}
+function filtersBar(){const bar=el('div','task-filterbar');for(const f of ['全部','未拍','已拍']){const button=el('button',taskFilter===f?'active':'',f);button.onclick=()=>{taskFilter=f;render()};bar.append(button)}return bar}
+function sourceInfo(r,m){const section=el('div','source-specs'),seen=new Set();for(const src of (Guide.sourcesFor(m,r.id).length?Guide.sourcesFor(m,r.id):(m.sources||[]))){const box=el('div','source-spec');for(const [key,cls] of [['spec','scene-spec'],['tip','scene-tip']]){const t=Guide.cleanFieldText(src[key]);if(t&&!seen.has(t)){seen.add(t);box.append(el('p',cls,t))}}if(box.children.length)section.append(box)}return section}
+function resumeKey(r){return 'enwan-field-resume-v30:'+progressKey(r.id)}
+function rememberScene(r,s,m){try{localStorage.setItem(resumeKey(r),JSON.stringify([s.id,m.id]))}catch{}}
+function resumeLink(r){try{const last=JSON.parse(localStorage.getItem(resumeKey(r))||'null');const s=r.stages.find(x=>x.id===last?.[0]),m=s?.modules.find(x=>x.id===last?.[1]);return m?a('继续 · '+m.title,link(r,s,m),'resume-link'):null}catch{return null}}
+function sceneInfo(r,m){const v=sourceInfo(r,m);const note=Guide.cleanFieldText(m.note);if(note)v.prepend(el('p','scene-tip',note));if(!v.textContent.trim())return null;const details=el('details','field-requirements');details.append(el('summary','','本环节拍摄要求'),v);return details}
+function sceneOptions(r,s,m){const select=el('select','field-scene-select');select.setAttribute('aria-label','切换拍摄环节');for(const st of r.stages){const group=el('optgroup');group.label=st.title;for(const mo of st.modules){const option=el('option','',mo.title+' · '+scope(r,[mo]).missing+' 必拍未拍');option.value=link(r,st,mo);group.append(option)}select.append(group)}select.value=link(r,s,m);select.onchange=()=>{location.hash=select.value};return select}
+function fieldFilter(r,m){const bar=el('div','field-filters');const choices=[['全部','全部','全部'],['未拍必拍','必拍','未拍'],['未拍','全部','未拍'],['已拍','全部','已拍']];for(const [label,f,t] of choices){const b=el('button',filter===f&&taskFilter===t?'active':'',label);b.type='button';b.setAttribute('aria-pressed',String(filter===f&&taskFilter===t));b.onclick=()=>{filter=f;taskFilter=t;render();window.scrollTo(0,0)};bar.append(b)}return bar}
+function fieldSceneStatus(r,m){const p=scope(r,[m]);return p.count+'/'+p.total+' 已拍 · 必拍剩 '+p.missing}
+const LAST_ROLE='enwan-field-last-role-v31';
+let initialRender=true,renderedRole='',stopStreamTracking=()=>{};
+function sceneHeading(s,m){const head=el('h3','stream-scene-heading',m.title);head.dataset.sceneId=m.id;return head}
+function scrollTask(node,behavior='instant'){if(!node)return;const move=()=>{const toolbar=document.querySelector('.stream-toolbar'),offset=toolbar?toolbar.getBoundingClientRect().height+8:105;const top=Math.max(0,window.scrollY+node.getBoundingClientRect().top-offset);window.scrollTo({top,behavior:'instant'})};if(behavior==='instant')move();else requestAnimationFrame(()=>requestAnimationFrame(move))}
+
+// Four independent stage pages, with progress built into each page.
+// Keep canonical stage/module hashes and the V42 progress storage keys.
+const PHASES=[{id:'prepare',label:'准备',icon:'camera'},{id:'meet',label:'接亲',icon:'heart'},{id:'return',label:'返程',icon:'car'},{id:'ceremony',label:'典礼',icon:'rings'}];
+const RETURN_MODULES=new Set(['groom-meet-7','1fdf2528-8284-4a20-a8e0-58ff6b1ed201']);
+const ICONS={camera:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/>',heart:'<path d="M20.8 8.5c0 4.1-8.8 10.2-8.8 10.2S3.2 12.6 3.2 8.5a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z"/>',car:'<path d="m4 11 2-6h12l2 6M3 11h18v7H3zM6 18v3M18 18v3M6 14h2m8 0h2"/>',rings:'<circle cx="9" cy="14" r="6"/><circle cx="15" cy="10" r="6"/>'};
+function phaseIcon(key){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','23');svg.setAttribute('height','23');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('stroke-linecap','round');svg.setAttribute('aria-hidden','true');svg.innerHTML=ICONS[key];return svg}
+function phaseOf(s,m){
+ if(s.id==='groom-hotel'||/酒店|典礼/.test(s.title))return 'ceremony';
+ if(s.id==='groom-return'||(s.id==='groom-meet'&&RETURN_MODULES.has(m?.id)))return 'return';
+ if(s.id==='groom-meet')return 'meet';
+ return 'prepare';
+}
+function phaseEntries(r,id){return r.stages.flatMap(s=>s.modules.map(m=>({s,m}))).filter(({s,m})=>phaseOf(s,m)===id)}
+function phaseHash(r,id){return link(r,{id})}
+function phaseScope(r,list){return scope(r,list.map(x=>x.m))}
+function moduleFinished(r,m){const p=scope(r,[m]);return p.total>0&&(p.required?p.missing===0:p.count===p.total)}
+// Compact navigation groups: related original modules share a visible tab, but retain their identities.
+function tabGroup(s,m){
+ const t=m.title||'';
+ if(/空镜/.test(t)&&!/婚车|酒店/.test(t))return ['opening','空镜'];
+ if(/婚车/.test(t))return ['wedding-car','婚车'];
+ if(/新郎酷炫造型/.test(t))return ['groom-pose','新郎造型'];
+ if(/新郎情感/.test(t))return ['groom-emotion','情感镜头'];
+ if(/新郎父母/.test(t))return ['groom-parents','父母'];
+ if(/新郎亲友/.test(t))return ['groom-relatives','亲友'];
+ if(/新娘情感/.test(t))return ['bride-emotion','情感镜头'];
+ if(/新娘晨袍单人/.test(t))return ['bride-robe','晨袍'];
+ if(/新娘伴娘晨袍/.test(t))return ['bridesmaids-robe','晨袍伴娘'];
+ if(/新娘伴娘秀禾/.test(t))return ['bridesmaids-xiuhe','秀禾伴娘'];
+ if(/秀禾服单人/.test(t))return ['bride-xiuhe','秀禾'];
+ if(/秀禾服换妆/.test(t))return ['bride-change','换妆'];
+ if(/伴娘：/.test(t))return ['bride-maids','伴娘'];
+ if(/新娘父母/.test(t))return ['bride-parents','父母'];
+ if(/新娘亲友/.test(t))return ['bride-relatives','亲友'];
+ if(s.id==='groom-departure')return ['departure','出发'];
+ const short={'挤门、进门镜头':'进门','游戏镜头':'游戏','献花、亲吻':'献花亲吻','女方家接亲仪式':'接亲仪式','女方家改口仪式':'敬茶改口','女方出发仪式':'告别','双人车内镜头':'车内','男方家接亲仪式':'男方仪式','男方家双人镜头':'双人','酒店场布空镜':'场布','酒店典礼':'仪式','婚礼pose':'摆拍'};
+ return [m.id,short[t]||t];
+}
+function groupTabs(list){const map=new Map();for(const x of list){const [id,title]=tabGroup(x.s,x.m);if(!map.has(id))map.set(id,{id,title,items:[]});map.get(id).items.push(x)}return [...map.values()]}
+function tabTasks(r,t){return t.items.flatMap(({m})=>Guide.fieldTasks(m,r.id))}
+function tabFinished(r,t){const all=tabTasks(r,t),must=all.filter(x=>x.priority==='必拍'),targets=must.length?must:all,done=getDone(r.id);return targets.length>0&&targets.every(x=>taskDone(done,x))}
+let viewFilter='pending',filterContext='',lastBatch=null;
+function render(restoreScroll=0){
+ stopStreamTracking();document.getElementById('phase-fixed-nav')?.remove();app.replaceChildren();document.body.classList.remove('field-scene-mode','field-route-mode','stream-mode','phase-mode');
+ let parts;try{parts=location.hash.slice(1).split('/').map(decodeURIComponent)}catch{parts=[]}
+ const routes=frontRoutes();
+ if(initialRender&&!location.hash&&!new URLSearchParams(location.search).has('draft')){try{const last=localStorage.getItem(LAST_ROLE);if(routes.some(x=>x.id===last)){history.replaceState(null,'',link({id:last}));parts=[last]}}catch{}}
+ const r=routes.find(x=>x.id===parts[0]);if(!r){renderedRole='';initialRender=false;home();return}
+ const newRole=initialRender||renderedRole!==r.id;
+ initialRender=false;renderedRole=r.id;try{localStorage.setItem(LAST_ROLE,r.id)}catch{}
+ document.body.classList.add('stream-mode','phase-mode');
+ const requestedStage=r.stages.find(s=>s.id===parts[1]),requestedModule=requestedStage?.modules.find(m=>m.id===parts[2]);
+ let phase=PHASES.find(p=>p.id===parts[1]);
+ if(!phase&&requestedStage)phase=PHASES.find(p=>p.id===phaseOf(requestedStage,requestedModule));
+ if(!phase&&parts.length===1){try{const last=JSON.parse(localStorage.getItem(resumeKey(r))||'null'),s=r.stages.find(s=>s.id===last?.[0]),m=s?.modules.find(m=>m.id===last?.[1]);if(m){phase=PHASES.find(p=>p.id===phaseOf(s,m));parts=[r.id,s.id,m.id]}}catch{}}
+ phase=phase||PHASES[0];
+ const list=phaseEntries(r,phase.id),allModules=list.map(x=>x.m);
+ let selected=list.find(x=>x.s.id===parts[1]&&x.m.id===parts[2]);
+ if(!selected&&parts[2]&&parts[2]!=='all')selected=list.find(x=>x.m.id===parts[2]);
+ if(!selected&&parts[2]!=='all'&&requestedStage)selected=list.find(x=>x.s.id===requestedStage.id);
+ const ctx=r.id+':'+phase.id;
+ if(filterContext!==ctx){viewFilter=new URLSearchParams(location.search).get('draft')==='1'?'all':'pending';filterContext=ctx}
+ const tabs=groupTabs(list);
+ const isVisible=x=>true;
+ const available=tabs.filter(t=>viewFilter==='all'||!tabFinished(r,t));
+ const requestedTab=parts[2]?.startsWith('tab:')?parts[2].slice(4):null;
+ let active=tabs.find(t=>t.id===requestedTab)||tabs.find(t=>selected&&t.items.some(x=>x.m.id===selected.m.id));
+ if(active&&!available.includes(active))active=null;
+ active=active||available[0];
+ // Direct legacy links still open that original module first; ordinary tabs show the compact group.
+ const activeItems=active?active.items.filter(isVisible):[];
+ const explicitModule=selected&&activeItems.some(x=>x.m.id===selected.m.id)?selected:null;
+ if(active&&!explicitModule){const hash=phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(active.id);if(location.hash!==hash)history.replaceState(null,'',hash)}
+ if(explicitModule)rememberScene(r,explicitModule.s,explicitModule.m);
+ else if(activeItems[0])rememberScene(r,activeItems[0].s,activeItems[0].m);
+ const work=el('div','stream-content phase-content'),toolbar=el('div','stream-toolbar phase-toolbar'),row=el('div','stream-topline');
+ const roleSwitch=a(r.id==='groom'?'男方摄影师 ↔':'女方摄影师 ↔','#home','stream-role');
+ const progressLabel=el('small','stream-progress');
+ const showAll=el('button','phase-toggle-all',viewFilter==='all'?'仅待拍':'全部');showAll.type='button';showAll.setAttribute('aria-pressed',String(viewFilter==='all'));
+ showAll.onclick=()=>{viewFilter=viewFilter==='all'?'pending':'all';render(app.scrollTop)};
+ row.append(roleSwitch,progressLabel,showAll);toolbar.append(row);
+ const undoBatch=el('button','phase-undo-batch','撤销');undoBatch.type='button';
+ undoBatch.onclick=()=>{const record=lastBatch;if(!record||record.key!==progressKey(r.id))return;try{const current=getDone(r.id);for(const id of record.ids)current.delete(id);for(const id of record.prior)current.add(id);localStorage.setItem(record.key,JSON.stringify([...current]));lastBatch=null;history.replaceState(null,'',record.hash);render(record.scroll||0)}catch(e){alert('撤销失败：'+e.message)}};
+ if(lastBatch?.key===progressKey(r.id))row.insertBefore(undoBatch,showAll);
+ const summary=el('section','phase-summary');summary.dataset.phase=phase.id;
+ const titleRow=el('div','phase-title-row'),heading=el('strong','phase-title',phase.label),percentage=el('small','phase-percentage');titleRow.append(heading,percentage);summary.append(titleRow);
+ const progressTrack=el('div','phase-track'),progressFill=el('div','phase-fill');progressTrack.append(progressFill);summary.append(progressTrack);toolbar.append(summary);
+ const grid=el('nav','phase-module-grid'),moduleButtons=new Map();grid.setAttribute('aria-label','拍摄环节');
+ for(const t of available){
+  const b=a('',phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(t.id),'phase-module'+(active?.id===t.id?' active':''));
+  b.dataset.tab=t.id;b.dataset.module=t.items[0].m.id;
+  if(active?.id===t.id)b.setAttribute('aria-current','page');
+  b.append(el('span','phase-module-name',t.title),el('small','phase-module-progress'));
+  b.onclick=e=>{e.preventDefault();const hash=b.getAttribute('href');if(location.hash!==hash)location.hash=hash;else render()};
+  grid.append(b);moduleButtons.set(t.id,b)
+ }
+ toolbar.append(grid);
+ const activeBar=el('div','phase-active-bar');let batchButton=null;const shotIndex=el('nav','phase-shot-index');shotIndex.setAttribute('aria-label','本环节拍摄对象');
+ if(active){
+  activeBar.append(shotIndex);
+  batchButton=el('button','phase-batch-done');batchButton.type='button';
+  batchButton.onclick=()=>{
+   const all=tabTasks(r,active),required=all.filter(x=>x.priority==='必拍'),targets=(required.length?required:all).filter(x=>!taskDone(getDone(r.id),x));if(!targets.length)return;
+   try{const key=progressKey(r.id),done=getDone(r.id),ids=new Set(targets.flatMap(t=>[...(t.memberIds||[t.id]),t.id,...(t.previousShotId?[t.previousShotId]:[])])),prior=[...ids].filter(id=>done.has(id));for(const id of ids)done.delete(id);for(const t of targets)done.add(t.id);localStorage.setItem(key,JSON.stringify([...done]));
+    lastBatch={key,ids:[...ids],prior,hash:location.hash,scroll:app.scrollTop};
+    if(viewFilter!=='all'){const i=tabs.indexOf(active),following=tabs.slice(i+1).find(t=>!tabFinished(r,t))||tabs.slice(0,i).find(t=>!tabFinished(r,t));history.replaceState(null,'',following?phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(following.id):phaseHash(r,phase.id))}
+    render()
+   }catch(e){alert('拍摄进度未能保存：'+e.message)}
+  };activeBar.append(batchButton);toolbar.append(activeBar)
+ }
+ work.append(toolbar);
+ const layout=el('div','phase-layout'),sidebar=el('nav','phase-navigation');sidebar.setAttribute('aria-label','拍摄阶段');sidebar.id='phase-fixed-nav';
+ const navButtons=new Map();
+ for(const p of PHASES){const b=a('',phaseHash(r,p.id),'phase-tab'+(p.id===phase.id?' active':''));b.dataset.phase=p.id;if(p.id===phase.id)b.setAttribute('aria-current','page');b.append(phaseIcon(p.icon),el('span','phase-tab-label',p.label),el('small','phase-tab-count'));sidebar.append(b);navButtons.set(p.id,b)}
+ const main=el('div','phase-main');layout.append(main);work.append(layout);
+ if(!active)main.append(el('p','phase-empty','本阶段待拍环节已完成。点击“全部”可查看或修改。'));
+ const entries=[],stageList=el('div','stream-list'),indexLinks=new Map(),sectionNodes=new Map();
+ const shown=activeItems;
+ const matches=x=>viewFilter==='all'||(!x.pending&&!taskDone(getDone(r.id),x));
+ const grouped=shown.length>1;
+ function jumpTo(node){if(!node?.isConnected)return;const offset=toolbar.getBoundingClientRect().bottom;app.scrollTop+=node.getBoundingClientRect().top-offset-6;}
+ function addIndex(id,label,node){const b=el('button','phase-shot-link',label);b.type='button';b.dataset.target=id;b.onclick=()=>jumpTo(node);shotIndex.append(b);indexLinks.set(id,b);return b}
+ for(const {s,m} of shown){
+  const matching=Guide.fieldCards(m,r.id).filter(matches);if(!matching.length&&viewFilter!=='all')continue;
+  const section=el('section','stream-stage'),scene=el('section','stream-scene'),sceneHead=sceneHeading(s,m);scene.append(sceneHead);
+  if(grouped){sceneHead.classList.add('compact-subheading');sectionNodes.set(m.id,section);const name=m.id==='groom-morning-detail'?'服装细节':m.title;addIndex(m.id,name,section)}else{sceneHead.classList.add('visually-hidden')}
+  const req=sceneInfo(r,m);if(req)scene.append(req);
+  const source=scenePhotoSource(m);if(source&&viewFilter==='all')scene.append(sharedPhotoSection(source));
+  const cards=el('div','shot-list');
+   for(const x of Guide.fieldCards(m,r.id)){
+    if(!matches(x))continue;
+    const card=el('article','shot-card stream-card'+(x.pending?' pending-card':''));card.dataset.shotId=x.id;
+    const paths=Guide.photoPaths(x);if(paths.length===1)card.classList.add('single-task-card',cards.children.length%2?'tone-b':'tone-a');const head=el('div','stream-task-head'),title=el('div','stream-task-title'),priority=el('span','priority '+(x.priority==='必拍'?'required':''),x.priority);
+    title.append(priority,el('h2','',x.title));head.append(title);
+    const content=el('div','stream-task-content');const camera=Guide.cleanFieldText(x.camera),note=Guide.cleanFieldText(x.note);if(camera)content.append(el('p','camera',camera));if(note)content.append(el('p','shot-note',note));if(paths.length)content.append(shotGallery(x,paths));else content.append(el('p','stream-no-photo','无参考图'));
+    const entry={x,m,s,card,done:false,expanded:false,head,content};entries.push(entry);if(!grouped)addIndex(x.id,x.title.trim(),card);
+    if(!x.pending){
+     const action=el('button','stream-done compact-task-done');action.type='button';
+     const input=el('input','task-check stream-check');input.type='checkbox';input.checked=taskDone(getDone(r.id),x);input.tabIndex=-1;input.setAttribute('aria-label',x.title);
+     const state=()=>{card.classList.toggle('is-done',entry.done);card.classList.add('stream-expanded');input.checked=entry.done;action.textContent=entry.done?'✓':'○';action.setAttribute('aria-label',(entry.done?'撤销完成 ':'完成 ')+x.title);action.setAttribute('aria-pressed',String(entry.done));content.hidden=false;title.classList.toggle('stream-completed',entry.done)};
+     entry.done=input.checked;state();
+     function mark(on){
+      const key=progressKey(r.id),ids=[...new Set([...(x.memberIds||[x.id]),x.id,...(x.previousShotId?[x.previousShotId]:[])])],before=getDone(r.id),prior=ids.filter(id=>before.has(id));
+      if(!setDone(r.id,x,on)){input.checked=entry.done;return}
+      lastBatch={key,ids,prior,hash:location.hash,scroll:app.scrollTop};entry.done=on;state();
+      if(viewFilter!=='all'&&active&&tabFinished(r,active)){
+       const i=tabs.indexOf(active),following=tabs.slice(i+1).find(t=>!tabFinished(r,t))||tabs.slice(0,i).find(t=>!tabFinished(r,t));
+       history.replaceState(null,'',following?phaseHash(r,phase.id)+'/tab:'+encodeURIComponent(following.id):phaseHash(r,phase.id));render()
+      }else{
+       if(viewFilter!=='all'&&on){
+        const next=entries.slice(entries.indexOf(entry)+1).find(e=>e.card.isConnected&&!e.done);
+        const nextTop=next?.card.getBoundingClientRect().top,oldTop=card.getBoundingClientRect().top,barBottom=toolbar.getBoundingClientRect().bottom;
+        card.remove();if(!grouped){indexLinks.get(x.id)?.remove();indexLinks.delete(x.id)}if(!cards.querySelector('.stream-card')){section.remove();indexLinks.get(m.id)?.remove();indexLinks.delete(m.id)}
+        if(next?.card.isConnected&&nextTop>barBottom&&oldTop<barBottom){const top=next.card.getBoundingClientRect().top;if(top<barBottom)app.scrollTop+=top-barBottom-5}
+       }
+       if(!undoBatch.isConnected)row.insertBefore(undoBatch,showAll);
+       updateProgress()
+      }
+     }
+     action.onclick=()=>mark(!entry.done);input.onchange=()=>mark(input.checked);
+     head.append(input,action);
+    }
+    card.append(head,content);cards.append(card)
+   }
+  scene.append(cards);section.append(scene);stageList.append(section)
+ }
+ const completion=el('p','stream-completion');
+ completion.textContent=entries.length?'':(viewFilter==='required'?'本范围必拍任务已全部完成':viewFilter==='pending'?'本阶段待拍环节已完成':viewFilter==='done'?'本范围暂无已拍任务':'本范围暂无拍摄任务');
+ main.append(stageList,completion);app.append(work);document.body.append(sidebar);
+ function updateProgress(){
+  const total=progress(r),p=scope(r,allModules),pct=p.total?Math.round(p.count/p.total*100):0;
+  progressLabel.textContent='全天必拍剩 '+total.requiredRemaining;
+  percentage.textContent='必拍 '+(p.required-p.missing)+'/'+p.required;progressFill.style.width=(p.required?Math.round((p.required-p.missing)/p.required*100):pct)+'%';
+  for(const [key,b] of navButtons){const phaseList=groupTabs(phaseEntries(r,key)),n=phaseList.filter(t=>tabFinished(r,t)).length;b.querySelector('.phase-tab-count').textContent=n+'/'+phaseList.length;b.classList.toggle('complete',phaseList.length>0&&n===phaseList.length)}
+  for(const t of tabs){const b=moduleButtons.get(t.id);if(!b)continue;const v=scope(r,t.items.map(x=>x.m)),done=tabFinished(r,t);b.classList.toggle('complete',done);b.querySelector('.phase-module-progress').textContent=done?'✓':v.required?(v.required-v.missing)+'/'+v.required:v.count+'/'+v.total;}
+  for(const [id,b] of indexLinks){const entry=entries.find(e=>e.x.id===id);const module=shown.find(({m})=>m.id===id);b.classList.toggle('complete',entry?entry.done:module?moduleFinished(r,module.m):false)}
+  if(active&&batchButton){const tasks=tabTasks(r,active),must=tasks.filter(t=>t.priority==='必拍'),target=must.length?must:tasks,done=getDone(r.id),n=target.filter(t=>taskDone(done,t)).length;
+   batchButton.disabled=n===target.length;batchButton.textContent=n===target.length?'✓ 已完成':'本环节拍完';batchButton.setAttribute('aria-label',active.title+(must.length?'必拍拍完':'拍完'))
+  }
+ }
+ updateProgress();
+ app.scrollTop=restoreScroll;window.scrollTo(0,0);
+}
+
+function showLoadError(e){let v=document.getElementById('load-warning');if(!v){v=el('p','warning');v.id='load-warning';document.querySelector('.site-top').after(v)}v.textContent='手册刷新失败，仍显示上次已加载内容：'+e.message}let initialPhotoOptimization=true;async function load(){try{let v=new URLSearchParams(location.search).get('draft')==='1'?await Guide.readDraft():null;if(v&&initialPhotoOptimization){initialPhotoOptimization=false;try{const result=await Guide.optimizeLocalDraft(v);v=result.draft;if(result.report?.changed)try{localStorage.setItem('enwan-guide-updated',String(Date.now()))}catch{}}catch{v=await Guide.readDraft()||v}}if(v){data=Guide.validate(v.data);images=v.images||{}}else{data=await Guide.published();images={}}}catch(e){if(!data)throw Error('手册读取失败，未覆盖任何数据：'+e.message);throw e}Review.consolidate(data);render()}
+try{await load();navigator.serviceWorker?.addEventListener('controllerchange',()=>load().catch(showLoadError));window.addEventListener('hashchange',()=>{render()});window.addEventListener('storage',e=>{if(e.key==='enwan-guide-updated')load().catch(showLoadError);else if((e.key?.startsWith('enwan-checklist-')||e.key?.startsWith('enwan-wedding-')||e.key===WEDDINGS_KEY||e.key===ACTIVE_KEY)){const y=scrollY;render();window.scrollTo(0,y)}});window.addEventListener('pageshow',e=>{if(e.persisted)load().catch(showLoadError)})}catch(e){app.replaceChildren(el('p','warning',e.message))}})();

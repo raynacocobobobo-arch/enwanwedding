@@ -22,6 +22,7 @@ try{
    for(const id of tabIds){
     await p.locator('.phase-module[data-tab="'+id+'"]').click();
     await p.waitForFunction(id=>document.querySelector('.phase-module.active')?.dataset.tab===id,id);
+    assert.equal(await p.locator('.phase-active-name,.phase-active-count').count(),0);assert.ok(await p.locator('.phase-shot-link').count()>0,'shot index missing '+id);
     const cards=await p.locator('.stream-card').evaluateAll(ns=>ns.map(n=>({id:n.dataset.shotId,paths:[...n.querySelectorAll('[data-review-path]')].map(x=>x.dataset.reviewPath)})));
     actual.push(...cards);for(const c of cards)c.paths.forEach(z=>allAssets.add(z));
     assert.equal(await p.locator('.continuous-group').count(),await p.locator('.continuous-group > .unified-guidance').count());
@@ -40,8 +41,8 @@ try{
  const toggle=p.locator('.phase-toggle-all');if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
  const moduleId='groom-morning-4',scene=p.locator('.stream-scene').filter({has:p.locator('[data-scene-id="'+moduleId+'"]')});
  await scene.waitFor();const first=scene.locator('.stream-card').first(),firstId=await first.getAttribute('data-shot-id');
- const countBefore=await scene.locator('.stream-card').count();
- await first.locator('.stream-done').click();assert.equal(await scene.locator('.stream-card').count(),countBefore-1);assert.equal(await p.locator('[data-shot-id="'+firstId+'"]').count(),0);
+ const countBefore=await scene.locator('.stream-card').count();assert.equal(await p.locator('.phase-shot-link').count(),countBefore);await p.locator('.phase-shot-link').last().click();await p.locator('.phase-shot-link').first().click();
+ await first.locator('.stream-done').click();assert.equal(await scene.locator('.stream-card').count(),countBefore-1);assert.equal(await p.locator('[data-shot-id="'+firstId+'"]').count(),0);assert.equal(await p.locator('.phase-shot-link[data-target="'+firstId+'"]').count(),0);
  await p.locator('.phase-undo-batch').click();assert.equal(await p.locator('[data-shot-id="'+firstId+'"] .stream-done').getAttribute('aria-pressed'),'false');
  await p.locator('[data-shot-id="'+firstId+'"] .stream-done').click();await toggle.click();
  assert.equal(await p.locator('[data-shot-id="'+firstId+'"] .stream-done').getAttribute('aria-pressed'),'true');
