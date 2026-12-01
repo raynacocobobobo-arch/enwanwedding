@@ -569,3 +569,13 @@ body:not(.phase-mode) .site-shell>.page-title h1{font-size:clamp(25px,4vw,34px);
 .role-bride.phase-mode .phase-tab{gap:2px;min-height:52px}
 @media(max-width:360px){.home-grid .entry-info{padding-left:17px;padding-right:17px}.home-grid .entry-arrow{right:6px;font-size:13px}.home-grid .entry-copy h2{font-size:14px}.phase-mode .stream-task-title h2{font-size:15px}.phase-mode .shot-card .review-group .unified-guidance p,.phase-mode .shot-card .review-group.single-group .unified-guidance p{font-size:12px}}
 @media(min-width:700px){.home-grid .entry-info{min-height:64px;padding:12px 30px}.home-grid .entry-arrow{right:16px;font-size:20px}.phase-mode .stream-task-title h2{font-size:18px}.phase-mode .shot-card .review-group .unified-guidance p,.phase-mode .shot-card .review-group.single-group .unified-guidance p{font-size:14px}}
+
+/* V52: unique task title, compact technical header, readable direction. */
+.phase-mode .shot-card .review-group .review-technique-heading{min-height:42px;font-size:12px;line-height:1.5;font-weight:600;padding:7px 8px}
+.phase-mode .review-technique-heading .review-title-copy{text-align:left}
+.role-bride.phase-mode .review-technique-heading,.role-bride.phase-mode .review-frame-technique{color:#75434f}
+.role-groom.phase-mode .review-technique-heading,.role-groom.phase-mode .review-frame-technique{color:#345678}
+.phase-mode .shot-card .review-group .unified-guidance .review-frame-direction{color:#303236;font-weight:400;line-height:1.6}
+.phase-mode .shot-card .review-group .unified-guidance .review-frame-technique{font-weight:600;font-size:12px}
+.phase-mode .shot-card .review-group .unified-guidance{gap:5px;padding-top:5px}
+@media(min-width:700px){.phase-mode .shot-card .review-group .review-technique-heading{font-size:13px}}

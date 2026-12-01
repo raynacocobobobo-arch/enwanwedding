@@ -21,8 +21,14 @@ function shotGallery(shot,paths=Guide.photoPaths(shot),foldable=false,onGroupCha
   const group=el('section','review-group '+(paired?'continuous-group':'single-group')+' '+(index%2?'tone-b':'tone-a'));group.dataset.reviewGroup=g.id;
   const values=Review.guidance(data,shot,g);const groupTitle=clean(values.title||shot.title)||shot.title;
   const independent=foldable;
+  const normalizeText=v=>String(v||'').normalize('NFKC').replace(/[\s·，。；：、！？“”"'‘’.,;:!?()（）/／]/g,'');
+  const technique=clean(values.technique);
+  const direction=clean(values.direction);
+  const repeatedTitle=normalizeText(groupTitle)===normalizeText(shot.title);
+  const techniqueAsHeading=independent&&repeatedTitle&&!!technique;
+  const displayTitle=techniqueAsHeading?technique:independent&&repeatedTitle?'参考 '+String(index+1):groupTitle;
   let groupHeading=null,indicator=null;
-  if(independent||groupTitle!==shot.title){groupHeading=el('h4','review-title');groupHeading.append(el('span','review-title-copy',groupTitle));if(independent){indicator=el('span','fold-indicator','⌃');indicator.setAttribute('aria-hidden','true');groupHeading.append(indicator)}group.append(groupHeading)}
+  if(independent||groupTitle!==shot.title){groupHeading=el('h4','review-title');groupHeading.append(el('span','review-title-copy',displayTitle));if(techniqueAsHeading)groupHeading.classList.add('review-technique-heading');if(independent){indicator=el('span','fold-indicator','⌃');indicator.setAttribute('aria-hidden','true');groupHeading.append(indicator)}group.append(groupHeading)}
   const gallery=el('div','shot-gallery'+(paired?' multi':''));
   
   g.frames.forEach((f,i)=>{
@@ -32,13 +38,21 @@ function shotGallery(shot,paths=Guide.photoPaths(shot),foldable=false,onGroupCha
   });
   group.append(gallery);
   const guidance=el('div','review-frame-guidance unified-guidance');
-  if(values.technique)guidance.append(el('p','review-frame-technique',values.technique));
-  if(values.direction)guidance.append(el('p','review-frame-direction',values.direction));
-  const extra=[...new Set(g.frames.map(f=>notes[f.index]).filter(Boolean))];if(extra.length)guidance.append(el('p','image-note',extra.join('；')));
+  if(technique&&!techniqueAsHeading)guidance.append(el('p','review-frame-technique',technique));
+  // Only remove verified redundant wording for these original, unchanged directions.
+  const conciseDirections={
+   '在允许航拍的区域交代婚礼入口、拱门与周边楼群，推进时保持建筑线条稳定。':'在允许航拍的区域交代入口、拱门与周边楼群，保持建筑线条稳定。',
+   '从门外缓慢向入口推进，保留门头文字及两侧布置，避免行人突然遮挡。':'由门外向入口拍摄，保留门头文字及两侧布置，避免行人遮挡。'
+  };
+  const displayDirection=techniqueAsHeading&&/缓慢推进/.test(technique)?(conciseDirections[direction]||direction):direction;
+  if(displayDirection&&normalizeText(displayDirection)!==normalizeText(technique))guidance.append(el('p','review-frame-direction',displayDirection));
+  const covered=[technique,direction].map(normalizeText);
+  const extra=[...new Set(g.frames.map(f=>notes[f.index]).filter(Boolean))].filter(n=>!covered.some(v=>v.includes(normalizeText(n))));
+  if(extra.length)guidance.append(el('p','image-note',extra.join('；')));
   if(guidance.children.length)group.append(guidance);
   if(independent){
    const key=foldKey(shot,g.id);
-   function apply(on,save=true){if(save)setFold(foldedGroups,key,on);group.classList.toggle('is-folded',on);gallery.hidden=on;guidance.hidden=on;indicator.textContent=on?'✓':'⌃';group.setAttribute('aria-expanded',String(!on));group.setAttribute('aria-label',groupTitle+(on?'，已收起，点击重新打开':'，点击收起'))}
+   function apply(on,save=true){if(save)setFold(foldedGroups,key,on);group.classList.toggle('is-folded',on);gallery.hidden=on;guidance.hidden=on;indicator.textContent=on?'✓':'⌃';group.setAttribute('aria-expanded',String(!on));group.setAttribute('aria-label',displayTitle+(on?'，已收起，点击重新打开':'，点击收起'))}
    function change(){apply(!group.classList.contains('is-folded'));for(const c of controls)setFold(foldedGroups,c.key,c.node.classList.contains('is-folded'));onGroupChange(controls.length>0&&controls.every(c=>c.node.classList.contains('is-folded')))}
    group.setAttribute('role','button');group.tabIndex=0;
    group.addEventListener('click',e=>{e.stopPropagation();if(window.getSelection()?.toString())return;change()});
