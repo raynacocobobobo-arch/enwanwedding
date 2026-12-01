@@ -579,3 +579,9 @@ body:not(.phase-mode) .site-shell>.page-title h1{font-size:clamp(25px,4vw,34px);
 .phase-mode .shot-card .review-group .unified-guidance .review-frame-technique{font-weight:600;font-size:12px}
 .phase-mode .shot-card .review-group .unified-guidance{gap:5px;padding-top:5px}
 @media(min-width:700px){.phase-mode .shot-card .review-group .review-technique-heading{font-size:13px}}
+
+/* V53: compact source-audited review text; maintain hierarchy at phone size. */
+.phase-mode .shot-card .review-group .review-frame-technique{font-size:12px;font-weight:550;line-height:1.5}
+.phase-mode .shot-card .review-group .review-technique-heading{font-size:12px;font-weight:550;line-height:1.5}
+.phase-mode .shot-card .review-group .unified-guidance .review-frame-direction{font-weight:400;line-height:1.6}
+.phase-mode .phase-module-grid:empty{display:none}
