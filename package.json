@@ -1,0 +1,12 @@
+{
+  "name": "enwan-github-studio",
+  "version": "34.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node github-studio-server.cjs",
+    "check": "node --check github-studio-server.cjs && node --check admin-github-v34.js && node --check github-studio-v34.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
