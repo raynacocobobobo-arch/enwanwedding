@@ -68,7 +68,7 @@ function guidance(data,shot,g){
   const values=g.frames.map(f=>clean(f[key])),same=values.every(v=>v===values[0]);
   const base=clean(g.frames.length>1?(own(legacy,key)?g[key]:same?values[0]:pairGuidance[g.id]?.[i]||g[key]):values[0]||g[key]);
   const custom=g.frames.length>1?g.frames.filter(f=>own(data?.reviewFrameOverrides?.[f.path],key)).map(f=>clean(f[key])):[];
-  out[key]=own(scoped,key)?clean(scoped[key]):own(legacy,key)||custom.length?[...new Set([base,...custom].filter(Boolean))].join('；'):context[key]||[...new Set([base,...custom].filter(Boolean))].join('；');if(key==='technique')out[key]=standardTechnique(out[key]);
+  out[key]=own(scoped,key)?clean(scoped[key]):own(legacy,key)||custom.length||g.frames.some(f=>own(data?.reviewFrameOverrides?.[f.path],key))?[...new Set([base,...custom].filter(Boolean))].join('；'):context[key]||[...new Set([base,...custom].filter(Boolean))].join('；');if(key==='technique')out[key]=standardTechnique(out[key]);
  }
  return out;
 }
