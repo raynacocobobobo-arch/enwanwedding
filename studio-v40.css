@@ -1,0 +1,73 @@
+
+:root{--studio-rose:#925767;--studio-blue:#456e95}
+body.studio[data-field-role="bride"]{--accent:#925767;--line:#e7d5da;--ink:#4e3540;background:#faf2f4;color:#4e3540}
+body.studio[data-field-role="groom"]{--accent:#456e95;--line:#d6e2ef;--ink:#304761;background:#f1f6fc;color:#304761}
+.studio .studio-top{padding:10px 20px;min-height:56px;background:#fffffff5}
+.studio .studio-intro{align-items:flex-start}
+.studio .studio-intro h1{font-size:26px;letter-spacing:0}
+.studio .studio-main{max-width:1800px}
+.field-studio-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}
+.field-studio-actions button[aria-pressed="true"],.field-role-tabs .active,.field-phase-row .active{background:var(--accent);border-color:var(--accent);color:white}
+.studio-visual .field-studio-layout{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:16px;align-items:start}
+.studio-visual #field-preview-pane{display:block;position:sticky;top:74px;min-width:0}
+.field-preview-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:13px}
+#field-preview{display:block;width:100%;height:calc(100dvh - 112px);min-height:580px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.studio-visual #editor.studio-layout{display:block;min-width:0}
+.studio-visual #editor .directory-pane{display:none}
+.studio-visual .workspace{min-width:0;background:#fff;border-color:var(--line);padding:18px}
+.studio-visual .workspace>h1{font-size:24px;margin-bottom:12px}
+.studio-visual .workspace .photo-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio .role-tabs .active,.studio .tree-node.selected{background:var(--accent);border-color:var(--accent);color:white}
+.studio .workspace .review-frame-direction,.studio .workspace .review-title,.studio .workspace .inline-technique{color:var(--accent)}
+.studio .workspace .photo-editor,.studio .workspace .edit-panel,.studio .workspace .scene-settings{border-color:var(--line)}
+.field-layout-input{display:grid;gap:5px;margin:10px 0;min-width:0}
+.field-layout-input span{font-size:12px;color:var(--muted)}
+.field-layout-input input,.field-layout-input select{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px;min-height:36px;background:#fff;color:var(--ink)}
+.field-phase-list{display:grid;gap:5px}
+.field-phase-row,.field-module-top{display:grid;grid-template-columns:minmax(0,1fr) 38px 38px;gap:5px;align-items:center}
+.field-phase-row button,.field-module-top button{min-height:34px;padding:5px 7px}
+.field-phase-row button:first-child,.field-module-top button:first-child{justify-content:flex-start;text-align:left}
+.field-module-edit{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px;margin:8px 0}
+.studio-target-card{outline:3px solid var(--accent);outline-offset:3px}
+textarea.compact-image-note{display:block;width:100%;min-height:40px;background:white;border:1px solid var(--line);border-radius:5px;resize:vertical;padding:6px;font-size:12px;line-height:1.5;color:var(--ink)}
+@media(max-width:1050px){.studio-visual .workspace .photo-edit-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.studio-visual .field-studio-layout{grid-template-columns:1fr}.studio-visual #field-preview-pane{position:relative;top:auto}#field-preview{height:70dvh;min-height:420px}.studio .studio-main{padding:12px}.studio-visual .workspace{padding:12px}}
+
+/* Browse first: the real page takes priority. Editor is opt-in. */
+[hidden]{display:none!important}
+.studio .studio-main{padding:10px 16px 20px}
+.studio .studio-management{margin:0 0 6px;font-size:12px;color:var(--muted)}
+.studio .studio-management>summary{cursor:pointer;width:max-content;padding:4px 0}
+.studio .studio-management .top-actions{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+.studio .studio-management button,.studio .studio-management .button{min-height:32px;padding:5px 9px;font-size:12px}
+.studio #status,.studio #offline-status{font-size:11px;line-height:1.4;margin:2px 0}
+.studio #migration-summary{display:none}
+.field-studio-actions{margin:7px 0;gap:6px}
+.field-studio-actions button,.context-actions button{min-height:33px;padding:5px 9px;font-size:12px}
+.studio-visual .field-studio-layout{display:block;max-width:1100px;margin:0 auto}
+.studio-visual #field-preview-pane{position:relative;top:auto;min-width:0}
+.field-preview-title{gap:8px;align-items:center;flex-wrap:wrap}
+.field-preview-title>div:first-child{display:grid;gap:2px;min-width:0}
+.field-preview-title strong{overflow-wrap:anywhere;font-size:13px}
+.context-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#field-preview{height:calc(100dvh - 188px);min-height:400px;border-radius:10px}
+.studio-visual.studio-editing .field-studio-layout{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);max-width:none;gap:14px}
+.studio-visual.studio-editing #field-preview-pane{position:sticky;top:62px}
+#editor-panel{min-width:0}
+.editor-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;flex-wrap:wrap}
+body:not(.studio-visual) .editor-panel-head{display:none}
+.studio-visual.studio-editing .workspace{padding:14px}
+@media(max-width:800px){
+ .studio .studio-top{padding:8px 10px;min-height:46px;gap:6px}
+ .studio .studio-top .brand{font-size:15px;letter-spacing:1px}
+ .studio .studio-top .top-actions{gap:4px;flex-wrap:nowrap}
+ .studio .studio-top button{font-size:11px;padding:4px 6px;min-height:30px;white-space:nowrap}
+ .studio .studio-main{padding:6px 8px 12px}
+ .field-preview-title{margin-bottom:5px}
+ #field-preview{height:calc(100dvh - 170px);min-height:360px}
+ .studio-visual.studio-editing .field-studio-layout{display:block}
+ .studio-visual.studio-editing #field-preview-pane{position:relative;top:auto}
+ .studio-visual.studio-editing #editor-panel{position:fixed;inset:0;z-index:45;overflow:auto;overscroll-behavior:contain;background:var(--paper,#f7f6f2);padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);box-shadow:0 0 25px #0002}
+ .studio-visual.studio-editing .editor-panel-head{position:sticky;top:0;z-index:5;background:var(--paper,#f7f6f2);padding:10px 2px}
+ .studio-visual.studio-editing .workspace{padding:10px}
+}
