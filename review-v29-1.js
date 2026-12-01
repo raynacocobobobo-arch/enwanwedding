@@ -8,17 +8,17 @@ const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj||{},key);
 function groups(data,shot,paths=Guide.photoPaths(shot)){
  const out=[],index=new Map(),overrides=data?.reviewOverrides||{};
  paths.forEach((path,i)=>{
-  const original=byPath.get(path),key=original?.id||'new:'+path;
+  const original=byPath.get(path),key=shot.reviewGroupId||original?.id||'new:'+path;
   let g=index.get(key);
   if(!g){const custom=overrides[key]||{};const value=(k,fallback)=>own(custom,k)&&typeof custom[k]==='string'?custom[k]:fallback;
-   g={id:key,title:value('title',original?.title||shot.title||'参考镜头'),technique:value('technique',original?.technique||shot.camera||''),direction:value('direction',original?.direction||''),reviewed:!!original,frames:[]};
+   g={id:key,title:value('title',original?.title||shot.title||'参考镜头'),technique:value('technique',original?.technique||shot.camera||''),direction:value('direction',original?.direction||shot.note||''),reviewed:!!original,frames:[]};
    index.set(key,g);out.push(g);
   }
   const audited=frames.get(path),customFrame=data?.reviewFrameOverrides?.[path]||{},customGroup=overrides[key]||{};
   const frameValue=(k,fallback)=>own(customFrame,k)&&typeof customFrame[k]==='string'?customFrame[k]:own(customGroup,k)&&typeof customGroup[k]==='string'&&original?.paths.length===1?customGroup[k]:audited?.[k]||fallback;
   g.frames.push({path,index:i,label:'',technique:frameValue('technique',g.technique),direction:frameValue('direction',g.direction)});
  });
- for(const g of out){const n=g.frames.length;if(g.reviewed&&n>1)g.frames.forEach((f,i)=>f.label=i===0?'起幅':i===n-1?'落幅':'中间幅')}
+ for(const g of out){const n=g.frames.length;if(n>1)g.frames.forEach((f,i)=>f.label=i===0?'起幅':i===n-1?'落幅':'中间幅')}
  return out;
 }
 function edit(data,id,key,value){
