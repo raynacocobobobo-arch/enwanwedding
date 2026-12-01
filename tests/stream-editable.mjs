@@ -9,7 +9,7 @@ const refs=[...new Set(ctx.Guide.photoLocations(data).map(x=>x.path))];
 for(const p of refs){assert.match(p,/^assets\/[a-zA-Z0-9._/-]+$/);assert.ok(!p.includes('..'));assert.ok(fs.statSync(p).size>0,p)}
 const browser=await chromium.launch({headless:true});
 try{
- const page=await browser.newPage({viewport:{width:402,height:874},serviceWorkers:'block'}),errors=[];
+ const page=await browser.newPage({viewport:{width:402,height:874},isMobile:true,hasTouch:true,deviceScaleFactor:3,serviceWorkers:'block'}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  const root='http://127.0.0.1:8080/';
  for(const role of ['groom','bride']){
