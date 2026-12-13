@@ -1,0 +1,322 @@
+import local_storage
+import base64,os,json,sqlite3,datetime as dt, pathlib, urllib.request,urllib.parse, mimetypes, secrets, re, sys, hmac, hashlib, csv, io
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from http.cookies import SimpleCookie
+from zoneinfo import ZoneInfo
+from contextlib import contextmanager
+ROOT=pathlib.Path(__file__).resolve().parent; DATA=pathlib.Path(os.getenv('FLEET_DATA',str(ROOT/'data'))); HOME=pathlib.Path('/home/ubuntu'); ACCOUNT=pathlib.Path(os.getenv('FLEET_ACCOUNT',str(HOME/'.hermes/crm/wedding'))); TZ=ZoneInfo('Asia/Shanghai'); DEMO=os.getenv('FLEET_DEMO')=='1'; BASE=os.getenv('FLEET_BASE','https://bjenwan.com/fleet/'); SCHEDULE=os.getenv('FLEET_SCHEDULE','http://127.0.0.1:8767/api/video-schedule/data'); DATA.mkdir(parents=True,exist_ok=True)
+def read(p): return json.loads(pathlib.Path(p).read_text())
+def now(): return dt.datetime.now(TZ).replace(tzinfo=None,microsecond=0)
+def stamp(): return now().isoformat(timespec='seconds')
+def dump(x): return json.dumps(x,ensure_ascii=False)
+def parse(s):
+ try:
+  d=dt.datetime.fromisoformat(s); assert d.tzinfo is None; return d.replace(microsecond=0)
+ except: raise ValueError('日期时间不正确')
+@contextmanager
+def db(write=False):
+ c=sqlite3.connect(DATA/'fleet.sqlite',timeout=15);c.row_factory=sqlite3.Row
+ try:
+  if write:c.execute('BEGIN IMMEDIATE')
+  yield c;c.commit()
+ except:c.rollback();raise
+ finally:c.close()
+def init():
+ import business
+ with db() as c:
+  c.executescript('''PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS vehicles(id TEXT PRIMARY KEY,data TEXT NOT NULL);CREATE TABLE IF NOT EXISTS bookings(id TEXT PRIMARY KEY, vehicle TEXT, person TEXT, start TEXT,end TEXT,project TEXT, status TEXT, started TEXT,returned TEXT,charged INTEGER, note TEXT DEFAULT '', created TEXT); CREATE TABLE IF NOT EXISTS issues(id TEXT PRIMARY KEY,vehicle TEXT,kind TEXT,description TEXT,reporter TEXT,created TEXT,status TEXT,result TEXT DEFAULT '',closed TEXT DEFAULT '');CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT,person TEXT,action TEXT,detail TEXT);CREATE TABLE IF NOT EXISTS notices(key TEXT PRIMARY KEY,person TEXT,message TEXT,state TEXT,attempts INTEGER DEFAULT 0,next TEXT,updated TEXT);CREATE TABLE IF NOT EXISTS checks(id TEXT PRIMARY KEY,vehicle TEXT,person TEXT,at TEXT,mileage INTEGER,note TEXT);CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY,vehicle TEXT,name TEXT,source TEXT,review INTEGER);CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);''')
+  if 'parking' not in {r[1] for r in c.execute('PRAGMA table_info(bookings)')}:c.execute("ALTER TABLE bookings ADD COLUMN parking TEXT DEFAULT ''")
+  if not c.execute("SELECT 1 FROM settings WHERE key='seeded'").fetchone():
+   for v in read(ROOT/'seed/vehicles.json'):
+    if DEMO:v.update(enabled=not bool(v['problem']),verified=True,authorized=['演示员工','演示管理员'],manager='演示管理员')
+    c.execute('INSERT INTO vehicles VALUES(?,?)',(v['id'],dump(v)))
+    if v['problem']:c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',('seed-'+v['id'],v['id'],'安全',v['problem'],'原始台账','2026-12-01T00:00:00','open','',''))
+   for d in read(ROOT/'seed/docs.json'):c.execute('INSERT OR IGNORE INTO documents VALUES(?,?,?,?,?)',(d['id'],d['vehicle'],d['name'],d['source'],1))
+   c.execute("INSERT INTO settings VALUES('seeded','1')")
+  local_storage.seed_documents(DATA,ROOT/'seed',c.execute('SELECT id FROM documents').fetchall())
+  business.init(c)
+def users():return {'演示员工':{'role':'viewer'},'演示管理员':{'role':'admin'}} if DEMO else read(ACCOUNT/'users.json')['users']
+def identity(cookie):
+ if DEMO:
+  employee='demo_employee=1' in cookie
+  return {'name':'演示员工' if employee else '演示管理员','admin':not employee,'write':True,'finance':not employee}
+ try:
+  ck=SimpleCookie();ck.load(cookie);token=ck['session'].value; s=read(ACCOUNT/'sessions.json')['sessions'].get(token);u=users().get(s['name']) if s else None
+  if not u or u.get('role') not in ('admin','viewer') or u.get('disabled') or u.get('active') is False or u.get('permissions',{}).get('fleet')=='hidden':return None
+  return {'name':s['name'],'admin':u.get('role')=='admin','write':u.get('permissions',{}).get('fleet','rw')!='r','finance':s['name'] in {n.strip() for n in os.getenv('FLEET_FINANCE_USERS','').split(',') if n.strip()}}
+ except:return None
+def expire():
+ with db(True) as c:c.execute("UPDATE bookings SET status='expired' WHERE status='reserved' AND end<=?",(stamp(),))
+def vehicles(c):return [json.loads(r[0]) for r in c.execute('SELECT data FROM vehicles ORDER BY CAST(id AS INTEGER)')]
+def vehicle(c,i):
+ r=c.execute('SELECT data FROM vehicles WHERE id=?',(str(i),)).fetchone()
+ if not r:raise ValueError('车辆不存在')
+ return json.loads(r[0])
+def log(c,u,a,d):c.execute('INSERT INTO audit(at,person,action,detail) VALUES(?,?,?,?)',(stamp(),u,a,dump(d)))
+def driver_group(v):return 'passenger' if v['kind'] in ('car','ev') else v['kind']
+def driver_permissions(c):
+ r=c.execute("SELECT value FROM settings WHERE key='driver_permissions'").fetchone()
+ return json.loads(r[0]) if r else {'passenger':[],'truck':[],'bike':[]}
+def authorization_mode(v):return v.get('authorization_mode','individual' if v.get('authorized') else 'shared')
+def authorized(c,v,u):
+ import business
+ return business.person(u) and u in (v.get('authorized',[]) if authorization_mode(v)=='individual' else driver_permissions(c).get(driver_group(v),[]))
+def blocked(c,v,u):
+ if c.execute("SELECT 1 FROM issues WHERE vehicle=? AND kind='安全' AND status='open'",(v['id'],)).fetchone():return '存在未解决的安全问题'
+ if not v['enabled']:return '尚未开放：请管理者确认车辆使用条件'
+ if not v['verified']:return '车辆使用条件尚未确认'
+ if not authorized(c,v,u):return '未获得该车型驾驶授权'
+ if v['kind']!='bike':
+  today=now().date().isoformat()
+  pol=c.execute("SELECT 1 FROM policies WHERE vehicle=? AND kind='交强险'",(v['id'],)).fetchone()
+  valid=c.execute("SELECT 1 FROM policies WHERE vehicle=? AND kind='交强险' AND starts<=? AND ends>?",(v['id'],stamp(),stamp())).fetchone() if pol else v['insurance_start'] and v['insurance_end'] and v['insurance_start']<=today<v['insurance_end']
+  if not valid or not v['inspection_end'] or v['inspection_end']<=today:return '保险或年检待核验/到期'
+ return ''
+def insured_until(c,v,end):
+ if v['kind']=='bike':return True
+ if not v.get('inspection_end') or v['inspection_end']<=end.date().isoformat():return False
+ rows=c.execute("SELECT starts,ends FROM policies WHERE vehicle=? AND kind='交强险' ORDER BY starts",(v['id'],)).fetchall()
+ if not rows:return bool(v.get('insurance_end') and v['insurance_end']>end.date().isoformat())
+ until=stamp()
+ for r in rows:
+  if r['starts']<=until<r['ends']:until=r['ends']
+ return until>=end.isoformat()
+def conflict(c,v,start,end,ignore=''):
+ return c.execute("SELECT 1 FROM bookings WHERE id!=? AND vehicle=? AND status IN ('reserved','active') AND start<? AND end>?",(ignore,v,end,start)).fetchone() is not None
+def get_projects(month,cookie):
+ if not re.fullmatch(r'\d{4}-\d{2}',month):raise ValueError('月份格式错误')
+ if DEMO:j=read(ROOT/'tests/schedule-sample.json')
+ else:
+  try:
+   q=urllib.request.Request(SCHEDULE+'?'+urllib.parse.urlencode({'month':month}),headers={'Cookie':cookie})
+   with urllib.request.urlopen(q,timeout=8) as r:j=json.load(r)
+  except:raise ValueError('日程接口暂不可用，请稍后重试')
+ if not isinstance(j.get('months'),dict):raise ValueError('日程接口返回结构异常')
+ m=j['months'].get(month,{}) or {}; out={}
+ for p in m.get('projects',[]):
+  if p.get('stage') in ('已取消','取消','作废'):continue
+  uid=p.get('project_uid') or ('row:'+str(p.get('row')))
+  days={str(t.get('date')) for t in p.get('timeline',[]) if isinstance(t,dict) and t.get('date')}
+  if isinstance(p.get('staff_by_date'),dict):days.update(p['staff_by_date'])
+  slots={}
+  for t in p.get('timeline',[]):
+   if not isinstance(t,dict):continue
+   a,b=str(t.get('start','')).zfill(5),str(t.get('end','')).zfill(5)
+   if t.get('date') and re.fullmatch(r'\d{2}:\d{2}',a) and re.fullmatch(r'\d{2}:\d{2}',b) and a<b:slots.setdefault(t['date'],[]).append([a,b])
+  for staff in m.get('staff',[]):
+   for a in staff.get('assignments',[]):
+    if str(a.get('project_row'))==str(p.get('row')) and a.get('date'):
+     day=a['date'];days.add(day)
+     if re.fullmatch(r'\d{1,2}:\d{2}',str(a.get('start',''))) and re.fullmatch(r'\d{1,2}:\d{2}',str(a.get('end',''))):
+      pair=[a['start'].zfill(5),a['end'].zfill(5)]
+      if pair[0]<pair[1]:slots.setdefault(day,[]).append(pair)
+  for day in sorted(days):
+   if not day.startswith(month+'-'):continue
+   ss=slots.get(day,[]);out.setdefault(day,[]).append({'uid':uid,'number':str(p.get('project_no') or '').strip(),'name':str(p.get('name') or ''),'day':day,'start':min(x[0] for x in ss) if ss else '', 'end':max(x[1] for x in ss) if ss else ''})
+ return out
+class HTTP(BaseHTTPRequestHandler):
+ def log_message(self,*a):pass
+ def send(self,status,data,ctype='application/json; charset=utf-8',extra=None):
+  b=dump(data).encode() if ctype.startswith('application/json') else data;self.send_response(status);self.send_header('Content-Type',ctype);self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','same-origin');self.send_header('X-Frame-Options','SAMEORIGIN');
+  if extra:
+   for k,v in extra.items():self.send_header(k,v)
+  self.end_headers();self.wfile.write(b)
+ def route(self):return urllib.parse.urlsplit(self.path)
+ def do_GET(self):
+  try:self.get()
+  except ValueError as e:self.send(400,{'error':str(e)})
+  except Exception:self.send(500,{'error':'服务读取失败，请联系管理员'})
+ def get(self):
+  import business
+  p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
+  if path=='/health':self.send(200,{'ok':True,'version':'1.1.6'});return
+  if re.fullmatch(r'/photos/[1-9]\.webp',path):
+   f=ROOT/'static'/path[1:]
+   if not f.is_file():self.send(404,{'error':'图片不存在'});return
+   self.send(200,f.read_bytes(),'image/webp');return
+  if path in ('/','/app.js','/style.css','/icon.svg'):
+   f=ROOT/'static'/('index.html' if path=='/' else path[1:]);self.send(200,f.read_bytes(),mimetypes.guess_type(f)[0]+'; charset=utf-8');return
+  u=identity(self.headers.get('Cookie',''))
+  if not u:self.send(401,{'error':'请从恩万工作台登录'});return
+  if path=='/api/state':expire()
+  if path=='/api/projects':self.send(200,get_projects(q.get('month',[''])[0],self.headers.get('Cookie','')));return
+  with db() as c:
+   if path=='/api/calendar':
+    import maintenance
+    try: events=maintenance.events(c,q.get('month',[''])[0])
+    except ValueError:raise ValueError('月份格式错误')
+    self.send(200,{'events':events});return
+   if path=='/api/state':
+    vv=vehicles(c);out=[]
+    for v in vv:
+     x={k:v[k] for k in ('id','name','plate','kind','location','enabled')};x['blocked']=blocked(c,v,u['name']);x['active']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone());x['parking']=v.get('parking');x['parking_at']=v.get('parking_at');x['reserved']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(v['id'],stamp(),stamp())).fetchone());out.append(v|x if u['admin'] else x)
+    bookings=[dict(r) for r in c.execute('SELECT * FROM bookings ORDER BY start DESC')]
+    for b in bookings:
+     b['project']=json.loads(b['project']);b['driver']=business.current(c,b);b['involved']=business.involved(c,b,u['name']);b['can_act']=(b['driver']==u['name'] if b['status']=='active' else b['person']==u['name']);
+     if u['admin'] or b['involved']:b['drivers']=[dict(d) for d in c.execute('SELECT person,at,recorded FROM drivers WHERE booking=? ORDER BY at',(b['id'],))]
+     else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',driver='其他同事',parking='')
+    result={'user':u,'vehicles':out,'bookings':bookings,'today':now().date().isoformat(),'time':stamp()}
+    if u['admin']:result.update(report=read(DATA/'report.json') if (DATA/'report.json').exists() else None,issues=[dict(r) for r in c.execute('SELECT * FROM issues ORDER BY created DESC')],employees=sorted(n for n,x in users().items() if x.get('role') in ('admin','viewer') and not x.get('disabled') and x.get('active') is not False),documents=[dict(r) for r in c.execute('SELECT * FROM documents')],history=read(ROOT/'seed/history.json'),checks=[dict(r) for r in c.execute('SELECT * FROM checks ORDER BY at DESC')],notices=[dict(r) for r in c.execute('SELECT person,state,attempts,updated FROM notices ORDER BY updated DESC LIMIT 50')])
+    result.update(business.state(c,u));
+    if u['admin']:result['driver_permissions']=driver_permissions(c)
+    if u['admin']:
+     import maintenance
+     result['maintenance_today']=[e for e in maintenance.events(c,now().strftime('%Y-%m')) if e['date']==now().date().isoformat() and e['phase']!='done']
+    if business.finance(u):result['documents']=[dict(r) for r in c.execute('SELECT * FROM documents')]
+    self.send(200,result);return
+   if path.startswith('/api/evidence/'):
+    key=path.split('/')[-1];r=c.execute('SELECT * FROM evidence WHERE id=?',(key,)).fetchone();allowed={k['id'] for k in business.state(c,u)['cases']}
+    if not r or r['case_id'] not in allowed:self.send(403,{'error':'无凭证访问权限'});return
+    k=c.execute('SELECT * FROM cases WHERE id=?',(r['case_id'],)).fetchone(); f=local_storage.evidence_path(DATA,r,k);self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
+   if path.startswith('/api/doc/') and business.finance(u):
+    key=path.split('/')[-1];r=c.execute('SELECT * FROM documents WHERE id=?',(key,)).fetchone()
+    if not r or not re.fullmatch(r'[a-f0-9]{24}\.(pdf|jpg|jpeg|png|zip|webp)',key):raise ValueError('档案不存在')
+    f=DATA/'docs'/key;
+    if not f.is_file():raise ValueError('本地档案缺失，请联系管理员恢复备份')
+    self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
+   if not u['admin']:self.send(403,{'error':'无管理权限'});return
+   if path=='/api/export':
+    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','员工','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置']);
+    for r in c.execute('SELECT * FROM bookings ORDER BY start'):
+     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking']];w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
+    self.send(200,('\ufeff'+f.getvalue()).encode(),'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename=fleet-bookings.csv'});return
+   if path.startswith('/api/doc/'):
+    key=path.split('/')[-1];r=c.execute('SELECT * FROM documents WHERE id=?',(key,)).fetchone()
+    if not r or not re.fullmatch(r'[a-f0-9]{24}\.(pdf|jpg|jpeg|png|zip|webp)',key):raise ValueError('档案不存在')
+    f=DATA/'docs'/key;
+    if not f.is_file():raise ValueError('本地档案缺失，请联系管理员恢复备份')
+    self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
+   self.send(404,{'error':'接口不存在'})
+ def do_POST(self):
+  try:
+   u=identity(self.headers.get('Cookie',''))
+   if not u:self.send(401,{'error':'请从工作台登录'});return
+   if not u['write'] or self.headers.get('X-Fleet-Request')!='1':self.send(403,{'error':'无写入权限'});return
+   origin=self.headers.get('Origin'); host=self.headers.get('Host','')
+   if origin and urllib.parse.urlsplit(origin).netloc!=host:self.send(403,{'error':'跨站请求禁止'});return
+   length=int(self.headers.get('Content-Length','0'))
+   if not 0<length<=15_000_000:raise ValueError('请求大小不正确')
+   x=json.loads(self.rfile.read(length));self.mutate(self.route().path,u,x)
+  except ValueError as e:self.send(400,{'error':str(e)})
+  except Exception as e:print(type(e).__name__,file=sys.stderr);self.send(500,{'error':'保存失败，请重试'})
+ def mutate(self,path,u,x):
+  import business
+  name=u['name']; pr=None
+  if path=='/api/book':
+   if x.get('office'):pr={'name':'日常办公','number':'','uid':'','day':str(x.get('start',''))[:10]}
+   else:
+    day=str(x.get('day',''));pr=next((p for p in get_projects(day[:7],self.headers.get('Cookie','')).get(day,[]) if p['uid']==x.get('uid')),None)
+    if not pr:raise ValueError('项目不存在或日程已经变更')
+    if not pr['number']:raise ValueError('该项目尚无编号，请日程负责人补充后预约；不得冒用其他项目')
+  with db(True) as c:
+   if path in ('/api/handover','/api/custody','/api/case','/api/violation_preview'):
+    result=business.mutate(c,path,u,x)
+   elif path=='/api/book':
+    v=vehicle(c,x.get('vehicle'));n=now();direct=x.get('direct') is True;s=n if direct else parse(x.get('start'));e=parse(x.get('end'))
+    if direct and x.get('checked') is not True:raise ValueError('请先实际检查车辆及领取钥匙')
+    if direct and c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('上一位尚未还车')
+    if e<=s or e<=n or s<n-dt.timedelta(minutes=15) or e-s>dt.timedelta(days=30):raise ValueError('用车时段不正确')
+    why=blocked(c,v,name)
+    if why:raise ValueError(why)
+    if not insured_until(c,v,e):raise ValueError('预约期间证件可能到期')
+    if conflict(c,v['id'],s.isoformat(),e.isoformat()):raise ValueError('该时段已被预约')
+    bid=secrets.token_hex(12);c.execute('INSERT INTO bookings(id,vehicle,person,start,end,project,status,started,returned,charged,note,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(bid,v['id'],name,s.isoformat(),e.isoformat(),dump(pr),'active' if direct else 'reserved',n.isoformat() if direct else None,None,None,'',stamp()));log(c,name,'direct_start' if direct else 'book',{'id':bid});result={'id':bid}
+    if direct:business.start_driver(c,bid,name,n.isoformat())
+   elif path=='/api/action':
+    b=c.execute('SELECT * FROM bookings WHERE id=?',(x.get('id'),)).fetchone()
+    if not b or ((business.current(c,b) if b['status']=='active' else b['person'])!=name and not u['admin']):raise ValueError('无此用车记录或权限')
+    a=x.get('action');v=vehicle(c,b['vehicle']);n=stamp()
+    if a=='start' and b['status']=='reserved':
+     why=blocked(c,v,b['person'])
+     if why:raise ValueError(why)
+     if x.get('checked') is not True:raise ValueError('请先实际检查车辆及领取钥匙')
+     if not b['start']<=n<b['end']:raise ValueError('不在预约时段内')
+     if c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('上一位尚未还车')
+     c.execute("UPDATE bookings SET status='active',started=? WHERE id=?",(n,b['id']));business.start_driver(c,b['id'],b['person'],n)
+    elif a=='return' and b['status']=='active':
+     if x.get('keys') is not True:raise ValueError('请停车并归还钥匙')
+     parking=str(x.get('parking') or '').strip()
+     if not parking or len(parking)>200:raise ValueError('请确认实际停车位置')
+     if v['kind']=='ev' and x.get('charged') is not True:
+      if not str(x.get('exception','')).strip():raise ValueError('新能源车须接上充电设备；无法充电请上报原因')
+      c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],'普通','无法充电：'+str(x['exception'])[:300],name,n,'open','',''))
+     c.execute("UPDATE bookings SET status='returned',returned=?,charged=?,note=?,parking=? WHERE id=?",(n,int(x.get('charged') is True),str(x.get('exception',''))[:300],parking,b['id']))
+     v.update(parking=parking,parking_at=n);c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']))
+    elif a=='cancel' and b['status']=='reserved':c.execute("UPDATE bookings SET status='cancelled' WHERE id=?",(b['id'],))
+    elif a=='extend' and b['status'] in ('reserved','active'):
+     e=parse(x.get('end'));v=vehicle(c,b['vehicle']);
+     if e<=parse(b['end']) or e<=now() or e-parse(b['start'])>dt.timedelta(days=30) or conflict(c,b['vehicle'],b['start'],e.isoformat(),b['id']):raise ValueError('续用时间无效或与其他预约冲突')
+     if blocked(c,v,business.current(c,b)) or not insured_until(c,v,e):raise ValueError('车辆状态不允许续用')
+     c.execute('UPDATE bookings SET end=? WHERE id=?',(e.isoformat(),b['id']))
+    else:raise ValueError('当前状态不能执行此操作')
+    log(c,name,a,{'id':b['id']});result={}
+   elif path=='/api/issue':
+    v=vehicle(c,x.get('vehicle'));desc=str(x.get('description','')).strip();kind=x.get('kind')
+    if not desc or kind not in ('安全','普通'):raise ValueError('请选择类型并描述问题')
+    c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],kind,desc[:1000],name,stamp(),'open','',''));log(c,name,'issue',{'vehicle':v['id']});result={}
+   elif not u['admin'] and not (path=='/api/doc' and business.finance(u)):raise ValueError('仅管理员可操作')
+   elif path=='/api/driver_permissions':
+    groups=x.get('groups');people=users()
+    if not isinstance(groups,dict) or set(groups)!={'passenger','truck','bike'} or any(not isinstance(a,list) or any(not isinstance(n,str) or not business.person(n) for n in a) for a in groups.values()):raise ValueError('驾驶人员授权无效')
+    groups={g:sorted(set(a)) for g,a in groups.items()};c.execute("INSERT INTO settings VALUES('driver_permissions',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(dump(groups),));log(c,name,'driver_permissions',groups);result={}
+   elif path=='/api/open_vehicles':
+    ids=x.get('ids');
+    if x.get('confirmed') is not True or not isinstance(ids,list) or not ids:raise ValueError('请实际确认所选车辆安全、证件与使用条件')
+    opened=[];skipped=[]
+    for vid in dict.fromkeys(ids):
+     v=vehicle(c,vid);candidate=v|{'enabled':True,'verified':True};allowed=[n for n in users() if authorized(c,candidate,n)]
+     why=blocked(c,candidate,allowed[0]) if allowed else '请先设置驾驶授权'
+     if why:skipped.append({'id':vid,'reason':why});continue
+     c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(candidate),v['id']));opened.append(vid)
+    log(c,name,'open_vehicles',{'opened':opened,'skipped':skipped});result={'opened':opened,'skipped':skipped}
+   elif path=='/api/vehicle':
+    v=vehicle(c,x.get('id'));people=users();au=x.get('authorized',[]);manager=x.get('manager','')
+    if not isinstance(au,list) or any(n not in people or people[n].get('role') not in ('viewer','admin') for n in au) or manager and (manager not in people or people[manager].get('role') not in ('admin','viewer')):raise ValueError('员工选择无效')
+    mode=x.get('authorization_mode', 'individual' if au else authorization_mode(v))
+    if mode not in ('shared','individual'):raise ValueError('授权方式无效')
+    v.update(authorized=sorted(set(au)),authorization_mode=mode,manager=manager,enabled=x.get('enabled') is True,verified=x.get('verified') is True)
+    if v['enabled'] and any(not business.person(n) for n in au):raise ValueError('授权人员必须有有效员工账号及写入权限')
+    if v['enabled'] and (not v['verified'] or not any(authorized(c,v,n) for n in people)):raise ValueError('开放前须确认使用条件并设置驾驶授权')
+    if 'check_cycle' in x:
+     val=x['check_cycle']; allowed=('', '每月1-15号检查并跟进','每月15-30号检查并跟进')
+     if val not in allowed:raise ValueError('验车周期无效')
+     v['check_cycle']=val or None
+    for k in ('insurance_start','insurance_end','inspection_end','service_date'):
+     val=x.get(k) or None
+     if val:dt.date.fromisoformat(val)
+     v[k]=val
+    for k in ('mileage','service_km'):
+     val=x.get(k);v[k]=int(val) if val not in ('',None) else None
+     if v[k] is not None and v[k]<0:raise ValueError('里程无效')
+    if v['insurance_start'] and v['insurance_end'] and v['insurance_start']>v['insurance_end']:raise ValueError('保险起止日期无效')
+    if v['enabled']:
+     allowed=[n for n in people if authorized(c,v,n)]
+     why=blocked(c,v,allowed[0])
+     if why:raise ValueError(why)
+    c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,'vehicle',{'id':v['id']});result={}
+   elif path=='/api/close':
+    r=c.execute('SELECT * FROM issues WHERE id=? AND status=\'open\'',(x.get('id'),)).fetchone();desc=str(x.get('result','')).strip()
+    if not r or not desc or (r['kind']=='安全' and x.get('verified') is not True):raise ValueError('请核实实际安全情况并填写结果')
+    c.execute("UPDATE issues SET status='closed',result=?,closed=? WHERE id=?",(desc[:1000],stamp(),r['id']));log(c,name,'close',{'id':r['id']});result={}
+   elif path=='/api/doc':
+    v=vehicle(c,x.get('vehicle'));namefile=pathlib.Path(str(x.get('name',''))).name;ext=pathlib.Path(namefile).suffix.lower()
+    if ext not in ('.pdf','.jpg','.jpeg','.png','.zip','.webp'):raise ValueError('不支持的档案格式')
+    try:content=base64.b64decode(x.get('data',''),validate=True)
+    except:raise ValueError('文件编码错误')
+    if not 0<len(content)<=10_000_000:raise ValueError('文件大小不正确')
+    sig={'.pdf':b'%PDF','.jpg':b'\xff\xd8','.jpeg':b'\xff\xd8','.png':b'\x89PNG','.zip':b'PK','.webp':b'RIFF'}[ext]
+    if not content.startswith(sig) or (ext=='.webp' and (len(content)<16 or content[8:12]!=b'WEBP' or int.from_bytes(content[4:8],'little')+8!=len(content))):raise ValueError('文件类型不匹配')
+    import document_images
+    result=document_images.save(c,v,name,namefile,ext,content,x)
+   elif path=='/api/check':
+    v=vehicle(c,x.get('vehicle'));m=x.get('mileage');m=int(m) if m not in (None,'') else None
+    if m is not None and (m<0 or v.get('mileage') is not None and m<v['mileage']):raise ValueError('里程不能低于上次记录')
+    if m is not None:v['mileage']=m;c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']))
+    c.execute('INSERT INTO checks VALUES(?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],name,stamp(),m,str(x.get('note',''))[:1000]));log(c,name,'check',{'id':v['id']});result={}
+   else:raise ValueError('未知操作')
+  if path=='/api/doc':
+   import document_images
+   document_images.cleanup()
+  self.send(200,{'ok':True,**result})
+if __name__=='__main__':
+ init();ThreadingHTTPServer(('127.0.0.1',int(os.getenv('FLEET_PORT','9011'))),HTTP).serve_forever()

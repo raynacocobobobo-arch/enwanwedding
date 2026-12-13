@@ -1,0 +1,7 @@
+seed/
+data/
+*.sqlite*
+.env*
+__pycache__/
+tests/schedule-sample.json
+*.log
