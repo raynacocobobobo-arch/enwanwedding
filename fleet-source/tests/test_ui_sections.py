@@ -36,7 +36,7 @@ extra='''
    html0=(ROOT/'static/index.html').read_text();css=(ROOT/'static/style.css').read_text();js=(ROOT/'static/app.js').read_text()
    photos={str(i):'data:image/webp;base64,'+base64.b64encode(req('photos/'+str(i)+'.webp')).decode() for i in range(1,10)};js=js.replace('photos/${id}.webp?v=116','${photoData[id]}')
    adapter="const photoData="+json.dumps(photos)+";window.fetch=async (path,opt)=>({ok:true,json:async()=>backend(path,opt?.body?JSON.parse(opt.body):null)});"
-   html=html0.replace('<link rel="stylesheet" href="style.css?v=118">','<style>'+css+'</style>').replace('<script src="app.js?v=118"></script>','<script>'+adapter+'</script><script>'+js+'</script>')
+   html=html0.replace('<link rel="stylesheet" href="style.css?v=119">','<style>'+css+'</style>').replace('<script src="app.js?v=119"></script>','<script>'+adapter+'</script><script>'+js+'</script>')
    for role in ['admin','emp','fin']:
     page=browser.new_page(viewport={'width':390,'height':844});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.expose_function('backend',lambda path,body,role=role:req(path,body,token=role))

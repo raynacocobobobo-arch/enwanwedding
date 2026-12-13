@@ -35,7 +35,7 @@ extra='''
    photos={str(i):'data:image/webp;base64,'+base64.b64encode(req('photos/'+str(i)+'.webp')).decode() for i in range(1,10)}
    js=js.replace('photos/${id}.webp?v=116','${photoData[id]}')
    adapter="const photoData="+json.dumps(photos)+";window.fetch=async (path,opt)=>({ok:true,json:async()=>backend(path,opt?.body?JSON.parse(opt.body):null)});"
-   html=html.replace('<link rel="stylesheet" href="style.css?v=118">','<style>'+css+'</style>').replace('<script src="app.js?v=118"></script>','<script>'+adapter+'</script><script>'+js+'</script>')
+   html=html.replace('<link rel="stylesheet" href="style.css?v=119">','<style>'+css+'</style>').replace('<script src="app.js?v=119"></script>','<script>'+adapter+'</script><script>'+js+'</script>')
    page.set_content(html);page.wait_for_selector('.vehicle-tile',timeout=8000)
    assert page.locator('.vehicle-tile').count()==9 and page.locator('.unified-todos').count()==1
    page.wait_for_function("Array.from(document.querySelectorAll('.photoart img')).every(i=>i.complete&&i.naturalWidth>0)")

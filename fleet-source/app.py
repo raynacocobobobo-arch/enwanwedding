@@ -132,7 +132,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.1.8'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.1.9'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
