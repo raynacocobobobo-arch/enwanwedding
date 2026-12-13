@@ -26,6 +26,7 @@ def init():
  with db() as c:
   c.executescript('''PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS vehicles(id TEXT PRIMARY KEY,data TEXT NOT NULL);CREATE TABLE IF NOT EXISTS bookings(id TEXT PRIMARY KEY, vehicle TEXT, person TEXT, start TEXT,end TEXT,project TEXT, status TEXT, started TEXT,returned TEXT,charged INTEGER, note TEXT DEFAULT '', created TEXT); CREATE TABLE IF NOT EXISTS issues(id TEXT PRIMARY KEY,vehicle TEXT,kind TEXT,description TEXT,reporter TEXT,created TEXT,status TEXT,result TEXT DEFAULT '',closed TEXT DEFAULT '');CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT,person TEXT,action TEXT,detail TEXT);CREATE TABLE IF NOT EXISTS notices(key TEXT PRIMARY KEY,person TEXT,message TEXT,state TEXT,attempts INTEGER DEFAULT 0,next TEXT,updated TEXT);CREATE TABLE IF NOT EXISTS checks(id TEXT PRIMARY KEY,vehicle TEXT,person TEXT,at TEXT,mileage INTEGER,note TEXT);CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY,vehicle TEXT,name TEXT,source TEXT,review INTEGER);CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);''')
   if 'parking' not in {r[1] for r in c.execute('PRAGMA table_info(bookings)')}:c.execute("ALTER TABLE bookings ADD COLUMN parking TEXT DEFAULT ''")
+  if 'key_location' not in {r[1] for r in c.execute('PRAGMA table_info(bookings)')}:c.execute("ALTER TABLE bookings ADD COLUMN key_location TEXT DEFAULT ''")
   if not c.execute("SELECT 1 FROM settings WHERE key='seeded'").fetchone():
    for v in read(ROOT/'seed/vehicles.json'):
     if DEMO:v.update(enabled=not bool(v['problem']),verified=True,authorized=['演示员工','演示管理员'],manager='演示管理员')
@@ -64,8 +65,31 @@ def authorized(c,v,u):
  groups=driver_permissions(c).get(driver_group(v),[])
  if authorization_mode(v)=='individual':return business.person(u) and u in v.get('authorized',[]) and (not v.get('authorization_group_required') or u in groups)
  return business.person(u) and u in groups
+def key_text(value, required=False):
+ if not isinstance(value,str):raise ValueError('钥匙位置或说明无效')
+ value=value.strip()
+ if len(value)>200 or (required and not value):raise ValueError('请填写实际钥匙位置或情况（200字以内）')
+ return value
+def key_snapshot(c,v,u):
+ import business
+ b=c.execute("SELECT * FROM bookings WHERE vehicle=? AND status='active' ORDER BY started DESC LIMIT 1",(v['id'],)).fetchone()
+ holder=business.current(c,b) if b else ''
+ access=u['admin'] or authorized(c,v,u['name']) or holder==u['name']
+ status='missing' if v.get('key_issue_id') else 'held' if b else 'stored' if v.get('key_location') else 'unknown'
+ return {'key_status':status,'key_holder':holder if access and status=='held' else '', 'key_location':v.get('key_location','') if access and status=='stored' else '', 'key_home':v.get('key_home','') if access else '', 'key_can_report':bool(access and u['write'] and (not b or holder==u['name'] or u['admin']))}
+def key_problem(c,v,name,reason):
+ reason=key_text(reason,True);i=v.get('key_issue_id')
+ if not i or not c.execute("SELECT 1 FROM issues WHERE id=? AND status='open'",(i,)).fetchone():
+  i=secrets.token_hex(12);c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(i,v['id'],'普通','钥匙异常：'+reason,name,stamp(),'open','',''))
+ v.update(key_issue_id=i,key_location='',key_updated=stamp());c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,'key_missing',{'vehicle':v['id'],'issue':i})
+def key_stored(c,v,name,location):
+ location=key_text(location,True)
+ if v.get('key_issue_id'):
+  c.execute("UPDATE issues SET status='closed',result=?,closed=? WHERE id=? AND status='open'",('已确认钥匙位置：'+location,stamp(),v['key_issue_id']))
+ v.update(key_location=location,key_issue_id='',key_updated=stamp());c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,'key_location',{'vehicle':v['id'],'location':location})
 def blocked(c,v,u):
  if c.execute("SELECT 1 FROM issues WHERE vehicle=? AND kind='安全' AND status='open'",(v['id'],)).fetchone():return '存在未解决的安全问题'
+ if v.get('key_issue_id'):return '钥匙位置待确认'
  if not v['enabled']:return '尚未开放：请管理者确认车辆使用条件'
  if not v['verified']:return '车辆使用条件尚未确认'
  if not authorized(c,v,u):return '未获得该车型驾驶授权'
@@ -132,7 +156,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.1.9'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.0'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -156,12 +180,12 @@ class HTTP(BaseHTTPRequestHandler):
      x={k:v[k] for k in ('id','name','plate','kind','location','enabled')};x['blocked']=blocked(c,v,u['name']);x['active']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone());x['parking']=v.get('parking');x['parking_at']=v.get('parking_at');x['reserved']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(v['id'],stamp(),stamp())).fetchone());
      if business.finance(u) and not u['admin']:x.update({k:v.get(k) for k in ('insurance_start','insurance_end','insurance_source','insurance_by_kind')})
      if not u['admin'] and not business.finance(u) and x['blocked']=='保险或年检待核验/到期':x['blocked']='车辆暂不可用，请联系管理员'
-     out.append(v|x if u['admin'] else x)
+     x.update(key_snapshot(c,v,u));out.append(v|x if u['admin'] else x)
     bookings=[dict(r) for r in c.execute('SELECT * FROM bookings ORDER BY start DESC')]
     for b in bookings:
      b['project']=json.loads(b['project']);b['driver']=business.current(c,b);b['involved']=business.involved(c,b,u['name']);b['can_act']=(b['driver']==u['name'] if b['status']=='active' else b['person']==u['name']);
      if u['admin'] or b['involved']:b['drivers']=[dict(d) for d in c.execute('SELECT person,at,recorded FROM drivers WHERE booking=? ORDER BY at',(b['id'],))]
-     else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',driver='其他同事',parking='')
+     else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',driver='其他同事',parking='',key_location='')
     result={'user':u,'vehicles':out,'bookings':bookings,'today':now().date().isoformat(),'time':stamp()}
     if u['admin']:result.update(report=read(DATA/'report.json') if (DATA/'report.json').exists() else None,issues=[dict(r) for r in c.execute('SELECT * FROM issues ORDER BY created DESC')],employees=sorted(n for n,x in users().items() if x.get('role') in ('admin','viewer') and not x.get('disabled') and x.get('active') is not False),documents=[dict(r) for r in c.execute('SELECT * FROM documents')],history=read(ROOT/'seed/history.json'),checks=[dict(r) for r in c.execute('SELECT * FROM checks ORDER BY at DESC')],notices=[dict(r) for r in c.execute('SELECT person,state,attempts,updated FROM notices ORDER BY updated DESC LIMIT 50')])
     result.update(business.state(c,u));
@@ -183,9 +207,9 @@ class HTTP(BaseHTTPRequestHandler):
     self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
    if not u['admin']:self.send(403,{'error':'无管理权限'});return
    if path=='/api/export':
-    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','员工','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置']);
+    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','员工','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置','钥匙归还位置']);
     for r in c.execute('SELECT * FROM bookings ORDER BY start'):
-     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking']];w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
+     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking'],r['key_location']];w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
     self.send(200,('\ufeff'+f.getvalue()).encode(),'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename=fleet-bookings.csv'});return
    if path.startswith('/api/doc/'):
     key=path.split('/')[-1];r=c.execute('SELECT * FROM documents WHERE id=?',(key,)).fetchone()
@@ -241,14 +265,24 @@ class HTTP(BaseHTTPRequestHandler):
      if c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('上一位尚未还车')
      c.execute("UPDATE bookings SET status='active',started=? WHERE id=?",(n,b['id']));business.start_driver(c,b['id'],b['person'],n)
     elif a=='return' and b['status']=='active':
-     if x.get('keys') is not True:raise ValueError('请停车并归还钥匙')
+     missing=x.get('key_missing') is True
+     if missing and x.get('keys') is True:raise ValueError('钥匙状态不一致')
+     if not missing and x.get('keys') is not True:raise ValueError('请停车并归还钥匙')
+     kl='' if missing else key_text(x.get('key_location',''), 'key_location' in x)
+     if not missing and not kl and v.get('key_issue_id'):raise ValueError('请确认钥匙实际位置')
+     if missing:key_text(x.get('key_reason'),True)
      parking=str(x.get('parking') or '').strip()
      if not parking or len(parking)>200:raise ValueError('请确认实际停车位置')
      if v['kind']=='ev' and x.get('charged') is not True:
       if not str(x.get('exception','')).strip():raise ValueError('新能源车须接上充电设备；无法充电请上报原因')
       c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],'普通','无法充电：'+str(x['exception'])[:300],name,n,'open','',''))
      c.execute("UPDATE bookings SET status='returned',returned=?,charged=?,note=?,parking=? WHERE id=?",(n,int(x.get('charged') is True),str(x.get('exception',''))[:300],parking,b['id']))
-     v.update(parking=parking,parking_at=n);c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']))
+     v.update(parking=parking,parking_at=n)
+     c.execute('UPDATE bookings SET key_location=? WHERE id=?',('未归还/找不到' if missing else kl,b['id']))
+     if missing:key_problem(c,v,name,x['key_reason'])
+     elif kl:key_stored(c,v,name,kl)
+     else:
+      v.update(key_location='',key_updated=n);c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']))
     elif a=='cancel' and b['status']=='reserved':c.execute("UPDATE bookings SET status='cancelled' WHERE id=?",(b['id'],))
     elif a=='extend' and b['status'] in ('reserved','active'):
      e=parse(x.get('end'));v=vehicle(c,b['vehicle']);
@@ -257,6 +291,21 @@ class HTTP(BaseHTTPRequestHandler):
      c.execute('UPDATE bookings SET end=? WHERE id=?',(e.isoformat(),b['id']))
     else:raise ValueError('当前状态不能执行此操作')
     log(c,name,a,{'id':b['id']});result={}
+   elif path=='/api/key_missing':
+    v=vehicle(c,x.get('vehicle'))
+    if not key_snapshot(c,v,u)['key_can_report']:raise ValueError('无钥匙异常上报权限')
+    key_problem(c,v,name,x.get('reason'));result={}
+   elif path=='/api/key_setup':
+    if not u['admin']:raise ValueError('仅管理员可设置钥匙位置')
+    v=vehicle(c,x.get('vehicle'))
+    if c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('车辆使用中，请还车后确认钥匙位置')
+    if set(x)-{'vehicle','home','location'}:raise ValueError('钥匙设置字段无效')
+    v['key_home']=key_text(x.get('home',''))
+    kl=key_text(x.get('location',''))
+    if kl:key_stored(c,v,name,kl)
+    else:
+     c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,'key_home',{'vehicle':v['id']})
+    result={}
    elif path=='/api/issue':
     v=vehicle(c,x.get('vehicle'));desc=str(x.get('description','')).strip();kind=x.get('kind')
     if not desc or kind not in ('安全','普通'):raise ValueError('请选择类型并描述问题')
@@ -353,6 +402,7 @@ class HTTP(BaseHTTPRequestHandler):
    elif path=='/api/close':
     r=c.execute('SELECT * FROM issues WHERE id=? AND status=\'open\'',(x.get('id'),)).fetchone();desc=str(x.get('result','')).strip()
     if not r or not desc or (r['kind']=='安全' and x.get('verified') is not True):raise ValueError('请核实实际安全情况并填写结果')
+    if vehicle(c,r['vehicle']).get('key_issue_id')==r['id']:raise ValueError('请通过钥匙位置确认实际找回位置')
     c.execute("UPDATE issues SET status='closed',result=?,closed=? WHERE id=?",(desc[:1000],stamp(),r['id']));log(c,name,'close',{'id':r['id']});result={}
    elif path=='/api/doc':
     v=vehicle(c,x.get('vehicle'));namefile=pathlib.Path(str(x.get('name',''))).name;ext=pathlib.Path(namefile).suffix.lower()

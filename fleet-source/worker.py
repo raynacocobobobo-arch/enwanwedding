@@ -32,6 +32,11 @@ def generate():
    v=vs[i['vehicle']];m=v.get('manager');age=(today-app.parse(i['created']).date()).days
    bucket=age//3 if age>=0 else 0
    for person in maintenance.recipients(v):queue(c,f'issue:{i["id"]}:{bucket}:{person}',person,f'{v["name"]} {v["plate"]} 待处理：{i["description"]}。请核实并在车辆管理记录处理结果。')
+   if v.get('key_issue_id')==i['id']:
+    last=c.execute("SELECT * FROM bookings WHERE vehicle=? AND started IS NOT NULL ORDER BY started DESC LIMIT 1",(v['id'],)).fetchone()
+    if last:
+     person=business.current(c,last)
+     if business.person(person):queue(c,f'issue:{i["id"]}:{bucket}:{person}',person,f'{v["name"]} {v["plate"]} 钥匙位置待确认，请协助核实上一段用车后的钥匙位置。')
   for k in c.execute("SELECT * FROM cases WHERE status NOT IN ('closed','rejected')").fetchall():
    d=json.loads(k['data']);v=vs[k['vehicle']];st=k['status'];targets=[]
    if k['kind']=='violation':
