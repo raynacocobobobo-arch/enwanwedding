@@ -35,15 +35,15 @@ extra='''
    photos={str(i):'data:image/webp;base64,'+base64.b64encode(req('photos/'+str(i)+'.webp')).decode() for i in range(1,10)}
    js=js.replace('photos/${id}.webp?v=116','${photoData[id]}')
    adapter="const photoData="+json.dumps(photos)+";window.fetch=async (path,opt)=>({ok:true,json:async()=>backend(path,opt?.body?JSON.parse(opt.body):null)});"
-   html=html.replace('<link rel="stylesheet" href="style.css?v=116">','<style>'+css+'</style>').replace('<script src="app.js?v=117"></script>','<script>'+adapter+'</script><script>'+js+'</script>')
+   html=html.replace('<link rel="stylesheet" href="style.css?v=118">','<style>'+css+'</style>').replace('<script src="app.js?v=118"></script>','<script>'+adapter+'</script><script>'+js+'</script>')
    page.set_content(html);page.wait_for_selector('.vehicle-tile',timeout=8000)
    assert page.locator('.vehicle-tile').count()==9 and page.locator('.unified-todos').count()==1
    page.wait_for_function("Array.from(document.querySelectorAll('.photoart img')).every(i=>i.complete&&i.naturalWidth>0)")
    assert page.evaluate('document.documentElement.scrollWidth')==390
-   page.screenshot(path='/mnt/data/车辆首页_V117.png',full_page=True)
+   page.screenshot(path='/mnt/data/车辆首页_授权回归_V118.png',full_page=True)
    assert page.locator('.todo-toggle').count()==2;assert page.get_by_text('待补资料',exact=False).count()==1;page.locator('.todo-toggle').first.click();assert page.get_by_text('车辆开放设置',exact=True).count()==1
-   page.get_by_text('车辆开放设置',exact=True).click();assert page.locator('[name=open-car]:disabled').count()==2;page.get_by_role('button',name='先设置共享驾驶授权').click();assert page.locator('[name=permit-passenger]').count()==2;page.get_by_role('button',name='关闭').click()
-   page.get_by_role('button',name='日历',exact=True).click();page.wait_for_selector('.cal-dots i',timeout=8000);assert page.locator('.dot-project').count()>1 and page.locator('.dot-check').count()>1;page.screenshot(path='/mnt/data/车辆日历_V117.png',full_page=True);assert not errors,errors;browser.close()
+   page.get_by_text('车辆开放设置',exact=True).click();assert page.locator('[name=open-car]:disabled').count()==2;page.get_by_role('button',name='先设置共享驾驶授权').click();assert page.locator('#permit-passenger option').count()==3;page.get_by_role('button',name='关闭').click()
+   page.get_by_role('button',name='日历',exact=True).click();page.wait_for_selector('.cal-dots i',timeout=8000);assert page.locator('.dot-project').count()>1 and page.locator('.dot-check').count()>1;page.screenshot(path='/mnt/data/车辆日历_授权回归_V118.png',full_page=True);assert not errors,errors;browser.close()
   print('PASS browser: actual API, all 9 photos, unified inbox, shared authorisation, batch opening, colored calendar')
 '''
 source=source.replace(' finally:p.terminate()',extra+' finally:p.terminate()')

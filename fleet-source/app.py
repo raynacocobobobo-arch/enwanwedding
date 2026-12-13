@@ -61,7 +61,9 @@ def driver_permissions(c):
 def authorization_mode(v):return v.get('authorization_mode','individual' if v.get('authorized') else 'shared')
 def authorized(c,v,u):
  import business
- return business.person(u) and u in (v.get('authorized',[]) if authorization_mode(v)=='individual' else driver_permissions(c).get(driver_group(v),[]))
+ groups=driver_permissions(c).get(driver_group(v),[])
+ if authorization_mode(v)=='individual':return business.person(u) and u in v.get('authorized',[]) and (not v.get('authorization_group_required') or u in groups)
+ return business.person(u) and u in groups
 def blocked(c,v,u):
  if c.execute("SELECT 1 FROM issues WHERE vehicle=? AND kind='安全' AND status='open'",(v['id'],)).fetchone():return '存在未解决的安全问题'
  if not v['enabled']:return '尚未开放：请管理者确认车辆使用条件'
@@ -130,7 +132,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.1.7'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.1.8'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -146,11 +148,15 @@ class HTTP(BaseHTTPRequestHandler):
     import maintenance
     try: events=maintenance.events(c,q.get('month',[''])[0])
     except ValueError:raise ValueError('月份格式错误')
+    if not u['admin']:events=[e for e in events if business.finance(u) and e['kind']=='insurance']
     self.send(200,{'events':events});return
    if path=='/api/state':
     vv=vehicles(c);out=[]
     for v in vv:
-     x={k:v[k] for k in ('id','name','plate','kind','location','enabled')};x['blocked']=blocked(c,v,u['name']);x['active']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone());x['parking']=v.get('parking');x['parking_at']=v.get('parking_at');x['reserved']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(v['id'],stamp(),stamp())).fetchone());out.append(v|x if u['admin'] else x)
+     x={k:v[k] for k in ('id','name','plate','kind','location','enabled')};x['blocked']=blocked(c,v,u['name']);x['active']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone());x['parking']=v.get('parking');x['parking_at']=v.get('parking_at');x['reserved']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(v['id'],stamp(),stamp())).fetchone());
+     if business.finance(u) and not u['admin']:x.update({k:v.get(k) for k in ('insurance_start','insurance_end','insurance_source','insurance_by_kind')})
+     if not u['admin'] and not business.finance(u) and x['blocked']=='保险或年检待核验/到期':x['blocked']='车辆暂不可用，请联系管理员'
+     out.append(v|x if u['admin'] else x)
     bookings=[dict(r) for r in c.execute('SELECT * FROM bookings ORDER BY start DESC')]
     for b in bookings:
      b['project']=json.loads(b['project']);b['driver']=business.current(c,b);b['involved']=business.involved(c,b,u['name']);b['can_act']=(b['driver']==u['name'] if b['status']=='active' else b['person']==u['name']);
@@ -255,7 +261,7 @@ class HTTP(BaseHTTPRequestHandler):
     v=vehicle(c,x.get('vehicle'));desc=str(x.get('description','')).strip();kind=x.get('kind')
     if not desc or kind not in ('安全','普通'):raise ValueError('请选择类型并描述问题')
     c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],kind,desc[:1000],name,stamp(),'open','',''));log(c,name,'issue',{'vehicle':v['id']});result={}
-   elif not u['admin'] and not (path=='/api/doc' and business.finance(u)):raise ValueError('仅管理员可操作')
+   elif not u['admin'] and not (path in ('/api/doc','/api/vehicle_insurance') and business.finance(u)):raise ValueError('仅管理员可操作')
    elif path=='/api/driver_permissions':
     groups=x.get('groups');people=users()
     if not isinstance(groups,dict) or set(groups)!={'passenger','truck','bike'} or any(not isinstance(a,list) or any(not isinstance(n,str) or not business.person(n) for n in a) for a in groups.values()):raise ValueError('驾驶人员授权无效')
@@ -270,12 +276,59 @@ class HTTP(BaseHTTPRequestHandler):
      if why:skipped.append({'id':vid,'reason':why});continue
      c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(candidate),v['id']));opened.append(vid)
     log(c,name,'open_vehicles',{'opened':opened,'skipped':skipped});result={'opened':opened,'skipped':skipped}
+   elif path in ('/api/vehicle_usage','/api/vehicle_maintenance','/api/vehicle_insurance'):
+    v=vehicle(c,x.get('id'))
+    if path=='/api/vehicle_usage':
+     if set(x)-{'id','selection','enabled'}:raise ValueError('用车设置不能修改档案或养护数据')
+     selection=x.get('selection','keep');old_enabled=v['enabled'] and v['verified']
+     if selection=='all':v.update(authorized=[],authorization_mode='shared',authorization_group_required=False)
+     elif isinstance(selection,str) and selection.startswith('person:'):
+      target=selection[7:]
+      if not business.person(target) or target not in driver_permissions(c).get(driver_group(v),[]):raise ValueError('该员工尚未获得对应车型驾驶授权')
+      v.update(authorized=[target],authorization_mode='individual',authorization_group_required=True)
+     elif selection!='keep':raise ValueError('请选择使用人')
+     if 'enabled' in x:
+      if not isinstance(x['enabled'],bool):raise ValueError('开放状态无效')
+      v.update(enabled=x['enabled'],verified=x['enabled'])
+     if v['enabled'] and (not old_enabled or selection!='keep'):
+      allowed=[n for n in users() if authorized(c,v,n)]
+      if not allowed:raise ValueError('请先确认驾驶资格并设置授权')
+      why=blocked(c,v,allowed[0])
+      if why:raise ValueError(why)
+    elif path=='/api/vehicle_maintenance':
+     if set(x)-{'id','manager','check_cycle','inspection_end','service_date','mileage','service_km'}:raise ValueError('养护设置不能修改使用权限或保单')
+     if 'manager' in x:
+      if x['manager'] and not business.person(x['manager']):raise ValueError('维护负责人无效')
+      v['manager']=x['manager']
+     if 'check_cycle' in x:
+      if x['check_cycle'] not in ('','每月1-15号检查并跟进','每月15-30号检查并跟进'):raise ValueError('验车周期无效')
+      v['check_cycle']=x['check_cycle'] or None
+     for k in ('inspection_end','service_date'):
+      if k in x:
+       val=x[k] or None
+       if val:dt.date.fromisoformat(val)
+       v[k]=val
+     for k in ('mileage','service_km'):
+      if k in x:
+       val=int(x[k]) if x[k] not in ('',None) else None
+       if val is not None and (val<0 or k=='mileage' and v.get('mileage') is not None and val<v['mileage']):raise ValueError('里程无效或低于上次记录')
+       v[k]=val
+    else:
+     if set(x)-{'id','insurance_start','insurance_end'}:raise ValueError('保险设置不能修改其他资料')
+     if v['kind']=='bike' or v.get('insurance_source')=='policies':raise ValueError('已有正式保单时请通过保单核验更新')
+     for k in ('insurance_start','insurance_end'):
+      if k in x:
+       val=x[k] or None
+       if val:dt.date.fromisoformat(val)
+       v[k]=val
+     if v.get('insurance_start') and v.get('insurance_end') and v['insurance_start']>=v['insurance_end']:raise ValueError('保险起止日期无效')
+    c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,path.rsplit('/',1)[-1],{'id':v['id'],'fields':sorted(set(x)-{'id'})});result={}
    elif path=='/api/vehicle':
-    v=vehicle(c,x.get('id'));people=users();au=x.get('authorized',[]);manager=x.get('manager','')
+    v=vehicle(c,x.get('id'));people=users();au=x.get('authorized',v.get('authorized',[]));manager=x.get('manager',v.get('manager',''))
     if not isinstance(au,list) or any(n not in people or people[n].get('role') not in ('viewer','admin') for n in au) or manager and (manager not in people or people[manager].get('role') not in ('admin','viewer')):raise ValueError('员工选择无效')
-    mode=x.get('authorization_mode', 'individual' if au else authorization_mode(v))
+    mode=x.get('authorization_mode', ('individual' if au else 'shared') if 'authorized' in x else authorization_mode(v))
     if mode not in ('shared','individual'):raise ValueError('授权方式无效')
-    v.update(authorized=sorted(set(au)),authorization_mode=mode,manager=manager,enabled=x.get('enabled') is True,verified=x.get('verified') is True)
+    v.update(authorized=sorted(set(au)),authorization_mode=mode,manager=manager,enabled=x.get('enabled',v['enabled']) is True,verified=x.get('verified',v['verified']) is True)
     if v['enabled'] and any(not business.person(n) for n in au):raise ValueError('授权人员必须有有效员工账号及写入权限')
     if v['enabled'] and (not v['verified'] or not any(authorized(c,v,n) for n in people)):raise ValueError('开放前须确认使用条件并设置驾驶授权')
     if 'check_cycle' in x:
@@ -283,11 +336,12 @@ class HTTP(BaseHTTPRequestHandler):
      if val not in allowed:raise ValueError('验车周期无效')
      v['check_cycle']=val or None
     for k in ('insurance_start','insurance_end','inspection_end','service_date'):
-     if k.startswith('insurance_') and v.get('insurance_source')=='policies':continue
+     if k not in x or k.startswith('insurance_') and v.get('insurance_source')=='policies':continue
      val=x.get(k) or None
      if val:dt.date.fromisoformat(val)
      v[k]=val
     for k in ('mileage','service_km'):
+     if k not in x:continue
      val=x.get(k);v[k]=int(val) if val not in ('',None) else None
      if v[k] is not None and v[k]<0:raise ValueError('里程无效')
     if v['insurance_start'] and v['insurance_end'] and v['insurance_start']>v['insurance_end']:raise ValueError('保险起止日期无效')
