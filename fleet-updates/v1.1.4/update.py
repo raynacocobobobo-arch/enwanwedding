@@ -32,6 +32,32 @@ def smoke(origin,rel,version):
 def switch(root,target):
     link=root/'current.new';link.unlink(missing_ok=True);link.symlink_to(target);os.replace(link,root/'current')
 
+def prepare_release_permissions(release):
+    """Allow the actual systemd service account to read the staged release.
+    Do not change the live release, data directory, or symlink targets.
+    """
+    import pwd, grp, stat
+    def setting(name):
+        return subprocess.check_output(['systemctl','show','enwan-fleet.service','--property='+name,'--value'],text=True).strip()
+    user=setting('User')
+    if not user:raise RuntimeError('Cannot determine non-root fleet service User')
+    account=pwd.getpwnam(user)
+    if account.pw_uid==0:raise RuntimeError('Refusing to prepare release for root service')
+    group=setting('Group')
+    gid=(int(group) if group.isdigit() else grp.getgrnam(group).gr_gid) if group else account.pw_gid
+    for parent,dirs,files in os.walk(release,followlinks=False):
+        for path in [pathlib.Path(parent)]+[pathlib.Path(parent)/n for n in dirs+files]:
+            st=path.lstat()
+            if stat.S_ISLNK(st.st_mode):
+                raise RuntimeError('Unexpected symlink in staged release: '+str(path))
+            if not (stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode)):
+                raise RuntimeError('Unexpected file type in staged release: '+str(path))
+            os.chown(path,account.pw_uid,gid,follow_symlinks=False)
+            # Keep existing read/traverse permissions; do not grant world access.
+            mode=(stat.S_IMODE(st.st_mode)&0o755)|0o600
+            if stat.S_ISDIR(st.st_mode):mode|=0o100
+            os.chmod(path,mode,follow_symlinks=False)
+
 def apply(origin):
     if os.geteuid()!=0:raise SystemExit('Run using sudo python3 update.py --apply --origin <production origin>')
     o=urllib.parse.urlsplit(origin)
@@ -48,6 +74,7 @@ def apply(origin):
         try:
             patch(rel)
             (rel/'v114-previous-release').write_text(str(old)+'\n')
+            prepare_release_permissions(rel)
             # Existing server may already fail the public photo path: verify route after switch, not before.
             v,_=read_url(local+'health');assert json.loads(v)['version']=='1.1.3-photo','Wrong live baseline'
             switch(root,rel);switched=True;subprocess.run(['systemctl','restart','enwan-fleet'],check=True)
