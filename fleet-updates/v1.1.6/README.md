@@ -1,0 +1,3 @@
+# Fleet V1.1.6
+
+Upgrade from 1.1.5: split actionable tasks from missing data, send maintenance attention/overdue reminders immediately then every 72 hours, and convert/replace current document photos. Run `sudo python3 update.py --apply --origin https://bjenwan.com`. The installer checks baseline and permissions, rolls back on failed smoke tests. It does not change business data, vehicle authorization, finance roles or AI/notification switches. Pillow/WebP is needed in the service Python for document image processing; preflight warns if missing. Never overwrite historical financial evidence. Production validation remains required.
