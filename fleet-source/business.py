@@ -1,5 +1,5 @@
 """Business state transitions. Model outputs are proposals, never authority."""
-import local_storage
+import local_storage, insurance
 import app, re, datetime as dt, json, hashlib, pathlib, base64, os, secrets, decimal, shutil, unicodedata
 from app import now,stamp,dump,parse,vehicle,log,DATA,ROOT
 
@@ -144,6 +144,7 @@ def mutate(c,path,u,x):
       if key in x:d[key]=text(x[key]);
      start,end=parse(d['starts']),parse(d['ends']);need(start<end and d['number'] and d['kind'] in ('交强险','商业险','其他'),'保单信息无效');d['premium']=amount(d['premium']);need(not c.execute('SELECT 1 FROM policies WHERE vehicle=? AND kind=? AND number=?',(r['vehicle'],d['kind'],d['number'])).fetchone(),'保单已存在');c.execute('INSERT INTO policies VALUES(?,?,?,?,?,?,?,?)',(ident(),r['vehicle'],d['kind'],d['number'],start.isoformat(),end.isoformat(),d['premium'],i))
     case_update(c,i,d,'closed',n,a);d['archive']=archive(c,i);c.execute('UPDATE cases SET data=? WHERE id=?',(dump(d),i))
+    if k=='insurance':insurance.refresh(c,stamp(),r['vehicle'])
    else:raise ValueError('未知审核操作')
   return {}
  raise ValueError('未知业务操作')

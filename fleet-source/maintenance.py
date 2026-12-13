@@ -14,19 +14,16 @@ def events(c,month):
         for n in tiers:emit(v,due-dt.timedelta(days=n),kind,title+'（提前'+str(n)+'天）',ref,'reminder',unverified)
         if due<today:emit(v,today,kind,title+'（已到期 '+due.isoformat()+'）',ref,'overdue',unverified)
     for v in app.vehicles(c):
-        vid=v['id']; rows=c.execute('SELECT kind,starts,ends FROM policies WHERE vehicle=? ORDER BY starts',(vid,)).fetchall()
+        vid=v['id']
         if v['kind']!='bike':
-            for kind in sorted({r['kind'] for r in rows}):
-                rr=[r for r in rows if r['kind']==kind]; active=[r for r in rr if r['starts']<=app.stamp()<r['ends']]; future=[r for r in rr if r['starts']>app.stamp()]
-                if active:
-                    end=max(r['ends'] for r in active)
-                    for r in future:
-                        if r['starts']<=end<r['ends']:end=r['ends']
+            for kind,p in v.get('insurance_by_kind',{}).items():
+                if p['status']=='active':
+                    end=p['current_end']
                     deadline(v,end,'insurance',kind+'到期',kind+':'+end,[60,30,7])
                 else:
                     emit(v,today,'insurance',kind+'当前有效期需确认',kind+':gap','attention',True)
-                    if future:deadline(v,future[0]['ends'],'insurance',kind+'后续保单到期',kind+':'+future[0]['ends'],[60,30,7],True)
-            if not rows:
+                    if p['next_end']:deadline(v,p['next_end'],'insurance',kind+'后续保单到期',kind+':'+p['next_end'],[60,30,7],True)
+            if '交强险' not in v.get('insurance_by_kind',{}):
                 deadline(v,v.get('insurance_end'),'insurance','保险到期（台账）','insurance:'+str(v.get('insurance_end')),[60,30,7],not v.get('verified') or bool(v.get('audit')))
                 if not v.get('insurance_start') or not v.get('insurance_end') or not v['insurance_start']<=today.isoformat()<v['insurance_end'] or v.get('audit'):
                     emit(v,today,'insurance','当前保单资料需确认','insurance:missing','attention',True)

@@ -1,4 +1,4 @@
-import local_storage
+import local_storage, insurance
 import base64,os,json,sqlite3,datetime as dt, pathlib, urllib.request,urllib.parse, mimetypes, secrets, re, sys, hmac, hashlib, csv, io
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from http.cookies import SimpleCookie
@@ -35,6 +35,7 @@ def init():
    c.execute("INSERT INTO settings VALUES('seeded','1')")
   local_storage.seed_documents(DATA,ROOT/'seed',c.execute('SELECT id FROM documents').fetchall())
   business.init(c)
+  insurance.refresh(c,stamp())
 def users():return {'演示员工':{'role':'viewer'},'演示管理员':{'role':'admin'}} if DEMO else read(ACCOUNT/'users.json')['users']
 def identity(cookie):
  if DEMO:
@@ -47,11 +48,11 @@ def identity(cookie):
  except:return None
 def expire():
  with db(True) as c:c.execute("UPDATE bookings SET status='expired' WHERE status='reserved' AND end<=?",(stamp(),))
-def vehicles(c):return [json.loads(r[0]) for r in c.execute('SELECT data FROM vehicles ORDER BY CAST(id AS INTEGER)')]
+def vehicles(c):return [insurance.view(c,json.loads(r[0]),stamp()) for r in c.execute('SELECT data FROM vehicles ORDER BY CAST(id AS INTEGER)')]
 def vehicle(c,i):
  r=c.execute('SELECT data FROM vehicles WHERE id=?',(str(i),)).fetchone()
  if not r:raise ValueError('车辆不存在')
- return json.loads(r[0])
+ return insurance.view(c,json.loads(r[0]),stamp())
 def log(c,u,a,d):c.execute('INSERT INTO audit(at,person,action,detail) VALUES(?,?,?,?)',(stamp(),u,a,dump(d)))
 def driver_group(v):return 'passenger' if v['kind'] in ('car','ev') else v['kind']
 def driver_permissions(c):
@@ -129,7 +130,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.1.6'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.1.7'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -282,6 +283,7 @@ class HTTP(BaseHTTPRequestHandler):
      if val not in allowed:raise ValueError('验车周期无效')
      v['check_cycle']=val or None
     for k in ('insurance_start','insurance_end','inspection_end','service_date'):
+     if k.startswith('insurance_') and v.get('insurance_source')=='policies':continue
      val=x.get(k) or None
      if val:dt.date.fromisoformat(val)
      v[k]=val
