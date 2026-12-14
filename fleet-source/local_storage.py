@@ -1,5 +1,5 @@
 """Local persistent archive and backup utilities. No external file service."""
-import hashlib, json, os, pathlib, shutil, sqlite3, tempfile, datetime
+import hashlib, json, os, pathlib, shutil, sqlite3, tempfile, datetime, re
 
 def digest(path):
     with path.open('rb') as f:
@@ -22,9 +22,17 @@ def seed_documents(data, seed, rows):
             atomic_bytes(target, source.read_bytes())
             if digest(target) != digest(source): raise RuntimeError('历史档案迁移校验失败')
 
+def receipt_recovery_root(data):
+    return pathlib.Path(os.getenv('FLEET_RECEIPT_RECOVERY_DIR') or str(data/'receipt_recovery'))
+
 def evidence_path(data, evidence, case):
-    source = data/evidence['local_path']
-    if case['status'] == 'closed':
+    path=evidence['local_path']
+    if not path:raise ValueError('凭证已完成移交，原件请向接收人核对')
+    source = data/path
+    if path.startswith('receipt_pending/'):
+        if not re.fullmatch(r'receipt_pending/[a-f0-9]{24}/[a-f0-9]{64}\.(pdf|png|jpg|jpeg)',path):raise ValueError('凭证路径异常')
+        if not source.is_file() or digest(source)!=evidence['sha']:source=receipt_recovery_root(data)/path
+    elif case['status'] == 'closed':
         archive = json.loads(case['data']).get('archive')
         if not archive: raise ValueError('已结单事项缺少归档索引，请联系管理员')
         source = data/archive/(evidence['sha']+source.suffix)
@@ -32,17 +40,22 @@ def evidence_path(data, evidence, case):
         raise ValueError('凭证缺失或校验失败，请联系管理员恢复备份')
     return source
 
-def verify(data):
+def verify(data, metadata_only=False):
     with sqlite3.connect(data/'fleet.sqlite') as c:
         c.row_factory=sqlite3.Row
         if c.execute('PRAGMA quick_check').fetchone()[0]!='ok':raise RuntimeError('数据库校验失败')
-        counts={'documents':0,'evidence':0,'closed_archives':0}
+        counts={'documents':0,'evidence':0,'closed_archives':0,'pending_receipts_omitted':0}
         for r in c.execute('SELECT id FROM documents'):
             if not (data/'docs'/r['id']).is_file():raise RuntimeError('档案缺失: '+r['id'])
             counts['documents']+=1
         for k in c.execute('SELECT * FROM cases'):
             for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(k['id'],)):
-                evidence_path(data,e,k); counts['evidence']+=1
+                if e['local_path'].startswith('receipt_pending/') and metadata_only:counts['pending_receipts_omitted']+=1
+                elif e['local_path']:evidence_path(data,e,k)
+                else:
+                    i=c.execute("SELECT i.sha,i.purge_state,b.ack_at FROM receipt_items i JOIN receipt_batches b ON b.id=i.batch_id WHERE i.evidence_id=?",(e['id'],)).fetchone()
+                    if not i or i['sha']!=e['sha'] or not i['ack_at'] or i['purge_state'] not in ('deleting','purged'):raise RuntimeError('已移交凭证索引异常')
+                counts['evidence']+=1
             if k['status']=='closed':
                 d=json.loads(k['data']); manifest=data/d['archive']/'manifest.json'
                 m=json.loads(manifest.read_text());
@@ -60,6 +73,7 @@ def backup(data, dest):
         # All business file mutations use the same writer lock.
         with sqlite3.connect(data/'fleet.sqlite',timeout=30) as lock:
             lock.execute('BEGIN IMMEDIATE')
+            verify(data)
             with sqlite3.connect(data/'fleet.sqlite') as src, sqlite3.connect(tmp/'fleet.sqlite') as out:
                 src.backup(out)
             for name in ('docs','evidence','finance_archive','report.json'):
@@ -67,7 +81,7 @@ def backup(data, dest):
                 if p.is_dir():shutil.copytree(p,tmp/name)
                 elif p.is_file():shutil.copy2(p,tmp/name)
             lock.rollback()
-        counts=verify(tmp)
+        counts=verify(tmp,metadata_only=True)
         atomic_bytes(tmp/'backup_manifest.json',json.dumps(counts,ensure_ascii=False).encode())
         final=dest/('fleet-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f'))
         tmp.rename(final);return final
@@ -76,5 +90,5 @@ def backup(data, dest):
 
 if __name__=='__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['verify','backup']);p.add_argument('data',type=pathlib.Path);p.add_argument('destination',type=pathlib.Path,nargs='?');a=p.parse_args()
-    print(json.dumps(verify(a.data),ensure_ascii=False) if a.action=='verify' else backup(a.data,a.destination))
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['verify','backup']);p.add_argument('data',type=pathlib.Path);p.add_argument('destination',type=pathlib.Path,nargs='?');p.add_argument('--metadata-only',action='store_true');a=p.parse_args()
+    print(json.dumps(verify(a.data,metadata_only=a.metadata_only),ensure_ascii=False) if a.action=='verify' else backup(a.data,a.destination))

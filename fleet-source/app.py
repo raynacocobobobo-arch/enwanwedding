@@ -36,6 +36,8 @@ def init():
    c.execute("INSERT INTO settings VALUES('seeded','1')")
   local_storage.seed_documents(DATA,ROOT/'seed',c.execute('SELECT id FROM documents').fetchall())
   business.init(c)
+  import receipt_handoff
+  receipt_handoff.init(c)
   mileage.init(c)
   places.init(c)
   insurance.refresh(c,stamp())
@@ -276,7 +278,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.11-enwan1'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.12-weekly-receipts'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -285,6 +287,16 @@ class HTTP(BaseHTTPRequestHandler):
    f=ROOT/'static'/('index.html' if path=='/' else path[1:]);self.send(200,f.read_bytes(),mimetypes.guess_type(f)[0]+'; charset=utf-8');return
   u=identity(self.headers.get('Cookie',''))
   if not u:self.send(401,{'error':'请从恩万工作台登录'});return
+  if path.startswith('/api/receipt_package/'):
+   import receipt_handoff
+   if not receipt_handoff.allowed(u):self.send(403,{'error':'无凭证移交权限'});return
+   parts=path.split('/')
+   if len(parts)!=5 or not re.fullmatch(r'\d{8}(?:-\d+)?',parts[3]) or not parts[4].isdigit():raise ValueError('分包参数错误')
+   bid=parts[3];part=int(parts[4])
+   with db() as c:raw=receipt_handoff.package(c,u,bid,part)
+   self.send(200,raw,'application/zip',{'Content-Disposition':'attachment; filename="fleet-receipts-'+bid+'-part'+str(part)+'.zip"'})
+   with db(True) as c:receipt_handoff.downloaded(c,u,bid,part)
+   return
   if path=='/api/places_search':
    if not u['write']:self.send(403,{'error':'无地点搜索权限'});return
    self.send(200,{'places':places.search(q.get('q',[''])[0],q.get('city',[os.getenv('FLEET_AMAP_CITY','任丘市')])[0],u['name'])});return
@@ -355,6 +367,8 @@ class HTTP(BaseHTTPRequestHandler):
      import maintenance
      result['maintenance_today']=[e for e in maintenance.events(c,now().strftime('%Y-%m')) if e['date']==now().date().isoformat() and e['phase']!='done']
     if business.finance(u):result['documents']=[dict(r) for r in c.execute('SELECT * FROM documents')]
+    import receipt_handoff
+    result['receipt_handoff']=receipt_handoff.state(c,u)
     self.send(200,result);return
    if path.startswith('/api/evidence/'):
     key=path.split('/')[-1];r=c.execute('SELECT * FROM evidence WHERE id=?',(key,)).fetchone();allowed={k['id'] for k in business.state(c,u)['cases']}
@@ -404,6 +418,9 @@ class HTTP(BaseHTTPRequestHandler):
   with db(True) as c:
    if path=='/api/place_select':
     result=places.select(c,x,name,u['admin'])
+   elif path=='/api/receipt_ack':
+    import receipt_handoff
+    result=receipt_handoff.acknowledge(c,u,x)
    elif path in ('/api/handover','/api/custody','/api/case','/api/violation_preview'):
     result=business.mutate(c,path,u,x)
    elif path=='/api/book':

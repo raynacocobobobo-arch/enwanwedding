@@ -65,6 +65,9 @@ def valid_notice(c,r):
  if parts[0]=='book':
   b=c.execute('SELECT * FROM bookings WHERE id=?',(parts[1],)).fetchone()
   return bool(b and b['status'] not in ('cancelled','expired') and r['person'] in app.booking_recipients(app.vehicle(c,b['vehicle'])))
+ if parts[0]=='receipts':
+  import receipt_handoff
+  return len(parts)>=3 and receipt_handoff.valid_notice(c,parts[1],r['person'])
  if parts[0]=='weekly-report':return r['person'] in weekly_report.admins() and parts[1]==weekly_report.bounds()[0].isoformat()
  if parts[0]=='weekly-check':return r['person'] in weekly_report.admins() and parts[1]==mileage.week_start(now().date()).isoformat() and any(mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=now().date().isoformat() for v in vehicles(c))
  if key.startswith('maint-repeat|'):
@@ -117,6 +120,10 @@ def deliver():
   with db(True) as c:c.execute('UPDATE notices SET state=?,attempts=attempts+1,next=?,updated=? WHERE key=?',(state,(now()+dt.timedelta(minutes=15)).isoformat(),stamp(),r['key']))
 if __name__=='__main__':
  app.init();app.expire();mileage.process_routes()
+ import receipt_handoff
+ if '--dry' not in sys.argv:
+  try:receipt_handoff.run(None if DRY else queue)
+  except Exception as e:print('凭证移交任务异常：'+type(e).__name__,file=sys.stderr)
  if DRY:print('通知未启用；不会生成待发送队列')
  else:generate();deliver()
  import document_images

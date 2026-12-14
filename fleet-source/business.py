@@ -73,12 +73,21 @@ def file_save(c,i,x,n,category):
  except:raise ValueError('文件编码错误')
  need(0<len(raw)<=10_000_000 and raw.startswith(sigs[ext]),'文件类型或大小不正确');sha=hashlib.sha256(raw).hexdigest();existing=c.execute('SELECT id FROM evidence WHERE case_id=? AND sha=?',(i,sha)).fetchone()
  if existing:return existing[0]
- key=ident();p=DATA/'evidence'/i/(sha+ext);p.parent.mkdir(parents=True,exist_ok=True);local_storage.atomic_bytes(p,raw);need(hashlib.sha256(p.read_bytes()).hexdigest()==sha,'文件保存失败');c.execute('INSERT INTO evidence VALUES(?,?,?,?,?,?,?,?)',(key,i,name,sha,category,stamp(),n,str(p.relative_to(DATA))));return key
+ key=ident()
+ if row(c,'cases',i)['kind']=='insurance' and ext=='.pdf':
+  p=DATA/'evidence'/i/(sha+ext);local_storage.atomic_bytes(p,raw)
+ else:
+  import receipt_handoff
+  p=DATA/'receipt_pending'/i/(sha+ext);receipt_handoff.store(str(p.relative_to(DATA)),raw)
+ need(hashlib.sha256(p.read_bytes()).hexdigest()==sha,'文件保存失败');c.execute('INSERT INTO evidence VALUES(?,?,?,?,?,?,?,?)',(key,i,name,sha,category,stamp(),n,str(p.relative_to(DATA))));return key
 
 def archive(c,i):
  # Local financial archive is the authoritative archive.
  r=row(c,'cases',i);base=DATA/'finance_archive'/r['vehicle']/r['kind']/i;base.mkdir(parents=True,exist_ok=True);files=[]
  for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(i,)):
+  if e['local_path'].startswith('receipt_pending/') or not e['local_path']:
+   if e['local_path']:local_storage.evidence_path(DATA,e,r)
+   files.append({'id':e['id'],'name':e['name'],'sha256':e['sha'],'retention':'weekly_handoff'});continue
   src=DATA/e['local_path'];need(src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==e['sha'],'凭证缺失或校验失败');dest=base/(e['sha']+src.suffix);local_storage.atomic_bytes(dest,src.read_bytes());need(hashlib.sha256(dest.read_bytes()).hexdigest()==e['sha'],'归档校验失败');files.append({'id':e['id'],'name':e['name'],'sha256':e['sha'],'file':dest.name})
  need(files or r['kind']=='violation','缺少归档原件');payload={'case':r,'evidence':files,'events':[dict(e) for e in c.execute('SELECT * FROM extra_events WHERE case_id=? ORDER BY at,rowid',(i,))]};local_storage.atomic_bytes(base/'manifest.json',dump(payload).encode());return str(base.relative_to(DATA))
 
@@ -88,7 +97,7 @@ def state(c,u):
   k=dict(r);d=json.loads(k['data']);allowed=finance(u) if k['kind'] in ('expense','insurance') else u['admin'] or k['owner']==n or d.get('assigned')==n
   if allowed:
    if k['kind']=='violation' and not u['admin']:d={a:b for a,b in d.items() if a not in ('matches','assignment_reason','dedup')}
-   k['data']=d;k['files']=[{a:e[a] for a in ('id','name','category')} for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(k['id'],))];cs.append(k)
+   k['data']=d;k['files']=[{a:e[a] for a in ('id','name','category')} for e in c.execute("SELECT * FROM evidence WHERE case_id=? AND local_path!=''",(k['id'],))];cs.append(k)
  return {'cases':cs,'finance':finance(u),'custody':[dict(r) for r in c.execute('SELECT * FROM custody')] if finance(u) else [],'loans':[dict(r) for r in c.execute('SELECT * FROM loans ORDER BY out_at DESC')] if finance(u) else [],'people':[n for n in app.users() if person(n)]}
 
 def mutate(c,path,u,x):
