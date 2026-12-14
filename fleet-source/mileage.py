@@ -104,12 +104,12 @@ def finish(c,v,b,person,km,parking,extra=''):
 
 def week_start(day):return day-dt.timedelta(days=day.weekday())
 def weekly_due(c,v):
-    today=app.now().date();start=week_start(today);fri=start+dt.timedelta(days=4)
+    today=app.now().date();start=week_start(today)
     r=latest(c,v['id'],'weekly')
-    return (fri+dt.timedelta(days=7) if r and app.parse(r['at']).date()>=start else fri).isoformat()
+    return (start+dt.timedelta(days=7) if r and app.parse(r['at']).date()>=start else start).isoformat()
 
 def weekly_required(c,v):
-    return enabled(v) and (bool(v.get('enabled')) or bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone()))
+    return enabled(v)  # Include stopped/unopened motor vehicles in physical checks.
 
 def state(c,v):
     if not enabled(v):return {'mileage_required':False}

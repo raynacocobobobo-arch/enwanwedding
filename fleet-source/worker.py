@@ -21,11 +21,10 @@ def generate():
     queue(c,'overdue:'+b['id']+':'+ds+':'+driver,driver,f'{label} 已超出预约时间，请还车或办理续用。')
     for nxt in c.execute("SELECT * FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(b['vehicle'],(n+dt.timedelta(minutes=30)).isoformat(),stamp())).fetchall():
      for p in {nxt['person'],v.get('manager')}:queue(c,'collision:'+b['id']+':'+nxt['id']+':'+str(p),p,f'{label} 尚未归还，可能影响下一次预约，请协调。')
-  admins=weekly_report.admins();start=mileage.week_start(today);fri=start+dt.timedelta(days=4)
-  if today>=fri:
-   due=[v['name'] for v in vs.values() if mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=ds]
-   if due:
-    for person in admins:queue(c,'weekly-check:'+start.isoformat()+':'+person,person,'本周里程核对：尚有 '+str(len(due))+' 辆待现场确认。请打开安全与保养。')
+  admins=weekly_report.admins();start=mileage.week_start(today)
+  due=[v['name'] for v in vs.values() if mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=ds]
+  if due:
+   for person in admins:queue(c,'weekly-check:'+start.isoformat()+':'+person,person,'周一实车里程核对：尚有 '+str(len(due))+' 辆待核对（'+ '、'.join(due)+'）。请到车辆现场查看仪表盘，在安全与保养登记。')
   report=weekly_report.report(c,today)
   for person in admins:
    queue(c,'weekly-report:'+report['start']+':'+person,person,weekly_message(report,person))
@@ -105,6 +104,10 @@ def deliver():
   try:
    if r['key'].startswith('weekly-report:'):
     with db() as c:r['message']=weekly_message(weekly_report.report(c),r['person'])
+   if r['key'].startswith('weekly-check:'):
+    with db() as c:
+     due=[v['name'] for v in vehicles(c) if mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=now().date().isoformat()]
+    r['message']='周一实车里程核对：尚有 '+str(len(due))+' 辆待核对（'+'、'.join(due)+'）。请现场查看仪表盘，在安全与保养登记。'
    uid=nm.get(r['person'],set())
    if len(uid)!=1:raise ValueError('员工映射不存在或不唯一')
    res=request('https://qyapi.weixin.qq.com/cgi-bin/message/send?'+urllib.parse.urlencode({'access_token':tk}),{'touser':next(iter(uid)),'msgtype':'text','agentid':1000026,'text':{'content':'【恩万车辆】\n'+r['message']+'\n'+BASE+('?' + urllib.parse.urlencode({'case':r['key'].split(':')[1]}) if r['key'].startswith('case:') else '')}})
