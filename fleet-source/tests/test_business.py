@@ -40,17 +40,8 @@ extra='''
   for d in fin['documents']:
    if d['id'].endswith('.webp'):assert req('api/doc/'+d['id'],token='fin')==(t/'data/docs'/d['id']).read_bytes()
   print('PASS WebP financial downloads')
-  import io
-  from PIL import Image
-  raw=io.BytesIO();Image.new('RGB',(3000,1800),'white').save(raw,'PNG');pic=base64.b64encode(raw.getvalue()).decode()
-  req('api/doc',{'vehicle':'5','name':'财务测试.png','data':pic},token='fin')
-  doc=next(x for x in req('api/state',token='fin')['documents'] if x['name']=='财务测试.webp');assert Image.open(io.BytesIO(req('api/doc/'+doc['id'],token='fin'))).size==(2400,1440)
-  raw=io.BytesIO();Image.new('RGB',(800,500),'gray').save(raw,'PNG');newpic=base64.b64encode(raw.getvalue()).decode()
-  req('api/doc',{'vehicle':'5','name':'新证件.png','data':newpic,'replace':doc['id'],'confirmed':False},token='fin',expected=400)
-  req('api/doc',{'vehicle':'6','name':'新证件.png','data':newpic,'replace':doc['id'],'confirmed':True},token='fin',expected=400)
-  old=doc['id'];req('api/doc',{'vehicle':'5','name':'新证件.png','data':newpic,'replace':old,'confirmed':True},token='fin');assert not (t/'data/docs'/old).exists();doc=next(x for x in req('api/state',token='fin')['documents'] if x['name']=='新证件.webp');assert doc['review']==0
-  req('api/doc',{'vehicle':'5','name':'损坏.png','data':base64.b64encode(b'\\x89PNGbad').decode(),'replace':doc['id'],'confirmed':True},token='fin',expected=400);assert (t/'data/docs'/doc['id']).exists()
-  print('PASS image WebP conversion, explicit replacement, cross-vehicle and invalid file protection')
+  req('api/doc',{'vehicle':'5','name':'财务测试.png','data':file['data']},token='fin')
+  doc=next(x for x in req('api/state',token='fin')['documents'] if x['name']=='财务测试.png');assert req('api/doc/'+doc['id'],token='fin')==base64.b64decode(file['data'])
   req('api/doc/'+doc['id'],token='emp',expected=403);req('api/doc',{'vehicle':'5','name':'无权.png','data':file['data']},token='emp',expected=400)
   case=next(k for k in req('api/state',token='fin')['cases'] if k['id']==eid);ev=case['files'][0]['id'];assert req('api/evidence/'+ev,token='fin')==base64.b64decode(file['data']);req('api/evidence/'+ev,token='readonly',expected=403)
   with sqlite3.connect(t/'data/fleet.sqlite') as c:

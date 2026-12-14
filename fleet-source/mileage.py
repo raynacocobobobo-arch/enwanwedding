@@ -86,11 +86,10 @@ def prepare(c,v,bid,person,km,addresses,origin=""):
 
 def finish(c,v,b,person,km,parking,extra=''):
     if not enabled(v):return
-    end=parse_km(km);start=c.execute("SELECT km FROM mileage_readings WHERE booking=? AND kind='start'",(b['id'],)).fetchone()
+    end=reading(c,v,person,'return',km,b['id']);start=c.execute("SELECT km FROM mileage_readings WHERE booking=? AND kind='start'",(b['id'],)).fetchone()
     baseline=c.execute('SELECT * FROM mileage_start_baselines WHERE booking=?',(b['id'],)).fetchone()
     if not start and baseline and baseline['km'] is not None:start=baseline
     if start and start['km'] is not None and end<start['km']:raise ValueError('还车里程不能低于出车里程，请核对仪表盘累计里程')
-    end=reading(c,v,person,'return',end,b['id'])
     row=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(b['id'],)).fetchone()
     places.touch(c,parking,person)
     if not start or not row or (baseline and baseline['source'] in ('legacy','unknown')) or end<start['km'] or not c.execute("SELECT accepted FROM mileage_reading_details WHERE booking=? AND kind='return'",(b['id'],)).fetchone()[0]:
@@ -116,7 +115,7 @@ def weekly_required(c,v):
 def state(c,v):
     if not enabled(v):return {'mileage_required':False}
     r=latest(c,v['id']);a=latest(c,v['id'],'weekly')
-    return {'mileage_required':True,'last_mileage':r['km'] if r else v.get('mileage'),'last_mileage_source':r['kind'] if r else 'legacy','last_mileage_at':r['at'] if r else None,'last_weekly':a['at'] if a else None,'weekly_due':weekly_due(c,v),'weekly_required':weekly_required(c,v)}
+    return {'mileage_required':True,'last_mileage':r['km'] if r else v.get('mileage'),'last_mileage_source':r['kind'] if r else 'legacy','last_mileage_at':r['at'] if r else None,'last_weekly':a['at'] if a else None,'last_weekly_person':a['person'] if a else None,'weekly_due':weekly_due(c,v),'weekly_required':weekly_required(c,v)}
 
 class MapTemporary(ValueError):pass
 
@@ -195,7 +194,6 @@ def process_routes(limit=5):
     for r in rows:
         try:
             with app.db() as c:v=app.vehicle(c,r['vehicle'])
-            if v['kind']=='truck':raise ValueError('货车路线需要核实货车限行规则')
             metres=estimate(r);reason='';status='normal' if r['actual_km']*10000<=metres*11 else 'excess'
         except MapTemporary:
             with app.db(True) as c:
