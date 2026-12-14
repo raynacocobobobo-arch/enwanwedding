@@ -8,6 +8,11 @@ def init(c):
     c.execute('CREATE INDEX IF NOT EXISTS mileage_vehicle_at ON mileage_readings(vehicle,at)')
     c.execute('CREATE UNIQUE INDEX IF NOT EXISTS mileage_booking_kind ON mileage_readings(booking,kind) WHERE booking IS NOT NULL')
     c.execute('''CREATE TABLE IF NOT EXISTS mileage_routes(booking TEXT PRIMARY KEY,origin TEXT,destinations TEXT,parking TEXT,status TEXT NOT NULL,metres INTEGER,actual_km INTEGER,reason TEXT,updated TEXT NOT NULL)''')
+    # Sidecar metadata keeps the V1.2.1 core tables insert-compatible on rollback.
+    c.execute('CREATE TABLE IF NOT EXISTS mileage_reading_flags(id TEXT PRIMARY KEY,accepted INTEGER NOT NULL)')
+    c.execute("CREATE TABLE IF NOT EXISTS mileage_route_meta(booking TEXT PRIMARY KEY,original TEXT,extra TEXT NOT NULL DEFAULT '[]',attempts INTEGER NOT NULL DEFAULT 0,retry_at TEXT,reviewed INTEGER NOT NULL DEFAULT 0)")
+    c.execute('CREATE VIEW IF NOT EXISTS mileage_reading_details AS SELECT r.*,r.rowid AS rid_order,COALESCE(f.accepted,1) AS accepted FROM mileage_readings r LEFT JOIN mileage_reading_flags f ON f.id=r.id')
+    c.execute("CREATE VIEW IF NOT EXISTS mileage_route_details AS SELECT r.*,m.original,COALESCE(m.extra,'[]') AS extra,COALESCE(m.attempts,0) AS attempts,m.retry_at,COALESCE(m.reviewed,0) AS reviewed FROM mileage_routes r LEFT JOIN mileage_route_meta m ON m.booking=r.booking")
     c.execute("INSERT OR IGNORE INTO settings VALUES('mileage_started',?)",(app.stamp(),))
 
 
@@ -19,23 +24,25 @@ def parse_km(value):
     return int(value)
 
 def latest(c,vid,kind=None):
-    return c.execute('SELECT * FROM mileage_readings WHERE vehicle=?'+(' AND kind=?' if kind else '')+' ORDER BY at DESC,rowid DESC LIMIT 1',(vid,kind) if kind else (vid,)).fetchone()
+    return c.execute('SELECT * FROM mileage_reading_details WHERE vehicle=? AND accepted=1'+(' AND kind=?' if kind else '')+' ORDER BY at DESC,rid_order DESC LIMIT 1',(vid,kind) if kind else (vid,)).fetchone()
 
 def issue(c,vid,ref,description,person,kind="里程"):
     iid='mileage-'+ref
     c.execute('INSERT OR IGNORE INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(iid,vid,kind,description,person,app.stamp(),'open','',''))
 
-def reading(c,v,person,kind,value,booking=None):
+def reading(c,v,person,kind,value,booking=None,active=False):
     if not enabled(v):return None
     km=parse_km(value);prev=latest(c,v['id']);delta=km-prev['km'] if prev else None
     rid=secrets.token_hex(12);now=app.stamp()
     # An independent physical check can correct an erroneous earlier self-report;
     # preserve both originals and flag the discrepancy instead of destroying evidence.
     if delta is not None and delta<0 and kind=='start':raise ValueError('里程低于上次登记，请核实；确有异常请联系管理员核对')
+    accepted=not (kind=='return' and delta is not None and delta<0)
     c.execute('INSERT INTO mileage_readings VALUES(?,?,?,?,?,?,?,?,?)',(rid,v['id'],booking,kind,person,now,km,prev['id'] if prev else None,delta))
+    c.execute('INSERT INTO mileage_reading_flags VALUES(?,?)',(rid,int(accepted)))
     if kind=='start' and delta is not None and delta>0:
         issue(c,v['id'],rid,f'未登记里程 {delta} km（上次 {prev["km"]}，本次出车 {km}），请核实期间用车',person)
-    if kind=='weekly' and delta not in (None,0):
+    if kind=='weekly' and delta not in (None,0) and (not active or delta<0):
         issue(c,v['id'],rid,f'实车核对差异 {delta:+d} km（系统 {prev["km"]}，实车 {km}），请核实',person)
     if kind=='return' and delta is not None and delta<0:
         issue(c,v['id'],rid,f'还车里程倒退 {abs(delta)} km，请核实登记错误或仪表异常',person)
@@ -43,8 +50,9 @@ def reading(c,v,person,kind,value,booking=None):
         issue(c,v['id'],rid,f'首次出车里程与旧台账不同（旧 {v["mileage"]}，本次 {km}），请首次实车核对',person,'里程资料')
     if not prev and kind=='weekly' and v.get('mileage') is not None and km!=v['mileage']:
         issue(c,v['id'],rid,f'首次实车核对：旧台账 {v["mileage"]} km，实车 {km} km（历史差异待核实）',person)
-    v['mileage']=km
-    c.execute('UPDATE vehicles SET data=? WHERE id=?',(app.dump(v),v['id']))
+    if accepted:
+        v['mileage']=km
+        c.execute('UPDATE vehicles SET data=? WHERE id=?',(app.dump(v),v['id']))
     app.log(c,person,'mileage_'+kind,{'vehicle':v['id'],'reading':rid,'booking':booking,'km':km,'previous':prev['id'] if prev else None})
     return km
 
@@ -56,62 +64,70 @@ def destination_list(value):
 
 def prepare(c,v,bid,person,km,addresses,origin=""):
     if not enabled(v):return
+    known=places.snapshot(c,v.get('parking_ref') or v.get('parking') or '')
+    requested=places.snapshot(c,origin or '')
+    if places.REF.fullmatch(known or ''):
+        if requested and requested!=known:raise ValueError('出发地已确认，如有变化请管理员核实停车位置')
+        origin=known
+    else:origin=requested or known
+    dest=[places.snapshot(c,a) for a in destination_list(addresses)]
+    if not dest:dest=['未定位']
     reading(c,v,person,'start',km,bid)
-    c.execute('INSERT INTO mileage_routes VALUES(?,?,?,?,?,?,?,?,?)',(bid,places.snapshot(c,origin or v.get('parking_ref') or v.get('parking') or ''),app.dump([places.snapshot(c,a) for a in destination_list(addresses)]),None,'open',None,None,'',app.stamp()))
+    original=app.dump({'origin':origin,'destinations':dest})
+    c.execute('INSERT INTO mileage_routes VALUES(?,?,?,?,?,?,?,?,?)',(bid,origin,app.dump(dest),None,'open',None,None,'',app.stamp()))
+    c.execute('INSERT INTO mileage_route_meta(booking,original) VALUES(?,?)',(bid,original))
+    for ref in [origin,*dest]:places.touch(c,ref,person)
 
 def finish(c,v,b,person,km,parking,extra=''):
     if not enabled(v):return
     end=reading(c,v,person,'return',km,b['id']);start=c.execute("SELECT km FROM mileage_readings WHERE booking=? AND kind='start'",(b['id'],)).fetchone()
     row=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(b['id'],)).fetchone()
-    if not start or not row or end<start['km']:
+    places.touch(c,parking,person)
+    if not start or not row or end<start['km'] or not c.execute("SELECT accepted FROM mileage_reading_details WHERE booking=? AND kind='return'",(b['id'],)).fetchone()[0]:
         issue(c,v['id'],b['id'],'本次用车里程无法完整核算（出车记录缺失或里程倒退），请核实',person)
         c.execute("UPDATE mileage_routes SET status='unverified',reason='起止里程不完整',updated=? WHERE booking=?",(app.stamp(),b['id']))
         return
-    dest=json.loads(row['destinations'])+[places.snapshot(c,a) for a in destination_list(extra)]
-    if len(dest)>8:raise ValueError('最多8个目的地')
-    c.execute("UPDATE mileage_routes SET destinations=?,parking=?,actual_km=?,status='pending',updated=? WHERE booking=?",(app.dump(dest),parking,end-start['km'],app.stamp(),b['id']))
+    additions=[places.snapshot(c,a) for a in destination_list(extra)]
+    # Additions are claims, not automatic authorization to increase the original allowance.
+    for ref in additions:places.touch(c,ref,person)
+    c.execute("INSERT INTO mileage_route_meta(booking,extra) VALUES(?,?) ON CONFLICT(booking) DO UPDATE SET extra=excluded.extra",(b['id'],app.dump(additions)))
+    c.execute("UPDATE mileage_routes SET parking=?,actual_km=?,status='pending',updated=? WHERE booking=?",(parking,end-start['km'],app.stamp(),b['id']))
+    if additions:issue(c,v['id'],b['id']+'-extra','途中新增公务地点，待核实后方可调整合理里程',person)
 
+def week_start(day):return day-dt.timedelta(days=day.weekday())
 def weekly_due(c,v):
+    today=app.now().date();start=week_start(today);fri=start+dt.timedelta(days=4)
     r=latest(c,v['id'],'weekly')
-    if r:return (app.parse(r['at']).date()+dt.timedelta(days=7)).isoformat()
-    return c.execute("SELECT value FROM settings WHERE key='mileage_started'").fetchone()[0][:10]
+    return (fri+dt.timedelta(days=7) if r and app.parse(r['at']).date()>=start else fri).isoformat()
+
+def weekly_required(c,v):
+    return enabled(v) and (bool(v.get('enabled')) or bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone()))
 
 def state(c,v):
     if not enabled(v):return {'mileage_required':False}
     r=latest(c,v['id']);a=latest(c,v['id'],'weekly')
-    return {'mileage_required':True,'last_mileage':r['km'] if r else None,'last_weekly':a['at'] if a else None,'weekly_due':weekly_due(c,v)}
+    return {'mileage_required':True,'last_mileage':r['km'] if r else None,'last_weekly':a['at'] if a else None,'weekly_due':weekly_due(c,v),'weekly_required':weekly_required(c,v)}
+
+class MapTemporary(ValueError):pass
 
 def amap(path,params):
     key=os.getenv('FLEET_AMAP_KEY','').strip()
-    if not key:raise ValueError('高德接口未配置')
+    if not key:raise MapTemporary('高德接口未配置')
     url='https://restapi.amap.com/'+path+'?'+urllib.parse.urlencode(dict(params,key=key))
     try:
         with urllib.request.urlopen(url,timeout=8) as r:j=json.load(r)
-    except Exception:raise ValueError('高德接口暂不可用') from None
-    if j.get('status')!='1':raise ValueError('高德接口未成功返回')
+    except Exception:raise MapTemporary('高德接口暂不可用') from None
+    if j.get('status')!='1':raise MapTemporary('高德接口未成功返回')
     return j
 
 def coordinate(address):
     with app.db() as c:p=places.resolve(c,address)
     if p:return p['location']
-    aliases=json.loads(os.getenv('FLEET_AMAP_LOCATIONS_JSON','{}'))
-    if address in aliases:address=aliases[address]
-    if not address or not isinstance(address,str):raise ValueError('缺少已确认的出发地或目的地')
-    if re.fullmatch(r'-?\d{1,3}(?:\.\d+)?,-?\d{1,2}(?:\.\d+)?',address):return address
-    # Avoid guessing company aliases and ambiguous city-only results.
-    if address in ('公司主楼','恩万2号库','公司','其他','未确认','未定位'):raise ValueError('内部停车位置尚未配置实际地址')
-    j=amap('v3/geocode/geo',{'address':address});r=j.get('geocodes',[])
-    if len(r)!=1 or r[0].get('level') in ('国家','省','市','区县','乡镇','村庄','未知') or not isinstance(r[0].get('location'),str):raise ValueError('地址无法唯一定位')
-    return r[0]['location']
+    raise ValueError('地点尚未通过高德确认')
 
 def estimate(row):
     destinations=json.loads(row['destinations'])
     if not row['origin'] or not row['parking'] or not destinations:raise ValueError('出发地、目的地或还车地点待补')
-    # Origin and return must be selected POIs or explicitly configured aliases.
-    aliases=json.loads(os.getenv('FLEET_AMAP_LOCATIONS_JSON','{}'))
-    for endpoint in (row['origin'],row['parking']):
-        with app.db() as c:confirmed=places.resolve(c,endpoint)
-        if not confirmed and endpoint not in aliases:raise ValueError('停车地点尚未确认坐标')
     pts=[coordinate(x) for x in [row['origin'],*destinations,row['parking']]]
     total=0
     for a,b in zip(pts,pts[1:]):
@@ -125,16 +141,24 @@ def estimate(row):
 
 def process_routes(limit=5):
     # Network requests are deliberately outside SQLite write transactions.
-    with app.db() as c:rows=[dict(r) for r in c.execute("SELECT r.*,b.vehicle,b.person FROM mileage_routes r JOIN bookings b ON b.id=r.booking WHERE r.status='pending' ORDER BY r.updated LIMIT ?",(limit,))]
+    with app.db() as c:rows=[dict(r) for r in c.execute("SELECT r.*,b.vehicle,b.person FROM mileage_route_details r JOIN bookings b ON b.id=r.booking WHERE r.status='pending' AND (r.retry_at IS NULL OR r.retry_at<=?) ORDER BY r.updated LIMIT ?",(app.stamp(),limit))]
     for r in rows:
         try:
             with app.db() as c:v=app.vehicle(c,r['vehicle'])
             if v['kind']=='truck':raise ValueError('货车路线需要核实货车限行规则')
             metres=estimate(r);reason='';status='normal' if r['actual_km']*10000<=metres*11 else 'excess'
+        except MapTemporary:
+            with app.db(True) as c:
+                if r['attempts']<5:
+                    changed=c.execute("UPDATE mileage_routes SET reason='高德暂不可用，自动重试' WHERE booking=? AND status='pending' AND updated=?",(r['booking'],r['updated'])).rowcount
+                    if changed:c.execute("INSERT INTO mileage_route_meta(booking,attempts,retry_at) VALUES(?,?,?) ON CONFLICT(booking) DO UPDATE SET attempts=excluded.attempts,retry_at=excluded.retry_at",(r['booking'],r['attempts']+1,(app.now()+dt.timedelta(minutes=15*2**r['attempts'])).isoformat()))
+                    continue
+            metres=None;reason='高德多次调用失败，路线待核实';status='unverified'
         except (ValueError,TypeError,KeyError,OverflowError):metres=None;reason='路线待核实（地址或地图服务不可用）';status='unverified'
         with app.db(True) as c:
             changed=c.execute("UPDATE mileage_routes SET metres=?,status=?,reason=?,updated=? WHERE booking=? AND status='pending' AND updated=?",(metres,status,reason,app.stamp(),r['booking'],r['updated'])).rowcount
             if not changed:continue
+            c.execute('UPDATE mileage_route_meta SET retry_at=NULL WHERE booking=?',(r['booking'],))
             iid='mileage-'+r['booking']+'-route'
             if status=='normal':
                 c.execute("UPDATE issues SET status='closed',result='重新核算在合理范围内',closed=? WHERE id=? AND status='open'",(app.stamp(),iid))

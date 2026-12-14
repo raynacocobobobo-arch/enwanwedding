@@ -15,7 +15,7 @@ def events(c,month):
         if due<today:emit(v,today,kind,title+'（已到期 '+due.isoformat()+'）',ref,'overdue',unverified)
     for v in app.vehicles(c):
         vid=v['id']
-        if mileage.enabled(v):
+        if mileage.weekly_required(c,v):
             due=dt.date.fromisoformat(mileage.weekly_due(c,v)); emit(v,due,'mileage','每周里程核对','mileage:'+due.isoformat())
             if due<today:emit(v,today,'mileage','每周里程核对逾期','mileage:'+due.isoformat(),'overdue')
             for r in c.execute("SELECT at FROM mileage_readings WHERE vehicle=? AND kind='weekly' AND at LIKE ?",(vid,month+'%')):

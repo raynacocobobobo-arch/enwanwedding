@@ -1,5 +1,5 @@
 """Idempotent notifications; no automatic AI decisions or production DB writes outside fleet."""
-import maintenance,recognition,business,app,mileage,datetime as dt,urllib.request,urllib.parse,json,os,sys,pathlib
+import maintenance,recognition,business,app,mileage,weekly_report,datetime as dt,urllib.request,urllib.parse,json,os,sys,pathlib
 from app import db,now,stamp,vehicles,read,HOME,BASE
 DRY=os.getenv('FLEET_NOTIFY','0')!='1' or '--dry' in sys.argv
 
@@ -18,8 +18,15 @@ def generate():
     queue(c,'overdue:'+b['id']+':'+ds+':'+driver,driver,f'{label} 已超出预约时间，请还车或办理续用。')
     for nxt in c.execute("SELECT * FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(b['vehicle'],(n+dt.timedelta(minutes=30)).isoformat(),stamp())).fetchall():
      for p in {nxt['person'],v.get('manager')}:queue(c,'collision:'+b['id']+':'+nxt['id']+':'+str(p),p,f'{label} 尚未归还，可能影响下一次预约，请协调。')
+  admins=weekly_report.admins();start=mileage.week_start(today);fri=start+dt.timedelta(days=4)
+  if today>=fri:
+   due=[v['name'] for v in vs.values() if mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=ds]
+   if due:
+    for person in admins:queue(c,'weekly-check:'+start.isoformat()+':'+person,person,'本周里程核对：尚有 '+str(len(due))+' 辆待现场确认。请打开安全与保养。')
+  report=weekly_report.report(c,today)
+  for person in admins:queue(c,'weekly-report:'+report['start']+':'+person,person,f'上周车辆总结（{report["start"]}—{report["end"]}）：完成 {report["trips"]} 次，登记 {report["km"]} km，超额待核算 {report["excess"]} km，路线未核实 {report["unknown"]} 次，已核对 {report["checked"]} 辆，已归档费用 {report["expense"]:.2f} 元。高频地点建议 {len(report["recommendations"])} 个，打开管理查看。')
   for e in maintenance.events(c,month):
-   if e['date']!=ds or e['phase']=='done' or e['kind']=='safety':continue
+   if e['date']!=ds or e['phase']=='done' or e['kind'] in ('safety','mileage'):continue
    v=vs[e['vehicle']]
    for person in maintenance.recipients(v):
     msg=v['name']+' '+v['plate']+'：'+e['title']+('，资料待确认' if e['unverified'] else '')+'。请在车辆日历查看。'
@@ -51,6 +58,8 @@ def generate():
    queue(c,f"loan:{l['id']}:{ds}",l['person'],'车辆证件已超过预计归还时间，请将实物交回财务。')
 def valid_notice(c,r):
  key=r['key'];parts=key.split(':')
+ if parts[0]=='weekly-report':return r['person'] in weekly_report.admins() and parts[1]==weekly_report.bounds()[0].isoformat()
+ if parts[0]=='weekly-check':return r['person'] in weekly_report.admins() and parts[1]==mileage.week_start(now().date()).isoformat() and any(mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=now().date().isoformat() for v in vehicles(c))
  if key.startswith('maint-repeat|'):
   return any(key.startswith(repeat_key(e,r['person'])) and e['date']==now().date().isoformat() and e['phase'] in ('attention','overdue') and r['person'] in maintenance.recipients(app.vehicle(c,e['vehicle'])) for e in maintenance.events(c,now().strftime('%Y-%m')))
  if key.startswith('maint|'):
