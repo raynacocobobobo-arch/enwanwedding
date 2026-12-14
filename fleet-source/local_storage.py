@@ -23,7 +23,15 @@ def seed_documents(data, seed, rows):
             if digest(target) != digest(source): raise RuntimeError('历史档案迁移校验失败')
 
 def receipt_recovery_root(data):
-    return pathlib.Path(os.getenv('FLEET_RECEIPT_RECOVERY_DIR') or str(data/'receipt_recovery'))
+    configured=os.getenv('FLEET_RECEIPT_RECOVERY_DIR')
+    root=pathlib.Path(configured or str(data/'receipt_recovery')).resolve()
+    primary=data.resolve()
+    # Never mirror into the primary staging directory or the normal backup input paths.
+    forbidden=[primary/name for name in ('receipt_pending','docs','evidence','finance_archive')]
+    if root==primary or any(root==p or p in root.parents for p in forbidden):
+        raise ValueError('短期恢复目录与业务存储冲突')
+    if configured and not root.is_dir():raise ValueError('独立短期恢复目录不可用')
+    return root
 
 def evidence_path(data, evidence, case):
     path=evidence['local_path']
@@ -60,6 +68,9 @@ def verify(data, metadata_only=False):
                 d=json.loads(k['data']); manifest=data/d['archive']/'manifest.json'
                 m=json.loads(manifest.read_text());
                 if m['case']['id']!=k['id']:raise RuntimeError('归档索引不匹配')
+                expected={e['id']:e['sha'] for e in c.execute("SELECT id,sha FROM evidence WHERE case_id=? AND (local_path LIKE 'receipt_pending/%' OR local_path='')",(k['id'],))}
+                manifest={e['id']:e['sha256'] for e in m.get('evidence',[]) if e.get('retention')=='weekly_handoff'}
+                if expected!=manifest:raise RuntimeError('周移交凭证哈希归档不匹配')
                 counts['closed_archives']+=1
         return counts
 

@@ -75,15 +75,22 @@ def make_batches(c,n):
             used+=size;total_bytes+=size;s=snapshot(c,e);cases.setdefault(s['case'],s)
             items.append((e['id'],bid,part,e['local_path'],e['sha'],json.dumps(s,ensure_ascii=False)))
         totals={'closed_expense':'0.00','pending_expense':'0.00','expense_cases':0,'unknown_amount':0,'count':len(items),'bytes':total_bytes,'cases':len(cases),'daily':{}}
-        closed=decimal.Decimal(0);pending=decimal.Decimal(0)
+        closed=decimal.Decimal(0);pending=decimal.Decimal(0);daily_amounts={};categories={}
         for s in cases.values():
             if s['kind']!='expense':continue
             totals['expense_cases']+=1;a=money(s['amount'])
             if a is None:totals['unknown_amount']+=1;continue
-            if s['status']=='closed':closed+=a
-            elif s['status']=='review':pending+=a
+            if s['status'] not in ('closed','review'):continue
+            key='closed' if s['status']=='closed' else 'pending'
+            if key=='closed':closed+=a
+            else:pending+=a
+            for grouping,label in ((daily_amounts,s['business_date'][:10] or '日期待核验'),(categories,s['category'])):
+                row=grouping.setdefault(label,{'closed':decimal.Decimal(0),'pending':decimal.Decimal(0)})
+                row[key]+=a
         for e in rows:
             day=e['created'][:10];totals['daily'][day]=totals['daily'].get(day,0)+1
+        totals['by_business_date']={k:{x:str(v.quantize(decimal.Decimal('.01'))) for x,v in a.items()} for k,a in daily_amounts.items()}
+        totals['by_category']={k:{x:str(v.quantize(decimal.Decimal('.01'))) for x,v in a.items()} for k,a in categories.items()}
         totals['closed_expense']=str(closed.quantize(decimal.Decimal('.01')));totals['pending_expense']=str(pending.quantize(decimal.Decimal('.01')))
         c.execute('INSERT INTO receipt_batches(id,cutoff,created,summary,parts) VALUES(?,?,?,?,?)',(bid,end.isoformat(),app.stamp(),json.dumps(totals,ensure_ascii=False),part))
         c.executemany('INSERT INTO receipt_items(evidence_id,batch_id,part,path,sha,snapshot) VALUES(?,?,?,?,?,?)',items)
@@ -91,7 +98,7 @@ def state(c,u):
     if not (u.get('admin') and business.finance(u)):return None
     if not allowed(u):return {'allowed':False,'configured':bool(recipient_names()),'batches':[]}
     result=[]
-    for r in c.execute('SELECT * FROM receipt_batches ORDER BY cutoff DESC,id DESC LIMIT 100'):
+    for r in c.execute('SELECT * FROM receipt_batches ORDER BY (ack_at!=\'\'),cutoff DESC,id DESC'):
         b=dict(r);b['summary']=json.loads(b['summary'])
         b['downloaded']=[x[0] for x in c.execute('SELECT part FROM receipt_downloads WHERE batch_id=? AND person=? ORDER BY part',(b['id'],u['name']))]
         b['purged']=c.execute("SELECT COUNT(*) FROM receipt_items WHERE batch_id=? AND purge_state='purged'",(b['id'],)).fetchone()[0]
@@ -124,6 +131,8 @@ def package(c,u,bid,part):
         z.writestr('每日凭证明细.csv',csv_bytes(['上传时间','业务日期','车牌','关联人员','上传人','项目编号','类别','审核状态','金额（每事项可能多张，请勿逐行相加）','事项ID','凭证ID','凭证类型','文件路径','SHA256'],detail))
         z.writestr('全批次汇总_各分包相同勿重复累加.csv',csv_bytes(['周期截止','凭证数','事项数','已核验费用','待审核费用参考','金额未知费用事项'],[[b['cutoff'],summary['count'],summary['cases'],summary['closed_expense'],summary['pending_expense'],summary['unknown_amount']]]))
         z.writestr('每日凭证数量.csv',csv_bytes(['上传日期','凭证数'],sorted(summary['daily'].items())))
+        for filename,key,label in [('每日费用汇总_全批次.csv','by_business_date','业务日期'),('费用类别汇总_全批次.csv','by_category','费用类别')]:
+            z.writestr(filename,csv_bytes([label,'已核验费用','待审核费用参考'],[[n,a['closed'],a['pending']] for n,a in sorted(summary.get(key,{}).items())]))
         z.writestr('移交清单.json',json.dumps({'batch':bid,'part':part,'parts':b['parts'],'cutoff':b['cutoff'],'summary':summary,'files':[json.loads(i['snapshot']) for i in rows]},ensure_ascii=False,indent=2))
     return out.getvalue()
 def downloaded(c,u,bid,part):
@@ -169,6 +178,6 @@ def run(queue=None):
             targets=recipients()
             for b in c.execute("SELECT * FROM receipt_batches WHERE ack_at=''").fetchall():
                 s=json.loads(b['summary'])
-                msg=f"凭证周移交 {b['cutoff'].replace('T',' ')}：{s['count']}份，{b['parts']}个压缩包，已核验费用 {s['closed_expense']} 元，待审核参考 {s['pending_expense']} 元。请打开车辆管理→每周凭证移交，下载全部分包并确认已保存。未确认不清理。"
+                msg=f"凭证周移交 {b['cutoff'].replace('T',' ')}：{s['count']}份，{b['parts']}个压缩包，已核验费用 {s['closed_expense']} 元，待审核参考 {s['pending_expense']} 元。请打开车辆管理→每周凭证移交，下载全部分包并确认已保存。金额为本批次凭证关联事项统计。未确认不清理。"
                 for person in targets:queue(c,'receipts:'+b['id']+':'+person,person,msg)
     finish_cleanup()

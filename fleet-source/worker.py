@@ -113,7 +113,7 @@ def deliver():
     r['message']='周一实车里程核对：尚有 '+str(len(due))+' 辆待核对（'+'、'.join(due)+'）。请现场查看仪表盘，在安全与保养登记。'
    uid=nm.get(r['person'],set())
    if len(uid)!=1:raise ValueError('员工映射不存在或不唯一')
-   res=request('https://qyapi.weixin.qq.com/cgi-bin/message/send?'+urllib.parse.urlencode({'access_token':tk}),{'touser':next(iter(uid)),'msgtype':'text','agentid':1000026,'text':{'content':'【恩万车辆】\n'+r['message']+'\n'+BASE+('?' + urllib.parse.urlencode({'case':r['key'].split(':')[1]}) if r['key'].startswith('case:') else '')}})
+   res=request('https://qyapi.weixin.qq.com/cgi-bin/message/send?'+urllib.parse.urlencode({'access_token':tk}),{'touser':next(iter(uid)),'msgtype':'text','agentid':1000026,'text':{'content':'【恩万车辆】\n'+r['message']+'\n'+BASE+('?' + urllib.parse.urlencode({'case':r['key'].split(':')[1]}) if r['key'].startswith('case:') else '?receipt_handoff=1' if r['key'].startswith('receipts:') else '')}})
    if res.get('errcode')!=0 or res.get('invaliduser'):raise RuntimeError('企业微信拒绝投递')
    state='sent'
   except Exception:state='failed' if r['attempts']>=4 else 'retry'
