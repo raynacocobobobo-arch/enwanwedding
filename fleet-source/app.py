@@ -47,9 +47,9 @@ def fleet_access(u):
 def unified_db():
  path=os.getenv('FLEET_PERMISSIONS_PATH','/home/ubuntu/enwan-permissions-v1')
  if path not in sys.path:sys.path.insert(0,path)
- import enwanauth
+ import enwan_auth
  import registry
- return enwanauth,registry,enwanauth.read_db(str(ACCOUNT/'users.json'))
+ return enwan_auth,registry,enwan_auth.read_db(str(ACCOUNT/'users.json'))
 def account_rights(name,accounts=None,context=None):
  u=(accounts if accounts is not None else users()).get(name);perm=fleet_access(u)
  if perm=='hidden':return None
@@ -194,7 +194,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.3'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.4'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return

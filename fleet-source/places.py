@@ -26,18 +26,37 @@ def token(p,person):
     raw=json.dumps([p,person,int(time.time())+600],ensure_ascii=False,separators=(',',':')).encode()
     return base64.urlsafe_b64encode(raw).decode()+'.'+sign(raw)
 
+def city_code(city):
+    import mileage
+    city=text(city,40) or '任丘市'
+    known={'任丘':'130982','任丘市':'130982','沧州':'130900','沧州市':'130900','北京':'110000','北京市':'110000','天津':'120000','天津市':'120000'}
+    if city in known:return known[city]
+    if re.fullmatch(r'\d{6}',city):return city
+    j=mileage.amap('v3/config/district',{'keywords':city,'subdistrict':'0','extensions':'base'})
+    candidates={d.get('adcode') for d in j.get('districts',[]) if isinstance(d,dict) and d.get('level') in ('province','city','district') and isinstance(d.get('adcode'),str) and re.fullmatch(r'\d{6}',d['adcode']) and (d.get('name')==city or str(d.get('name','')).rstrip('市')==city.rstrip('市'))}
+    if len(candidates)!=1:raise ValueError('城市名称不明确，请输入完整城市名或区县名')
+    return candidates.pop()
+
+def in_city(adcode,code):
+    if not isinstance(adcode,str) or not re.fullmatch(r'\d{6}',adcode):return False
+    if code.endswith('0000'):return adcode[:2]==code[:2]
+    if code.endswith('00'):return adcode[:4]==code[:4]
+    return adcode==code
+
 def search(keyword,city,person):
     import mileage
-    keyword=text(keyword,100); city=text(city,40)
-    if len(keyword)<2: return []
-    params={'keywords':keyword,'city':city or '任丘市','citylimit':'true','datatype':'poi'}
-    j=mileage.amap('v3/assistant/inputtips',params)
+    keyword=text(keyword,100)
+    if len(keyword)<2:return []
+    code=city_code(city)
+    j=mileage.amap('v3/place/text',{'keywords':keyword,'city':code,'citylimit':'true','extensions':'all','offset':'20','page':'1'})
     out=[];seen=set()
-    for p in j.get('tips',[]):
-        if not isinstance(p,dict):continue
+    for p in j.get('pois',[]):
+        if not isinstance(p,dict) or not in_city(p.get('adcode'),code):continue
         loc=location(p.get('location')); poi=text(p.get('id'),80); name=text(p.get('name'),100)
         if not loc or not poi or not name or poi in seen:continue
-        seen.add(poi); data=dict(poi=poi,name=name,address=text(' '.join(x for x in [text(p.get('district'),100),text(p.get('address'),160)] if x),220),location=loc)
+        seen.add(poi)
+        address=text(' '.join(dict.fromkeys(x for x in [text(p.get('pname'),40),text(p.get('cityname'),40),text(p.get('adname'),40),text(p.get('address'),160)] if x)),220)
+        data=dict(poi=poi,name=name,address=address,location=loc)
         out.append(data|{'token':token(data,person)})
         if len(out)>=12:break
     return out

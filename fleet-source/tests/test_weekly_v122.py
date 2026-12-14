@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as d:
  clock=dt.datetime(2026,12,7,9);app.now=lambda:clock;worker.now=app.now
  with patch.object(app,'ROOT',root):app.init()
  def fake(path,params):
-  if 'inputtips' in path:return {'tips':[{'id':i,'name':i,'location':f'116.{n},39.1'} for n,i in enumerate(('P1','P2','P3'),1)]}
+  if 'place/text' in path:return {'pois':[{'id':i,'name':i,'adcode':'130982','location':f'116.{n},39.1'} for n,i in enumerate(('P1','P2','P3'),1)]}
   if 'direction' in path:return {'route':{'paths':[{'distance':'10000'}]}}
   raise AssertionError(path)
  with patch.object(mileage,'amap',fake):

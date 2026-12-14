@@ -7,9 +7,10 @@ with tempfile.TemporaryDirectory() as temp:
  t=Path(temp);app=t/'app';shutil.copytree(ROOT,app,ignore=shutil.ignore_patterns('__pycache__','seed','data'));(app/'seed').mkdir()
  v=dict(id='6',name='演示车',plate='DEMO',kind='ev',location='公司',enabled=True,verified=True,authorized=['A','B','Admin'],manager='Admin',problem='',insurance_start='2020-01-01',insurance_end='2099-01-01',inspection_end='2099-01-01')
  for n,val in [('vehicles',[v]),('docs',[]),('history',[])]: (app/'seed'/f'{n}.json').write_text(json.dumps(val))
- ac=t/'account';ac.mkdir();(ac/'users.json').write_text(json.dumps({'users':{n:{'role':'admin' if n=='Admin' else 'viewer'} for n in ['A','B','C','Admin']}}));(ac/'sessions.json').write_text(json.dumps({'sessions':{n:{'name':n} for n in ['A','B','C','Admin']}}))
+ ac=t/'account';ac.mkdir();(ac/'users.json').write_text(json.dumps({'users':{n:{'role':'admin' if n=='Admin' else 'viewer','permissions':({'fleet':'rw','fleet-admin':'rw','fleet-finance':'rw'} if n=='Admin' else {'fleet':'rw'})} for n in ['A','B','C','Admin']}}));(ac/'sessions.json').write_text(json.dumps({'sessions':{n:{'name':n} for n in ['A','B','C','Admin']}}))
+ auth=t/'auth';auth.mkdir();(auth/'enwan_auth.py').write_text('import json\ndef read_db(p):\n return json.load(open(p))\ndef allowed(db,name,key,write=False):\n return db["users"][name].get("permissions",{}).get(key)=="rw"\n');(auth/'registry.py').write_text('REGISTRY={"fleet":{},"fleet-admin":{},"fleet-finance":{}}\n')
  with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
- env=os.environ|{'FLEET_DATA':str(t/'data'),'FLEET_ACCOUNT':str(ac),'FLEET_PORT':str(port),'FLEET_DEMO':'0','FLEET_NOTIFY':'0','FLEET_RECOGNITION_ENABLE':'0'}
+ env=os.environ|{'FLEET_DATA':str(t/'data'),'FLEET_ACCOUNT':str(ac),'FLEET_PORT':str(port),'FLEET_DEMO':'0','FLEET_PERMISSIONS_PATH':str(auth),'FLEET_NOTIFY':'0','FLEET_RECOGNITION_ENABLE':'0'}
  p=subprocess.Popen([sys.executable,'app.py'],cwd=app,env=env,stderr=subprocess.PIPE)
  def req(path,body=None,who='Admin',status=200):
   r=urllib.request.Request(f'http://127.0.0.1:{port}/'+path,data=json.dumps(body).encode() if body is not None else None,headers={'Cookie':'session='+who,'X-Fleet-Request':'1'})
@@ -26,7 +27,7 @@ with tempfile.TemporaryDirectory() as temp:
   for _ in range(40):
    try:req('health');break
    except OSError:time.sleep(.1)
-  assert req('health')['version']=='1.2.2';assert vehicle()['key_status']=='unknown'
+  assert req('health')['version']=='1.2.4';assert vehicle()['key_status']=='unknown'
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'),'A',400)
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'))
   assert vehicle('A')['key_location']=='柜06' and vehicle('C')['key_location']==''

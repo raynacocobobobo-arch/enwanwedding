@@ -10,8 +10,8 @@ with tempfile.TemporaryDirectory() as tmp:
   mileage.init(c);places.init(c);c.execute("CREATE TABLE policies(vehicle TEXT,kind TEXT,starts TEXT,ends TEXT)")
   v=dict(id='6',kind='ev',parking='主楼',mileage=1000);c.execute('INSERT INTO vehicles VALUES(?,?)',('6',app.dump(v)))
  def fake(path,params):
-  if 'inputtips' in path:
-   return {'tips':[{'id':'S1','name':'地点一','location':'116.1,39.1','district':'北京','address':'测试地址'},{'id':'S2','name':'地点二','location':'116.2,39.2'},{'name':'模糊地名','location':[]}]}
+  if 'place/text' in path:
+   return {'pois':[{'id':'S1','name':'地点一','location':'116.1,39.1','adcode':'110101','cityname':'北京市','address':'测试地址'},{'id':'S2','name':'地点二','location':'116.2,39.2','adcode':'110102'},{'name':'模糊地名','location':[]}]}
   if 'direction' in path:return {'route':{'paths':[{'distance':'10000'}]}}
   raise AssertionError(path)
  with patch.object(mileage,'amap',fake):
