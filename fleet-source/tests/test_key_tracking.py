@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as temp:
   for _ in range(40):
    try:req('health');break
    except OSError:time.sleep(.1)
-  assert req('health')['version']=='1.2.4';assert vehicle()['key_status']=='unknown'
+  assert req('health')['version']=='1.2.6';assert vehicle()['key_status']=='unknown'
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'),'A',400)
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'))
   assert vehicle('A')['key_location']=='柜06' and vehicle('C')['key_location']==''

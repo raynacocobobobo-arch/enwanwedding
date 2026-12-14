@@ -157,36 +157,104 @@ def scheduled_slot(t,month):
  if not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',a) or not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',b) or a>=b:return None
  return day,a,b
 
-def get_projects(month,cookie):
- if not re.fullmatch(r'\d{4}-\d{2}',month):raise ValueError('月份格式错误')
+# HRPM lifecycle (source: HRPM dashboard STAGES / PRODUCTION_STAGES).
+# Unknown, unplanned, paused and terminal states are not bookable.
+ACTIVE_PROJECT_STAGES=frozenset(('筹备中','已排期','拍摄中','剪辑中','修改中','待交付','制作中','进行中','执行中'))
+TERMINAL_PROJECT_STAGES=frozenset(('已交付','已完成','已回款','暂停/取消','暂停','已暂停','取消','已取消','作废','结项','已结项','已结束','已关闭','关闭','已归档'))
+def project_text(v):
+ return str(v or '').strip() if isinstance(v,(str,int)) else ''
+def project_number(v):
+ n=project_text(v)
+ return '' if n in ('','无','无编号','暂无编号','未编号','待编号','-','—','None','null') else n
+def schedule_snapshot(cookie):
+ # The upstream /api/video-schedule/data route returns all months when month is omitted.
  if DEMO:j=read(ROOT/'tests/schedule-sample.json')
  else:
   try:
-   q=urllib.request.Request(SCHEDULE+'?'+urllib.parse.urlencode({'month':month}),headers={'Cookie':cookie})
-   with urllib.request.urlopen(q,timeout=8) as r:j=json.load(r)
-  except:raise ValueError('日程接口暂不可用，请稍后重试')
- if not isinstance(j.get('months'),dict):raise ValueError('日程接口返回结构异常')
- m=j['months'].get(month,{}) or {};out={};staff_slots={}
- # Only explicit time slots qualify. A date in a memo or staff_by_date alone is not a booking candidate.
+   u=urllib.parse.urlsplit(SCHEDULE);q=[(k,v) for k,v in urllib.parse.parse_qsl(u.query,keep_blank_values=True) if k!='month']
+   url=urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,urllib.parse.urlencode(q),''))
+   req=urllib.request.Request(url,headers={'Cookie':cookie})
+   with urllib.request.urlopen(req,timeout=12) as res:j=json.load(res)
+  except Exception:raise ValueError('日程读取失败，请稍后重试')
+ if not isinstance(j,dict) or not isinstance(j.get('months'),dict) or j.get('partial'):
+  raise ValueError('日程未返回完整项目清单，请联系管理员')
+ return j
+
+def project_records(snapshot):
+ # A project number is the common identifier in the admin and employee projections.
+ # Do not merge same-name projects. A repeated row/number or incompatible UID is ambiguous.
+ groups={};invalid=set()
+ for month,m in snapshot['months'].items():
+  try:dt.date.fromisoformat(month+'-01')
+  except (ValueError,TypeError):continue
+  if not isinstance(m,dict):continue
+  seen=set()
+  for p in m.get('projects',[]):
+   if not isinstance(p,dict):continue
+   number=project_number(p.get('project_no'))
+   if not number:continue
+   if number in seen:invalid.add(number)
+   seen.add(number);groups.setdefault(number,[]).append((month,p))
+ result={}
+ for number,rows in groups.items():
+  uids={project_text(p.get('project_uid')) for _,p in rows if project_text(p.get('project_uid'))}
+  # Older continuations must not resurrect a closed project. Reopen/resolve in HRPM first.
+  if number in invalid or len(uids)>1 or any(project_text(p.get('stage')) in TERMINAL_PROJECT_STAGES for _,p in rows):continue
+  month,p=max(rows,key=lambda x:(x[0],project_text(x[1].get('updated_at'))))
+  if project_text(p.get('stage')) not in ACTIVE_PROJECT_STAGES or not project_text(p.get('name')):continue
+  result[number]={'number':number,'uid':'number:'+number,'name':project_text(p.get('name')),'rows':rows,'latest':p}
+ return result
+
+def project_day_slots(snapshot,records,day):
+ # Only explicit valid time ranges populate the calendar; the picker is independent.
+ month=day[:7];m=snapshot['months'].get(month,{}) or {};staff_slots={}
  for staff in m.get('staff',[]):
   for a in staff.get('assignments',[]):
    slot=scheduled_slot(a,month)
-   if slot and a.get('project_row') not in (None,''):staff_slots.setdefault(str(a['project_row']),[]).append(slot)
- for p in m.get('projects',[]):
-  if p.get('stage') in ('已取消','取消','作废'):continue
-  uid=p.get('project_uid') or ('row:'+str(p.get('row')));slots={};addresses={}
-  for t in p.get('timeline',[]):
-   slot=scheduled_slot(t,month)
-   if not slot:continue
-   day,a,b=slot;slots.setdefault(day,[]).append((a,b))
-   if isinstance(t.get('address'),str) and t['address'].strip():addresses.setdefault(day,[]).append(t['address'].strip())
-  if p.get('row') not in (None,''):
-   for day,a,b in staff_slots.get(str(p['row']),[]):slots.setdefault(day,[]).append((a,b))
-  for day,ss in sorted(slots.items()):
-   addr=addresses.get(day,[])
-   if not addr and isinstance(p.get('address'),str) and p['address'].strip():addr=[p['address'].strip()]
-   out.setdefault(day,[]).append({'addresses':list(dict.fromkeys(addr)),'uid':uid,'number':str(p.get('project_no') or '').strip(),'name':str(p.get('name') or ''),'day':day,'start':min(x[0] for x in ss),'end':max(x[1] for x in ss)})
+   if slot and slot[0]==day and a.get('project_row') not in (None,''):staff_slots.setdefault(str(a['project_row']),[]).append(slot[1:])
+ out=[]
+ for number,rec in records.items():
+  slots=[];addresses=[]
+  for rm,p in rec['rows']:
+   if rm!=month:continue
+   for t in p.get('timeline',[]):
+    slot=scheduled_slot(t,month)
+    if slot and slot[0]==day:
+     slots.append(slot[1:]);addr=project_text(t.get('address'))
+     if addr:addresses.append(addr)
+   if p.get('row') not in (None,''):slots.extend(staff_slots.get(str(p['row']),[]))
+   if not addresses and project_text(p.get('address')):addresses.append(project_text(p['address']))
+  if slots:out.append({'uid':rec['uid'],'number':number,'name':rec['name'],'day':day,'start':min(x[0] for x in slots),'end':max(x[1] for x in slots),'addresses':list(dict.fromkeys(addresses))})
+ return sorted(out,key=lambda p:(p['start'],p['name'],p['number']))
+
+def get_projects(month,cookie):
+ if not re.fullmatch(r'\d{4}-\d{2}',month):raise ValueError('月份格式错误')
+ try:first=dt.date.fromisoformat(month+'-01')
+ except ValueError:raise ValueError('月份格式错误')
+ snap=schedule_snapshot(cookie);records=project_records(snap);out={};d=first
+ while d.month==first.month:
+  key=d.isoformat();slots=project_day_slots(snap,records,key)
+  if slots:out[key]=slots
+  d+=dt.timedelta(days=1)
  return out
+
+def bookable_projects(day,cookie):
+ try:day=dt.date.fromisoformat(day).isoformat()
+ except (TypeError,ValueError):raise ValueError('用车日期不正确')
+ snap=schedule_snapshot(cookie);records=project_records(snap);today={p['number']:p for p in project_day_slots(snap,records,day)};out=[]
+ for number,r in records.items():
+  addr=project_text(r['latest'].get('address'))
+  out.append(today.get(number,{'uid':r['uid'],'number':number,'name':r['name'],'day':day,'start':'','end':'','addresses':[addr] if addr else []})|{'scheduled':number in today})
+ return sorted(out,key=lambda p:(not p['scheduled'],p['name'],p['number']))
+
+def booking_project(day,cookie,uid,number=''):
+ # Never accept the client-side project name or status; re-read current upstream data.
+ rows=bookable_projects(day,cookie)
+ if number:
+  matches=[p for p in rows if p['number']==number and (not uid or p['uid']==uid)]
+ else:matches=[p for p in rows if p['uid']==uid]
+ if len(matches)!=1:raise ValueError('项目已结项、暂停、未编号或状态变更，请重新选择')
+ return {k:v for k,v in matches[0].items() if k!='scheduled'}
 class HTTP(BaseHTTPRequestHandler):
  def log_message(self,*a):pass
  def send(self,status,data,ctype='application/json; charset=utf-8',extra=None):
@@ -202,7 +270,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.5'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.6'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -216,12 +284,13 @@ class HTTP(BaseHTTPRequestHandler):
    self.send(200,{'places':places.search(q.get('q',[''])[0],q.get('city',[os.getenv('FLEET_AMAP_CITY','任丘市')])[0],u['name'])});return
   if path=='/api/state':expire()
   if path=='/api/projects':self.send(200,get_projects(q.get('month',[''])[0],self.headers.get('Cookie','')));return
+  if path=='/api/bookable_projects':self.send(200,bookable_projects(q.get('day',[now().date().isoformat()])[0],self.headers.get('Cookie','')));return
   with db() as c:
    if path=='/api/calendar':
     import maintenance
     try: events=maintenance.events(c,q.get('month',[''])[0])
     except ValueError:raise ValueError('月份格式错误')
-    if not u['admin']:events=[e for e in events if business.finance(u) and e['kind']=='insurance']
+    if not u['admin']:events=[]
     self.send(200,{'events':events});return
    if path=='/api/state':
     vv=vehicles(c);out=[]
@@ -304,9 +373,14 @@ class HTTP(BaseHTTPRequestHandler):
   if path=='/api/book':
    if x.get('office'):pr={'name':'日常办公','number':'','uid':'','day':str(x.get('start',''))[:10]}
    else:
-    day=str(x.get('day',''));pr=next((p for p in get_projects(day[:7],self.headers.get('Cookie','')).get(day,[]) if p['uid']==x.get('uid')),None)
-    if not pr:raise ValueError('项目不存在或日程已经变更')
-    if not pr['number']:raise ValueError('该项目尚无编号，请日程负责人补充后预约；不得冒用其他项目')
+    day=now().date().isoformat() if x.get('direct') is True else parse(x.get('start')).date().isoformat();pr=booking_project(day,self.headers.get('Cookie',''),x.get('uid'),x.get('number',''))
+  if path=='/api/action' and x.get('action')=='start':
+   with db() as c:
+    pending=c.execute('SELECT * FROM bookings WHERE id=? AND status=\'reserved\'',(x.get('id'),)).fetchone()
+    if pending and (pending['person']==name or u['admin']):
+     saved_project=json.loads(pending['project'])
+    else:saved_project=None
+   if saved_project and saved_project.get('number'):booking_project(now().date().isoformat(),self.headers.get('Cookie',''),'',saved_project['number'])
   with db(True) as c:
    if path=='/api/place_select':
     result=places.select(c,x,name,u['admin'])
