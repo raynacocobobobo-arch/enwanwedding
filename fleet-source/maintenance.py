@@ -1,5 +1,5 @@
 import datetime as dt, calendar, os
-import app
+import app, mileage
 
 def events(c,month):
     first=dt.date.fromisoformat(month+'-01'); last=first.replace(day=calendar.monthrange(first.year,first.month)[1]); today=app.now().date(); out=[]
@@ -15,6 +15,11 @@ def events(c,month):
         if due<today:emit(v,today,kind,title+'（已到期 '+due.isoformat()+'）',ref,'overdue',unverified)
     for v in app.vehicles(c):
         vid=v['id']
+        if mileage.enabled(v):
+            due=dt.date.fromisoformat(mileage.weekly_due(c,v)); emit(v,due,'mileage','每周里程核对','mileage:'+due.isoformat())
+            if due<today:emit(v,today,'mileage','每周里程核对逾期','mileage:'+due.isoformat(),'overdue')
+            for r in c.execute("SELECT at FROM mileage_readings WHERE vehicle=? AND kind='weekly' AND at LIKE ?",(vid,month+'%')):
+                emit(v,dt.date.fromisoformat(r['at'][:10]),'mileage','里程核对已完成','mileage:'+r['at'],'done')
         if v['kind']!='bike':
             for kind,p in v.get('insurance_by_kind',{}).items():
                 if p['status']=='active':

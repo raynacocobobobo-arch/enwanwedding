@@ -22,7 +22,7 @@ def db(write=False):
  except:c.rollback();raise
  finally:c.close()
 def init():
- import business
+ import business, mileage, places
  with db() as c:
   c.executescript('''PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS vehicles(id TEXT PRIMARY KEY,data TEXT NOT NULL);CREATE TABLE IF NOT EXISTS bookings(id TEXT PRIMARY KEY, vehicle TEXT, person TEXT, start TEXT,end TEXT,project TEXT, status TEXT, started TEXT,returned TEXT,charged INTEGER, note TEXT DEFAULT '', created TEXT); CREATE TABLE IF NOT EXISTS issues(id TEXT PRIMARY KEY,vehicle TEXT,kind TEXT,description TEXT,reporter TEXT,created TEXT,status TEXT,result TEXT DEFAULT '',closed TEXT DEFAULT '');CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT,person TEXT,action TEXT,detail TEXT);CREATE TABLE IF NOT EXISTS notices(key TEXT PRIMARY KEY,person TEXT,message TEXT,state TEXT,attempts INTEGER DEFAULT 0,next TEXT,updated TEXT);CREATE TABLE IF NOT EXISTS checks(id TEXT PRIMARY KEY,vehicle TEXT,person TEXT,at TEXT,mileage INTEGER,note TEXT);CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY,vehicle TEXT,name TEXT,source TEXT,review INTEGER);CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);''')
   if 'parking' not in {r[1] for r in c.execute('PRAGMA table_info(bookings)')}:c.execute("ALTER TABLE bookings ADD COLUMN parking TEXT DEFAULT ''")
@@ -36,6 +36,8 @@ def init():
    c.execute("INSERT INTO settings VALUES('seeded','1')")
   local_storage.seed_documents(DATA,ROOT/'seed',c.execute('SELECT id FROM documents').fetchall())
   business.init(c)
+  mileage.init(c)
+  places.init(c)
   insurance.refresh(c,stamp())
 def users():return {'演示员工':{'role':'viewer'},'演示管理员':{'role':'admin'}} if DEMO else read(ACCOUNT/'users.json')['users']
 def identity(cookie):
@@ -139,7 +141,9 @@ def get_projects(month,cookie):
       if pair[0]<pair[1]:slots.setdefault(day,[]).append(pair)
   for day in sorted(days):
    if not day.startswith(month+'-'):continue
-   ss=slots.get(day,[]);out.setdefault(day,[]).append({'uid':uid,'number':str(p.get('project_no') or '').strip(),'name':str(p.get('name') or ''),'day':day,'start':min(x[0] for x in ss) if ss else '', 'end':max(x[1] for x in ss) if ss else ''})
+   addresses=[t.get('address') for t in p.get('timeline',[]) if isinstance(t,dict) and t.get('date')==day and isinstance(t.get('address'),str) and t['address'].strip()]
+   if not addresses and isinstance(p.get('address'),str) and p['address'].strip():addresses=[p['address']]
+   ss=slots.get(day,[]);out.setdefault(day,[]).append({'addresses':list(dict.fromkeys(addresses)),'uid':uid,'number':str(p.get('project_no') or '').strip(),'name':str(p.get('name') or ''),'day':day,'start':min(x[0] for x in ss) if ss else '', 'end':max(x[1] for x in ss) if ss else ''})
  return out
 class HTTP(BaseHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -154,9 +158,9 @@ class HTTP(BaseHTTPRequestHandler):
   except ValueError as e:self.send(400,{'error':str(e)})
   except Exception:self.send(500,{'error':'服务读取失败，请联系管理员'})
  def get(self):
-  import business
+  import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.0'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.1'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -165,6 +169,9 @@ class HTTP(BaseHTTPRequestHandler):
    f=ROOT/'static'/('index.html' if path=='/' else path[1:]);self.send(200,f.read_bytes(),mimetypes.guess_type(f)[0]+'; charset=utf-8');return
   u=identity(self.headers.get('Cookie',''))
   if not u:self.send(401,{'error':'请从恩万工作台登录'});return
+  if path=='/api/places_search':
+   if not u['write']:self.send(403,{'error':'无地点搜索权限'});return
+   self.send(200,{'places':places.search(q.get('q',[''])[0],q.get('city',['北京市'])[0],u['name'])});return
   if path=='/api/state':expire()
   if path=='/api/projects':self.send(200,get_projects(q.get('month',[''])[0],self.headers.get('Cookie','')));return
   with db() as c:
@@ -177,19 +184,36 @@ class HTTP(BaseHTTPRequestHandler):
    if path=='/api/state':
     vv=vehicles(c);out=[]
     for v in vv:
-     x={k:v[k] for k in ('id','name','plate','kind','location','enabled')};x['blocked']=blocked(c,v,u['name']);x['active']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone());x['parking']=v.get('parking');x['parking_at']=v.get('parking_at');x['reserved']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(v['id'],stamp(),stamp())).fetchone());
+     x={k:v[k] for k in ('id','name','plate','kind','location','enabled')};x['blocked']=blocked(c,v,u['name']);x['active']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone());x['parking']=v.get('parking');x['parking_ref']=v.get('parking_ref') or (places.resolve(c,v.get('parking') or '') or {}).get('ref','');x['parking_at']=v.get('parking_at');x['reserved']=bool(c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='reserved' AND start<=? AND end>?",(v['id'],stamp(),stamp())).fetchone());
      if business.finance(u) and not u['admin']:x.update({k:v.get(k) for k in ('insurance_start','insurance_end','insurance_source','insurance_by_kind')})
      if not u['admin'] and not business.finance(u) and x['blocked']=='保险或年检待核验/到期':x['blocked']='车辆暂不可用，请联系管理员'
-     x.update(key_snapshot(c,v,u));out.append(v|x if u['admin'] else x)
+     x.update(key_snapshot(c,v,u))
+     if u['admin'] or authorized(c,v,u['name']):x.update(mileage.state(c,v))
+     else:x['mileage_required']=mileage.enabled(v)
+     out.append(v|x if u['admin'] else x)
     bookings=[dict(r) for r in c.execute('SELECT * FROM bookings ORDER BY start DESC')]
     for b in bookings:
      b['project']=json.loads(b['project']);b['driver']=business.current(c,b);b['involved']=business.involved(c,b,u['name']);b['can_act']=(b['driver']==u['name'] if b['status']=='active' else b['person']==u['name']);
+     if u['admin'] or b['involved']:
+      b['mileage']={r['kind']:r['km'] for r in c.execute('SELECT kind,km FROM mileage_readings WHERE booking=?',(b['id'],))}
+      route=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(b['id'],)).fetchone()
+      if route:b['mileage_route']=dict(route)
      if u['admin'] or b['involved']:b['drivers']=[dict(d) for d in c.execute('SELECT person,at,recorded FROM drivers WHERE booking=? ORDER BY at',(b['id'],))]
      else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',driver='其他同事',parking='',key_location='')
     result={'user':u,'vehicles':out,'bookings':bookings,'today':now().date().isoformat(),'time':stamp()}
     if u['admin']:result.update(report=read(DATA/'report.json') if (DATA/'report.json').exists() else None,issues=[dict(r) for r in c.execute('SELECT * FROM issues ORDER BY created DESC')],employees=sorted(n for n,x in users().items() if x.get('role') in ('admin','viewer') and not x.get('disabled') and x.get('active') is not False),documents=[dict(r) for r in c.execute('SELECT * FROM documents')],history=read(ROOT/'seed/history.json'),checks=[dict(r) for r in c.execute('SELECT * FROM checks ORDER BY at DESC')],notices=[dict(r) for r in c.execute('SELECT person,state,attempts,updated FROM notices ORDER BY updated DESC LIMIT 50')])
     result.update(business.state(c,u));
-    if u['admin']:result['driver_permissions']=driver_permissions(c)
+    result['places']=places.favorites(c)
+    refs=set()
+    for b in bookings:
+     if u['admin'] or b['involved']:
+      r=b.get('mileage_route') or {};refs.update([r.get('origin') or '',r.get('parking') or '',*json.loads(r.get('destinations') or '[]'),*b['project'].get('declared_destinations',[])])
+    refs.update(v.get('parking_ref') or '' for v in out)
+    known={p['ref'] for p in result['places']}
+    result['places'].extend(places.get(c,ref) for ref in sorted(refs-known) if places.REF.fullmatch(ref))
+    if u['admin']:
+     result['driver_permissions']=driver_permissions(c)
+     result['mileage_readings']=[dict(r) for r in c.execute('SELECT * FROM mileage_readings ORDER BY at DESC,rowid DESC LIMIT 1000')]
     if u['admin']:
      import maintenance
      result['maintenance_today']=[e for e in maintenance.events(c,now().strftime('%Y-%m')) if e['date']==now().date().isoformat() and e['phase']!='done']
@@ -207,9 +231,9 @@ class HTTP(BaseHTTPRequestHandler):
     self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
    if not u['admin']:self.send(403,{'error':'无管理权限'});return
    if path=='/api/export':
-    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','员工','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置','钥匙归还位置']);
+    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','员工','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置','钥匙归还位置','出车里程','还车里程','实际行驶km','规划里程km','里程状态']);
     for r in c.execute('SELECT * FROM bookings ORDER BY start'):
-     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking'],r['key_location']];w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
+     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking'],r['key_location']]; readings={a['kind']:a['km'] for a in c.execute('SELECT kind,km FROM mileage_readings WHERE booking=?',(r['id'],))};route=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(r['id'],)).fetchone(); vals.extend([readings.get('start'),readings.get('return'),route['actual_km'] if route else None,route['metres']/1000 if route and route['metres'] is not None else None,route['status'] if route else '']);w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
     self.send(200,('\ufeff'+f.getvalue()).encode(),'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename=fleet-bookings.csv'});return
    if path.startswith('/api/doc/'):
     key=path.split('/')[-1];r=c.execute('SELECT * FROM documents WHERE id=?',(key,)).fetchone()
@@ -231,7 +255,7 @@ class HTTP(BaseHTTPRequestHandler):
   except ValueError as e:self.send(400,{'error':str(e)})
   except Exception as e:print(type(e).__name__,file=sys.stderr);self.send(500,{'error':'保存失败，请重试'})
  def mutate(self,path,u,x):
-  import business
+  import business, mileage, places
   name=u['name']; pr=None
   if path=='/api/book':
    if x.get('office'):pr={'name':'日常办公','number':'','uid':'','day':str(x.get('start',''))[:10]}
@@ -240,7 +264,9 @@ class HTTP(BaseHTTPRequestHandler):
     if not pr:raise ValueError('项目不存在或日程已经变更')
     if not pr['number']:raise ValueError('该项目尚无编号，请日程负责人补充后预约；不得冒用其他项目')
   with db(True) as c:
-   if path in ('/api/handover','/api/custody','/api/case','/api/violation_preview'):
+   if path=='/api/place_select':
+    result=places.select(c,x,name)
+   elif path in ('/api/handover','/api/custody','/api/case','/api/violation_preview'):
     result=business.mutate(c,path,u,x)
    elif path=='/api/book':
     v=vehicle(c,x.get('vehicle'));n=now();direct=x.get('direct') is True;s=n if direct else parse(x.get('start'));e=parse(x.get('end'))
@@ -251,8 +277,11 @@ class HTTP(BaseHTTPRequestHandler):
     if why:raise ValueError(why)
     if not insured_until(c,v,e):raise ValueError('预约期间证件可能到期')
     if conflict(c,v['id'],s.isoformat(),e.isoformat()):raise ValueError('该时段已被预约')
+    if mileage.enabled(v):pr['declared_destinations']=[places.snapshot(c,a) for a in mileage.destination_list(x.get('destinations','\n'.join(pr.get('addresses',[]))))]
     bid=secrets.token_hex(12);c.execute('INSERT INTO bookings(id,vehicle,person,start,end,project,status,started,returned,charged,note,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(bid,v['id'],name,s.isoformat(),e.isoformat(),dump(pr),'active' if direct else 'reserved',n.isoformat() if direct else None,None,None,'',stamp()));log(c,name,'direct_start' if direct else 'book',{'id':bid});result={'id':bid}
-    if direct:business.start_driver(c,bid,name,n.isoformat())
+    if direct:
+     mileage.prepare(c,v,bid,name,x.get('mileage'),x.get('destinations','\n'.join(pr.get('addresses',[]))),x.get('origin',''))
+     business.start_driver(c,bid,name,n.isoformat())
    elif path=='/api/action':
     b=c.execute('SELECT * FROM bookings WHERE id=?',(x.get('id'),)).fetchone()
     if not b or ((business.current(c,b) if b['status']=='active' else b['person'])!=name and not u['admin']):raise ValueError('无此用车记录或权限')
@@ -263,6 +292,7 @@ class HTTP(BaseHTTPRequestHandler):
      if x.get('checked') is not True:raise ValueError('请先实际检查车辆及领取钥匙')
      if not b['start']<=n<b['end']:raise ValueError('不在预约时段内')
      if c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('上一位尚未还车')
+     pr=json.loads(b['project']);mileage.prepare(c,v,b['id'],name,x.get('mileage'),x.get('destinations','\n'.join(pr.get('declared_destinations',pr.get('addresses',[])))),x.get('origin',''))
      c.execute("UPDATE bookings SET status='active',started=? WHERE id=?",(n,b['id']));business.start_driver(c,b['id'],b['person'],n)
     elif a=='return' and b['status']=='active':
      missing=x.get('key_missing') is True
@@ -271,13 +301,14 @@ class HTTP(BaseHTTPRequestHandler):
      kl='' if missing else key_text(x.get('key_location',''), 'key_location' in x)
      if not missing and not kl and v.get('key_issue_id'):raise ValueError('请确认钥匙实际位置')
      if missing:key_text(x.get('key_reason'),True)
-     parking=str(x.get('parking') or '').strip()
+     parking_ref=places.snapshot(c,str(x.get('parking') or '').strip());parking=places.label(c,parking_ref)
      if not parking or len(parking)>200:raise ValueError('请确认实际停车位置')
      if v['kind']=='ev' and x.get('charged') is not True:
       if not str(x.get('exception','')).strip():raise ValueError('新能源车须接上充电设备；无法充电请上报原因')
       c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],'普通','无法充电：'+str(x['exception'])[:300],name,n,'open','',''))
      c.execute("UPDATE bookings SET status='returned',returned=?,charged=?,note=?,parking=? WHERE id=?",(n,int(x.get('charged') is True),str(x.get('exception',''))[:300],parking,b['id']))
-     v.update(parking=parking,parking_at=n)
+     mileage.finish(c,v,b,name,x.get('mileage'),parking_ref,x.get('extra_destinations',''))
+     v.update(parking=parking,parking_at=n,parking_ref=parking_ref if places.REF.fullmatch(parking_ref) else '')
      c.execute('UPDATE bookings SET key_location=? WHERE id=?',('未归还/找不到' if missing else kl,b['id']))
      if missing:key_problem(c,v,name,x['key_reason'])
      elif kl:key_stored(c,v,name,kl)
@@ -311,6 +342,37 @@ class HTTP(BaseHTTPRequestHandler):
     if not desc or kind not in ('安全','普通'):raise ValueError('请选择类型并描述问题')
     c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],kind,desc[:1000],name,stamp(),'open','',''));log(c,name,'issue',{'vehicle':v['id']});result={}
    elif not u['admin'] and not (path in ('/api/doc','/api/vehicle_insurance') and business.finance(u)):raise ValueError('仅管理员可操作')
+   elif path=='/api/place_remove_favorite':
+    p=places.get(c,x.get('place',''))
+    if not p:raise ValueError('地点不存在')
+    c.execute('DELETE FROM fleet_favorites WHERE id=?',(p['ref'][7:],));log(c,name,'place_remove_favorite',{'place':p['ref']});result={}
+   elif path=='/api/parking_setup':
+    v=vehicle(c,x.get('vehicle'))
+    if c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('车辆使用中')
+    p=places.get(c,x.get('place',''))
+    if not p:raise ValueError('请选择实际停车地点')
+    v.update(parking=p['alias'] or p['name'],parking_ref=p['ref'],parking_at=stamp());c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,'parking_setup',{'vehicle':v['id'],'place':p['ref']});result={}
+   elif path=='/api/mileage_weekly':
+    items=x.get('items')
+    if not isinstance(items,list) or not items or len(items)>9:raise ValueError('请选择需要核对的车辆')
+    seen=set()
+    for row in items:
+     v=vehicle(c,row.get('vehicle'))
+     if not mileage.enabled(v) or v['id'] in seen:raise ValueError('车辆选择无效')
+     seen.add(v['id'])
+     if c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('车辆使用中，请实际还车后核对')
+     mileage.reading(c,v,name,'weekly',row.get('km'))
+    result={}
+   elif path=='/api/mileage_route_review':
+    b=c.execute("SELECT * FROM bookings WHERE id=? AND status='returned'",(x.get('booking'),)).fetchone()
+    if not b:raise ValueError('用车记录不存在')
+    old=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(b['id'],)).fetchone()
+    if not old or old['actual_km'] is None:raise ValueError('本次起止里程不完整，无法核算')
+    addresses=[places.snapshot(c,a) for a in mileage.destination_list(x.get('destinations',''))];origin=places.snapshot(c,str(x.get('origin','')).strip());parking=places.snapshot(c,str(x.get('parking','')).strip())
+    if not addresses or not origin or not parking or len(origin)>200 or len(parking)>200:raise ValueError('请核实出发地、目的地和还车地点')
+    log(c,name,'mileage_route_review',{'booking':b['id'],'before':dict(old),'origin':origin,'destinations':addresses,'parking':parking})
+    c.execute("UPDATE mileage_routes SET origin=?,destinations=?,parking=?,status='pending',metres=NULL,reason='',updated=? WHERE booking=?",(origin,dump(addresses),parking,stamp(),b['id']))
+    result={}
    elif path=='/api/driver_permissions':
     groups=x.get('groups');people=users()
     if not isinstance(groups,dict) or set(groups)!={'passenger','truck','bike'} or any(not isinstance(a,list) or any(not isinstance(n,str) or not business.person(n) for n in a) for a in groups.values()):raise ValueError('驾驶人员授权无效')
@@ -359,6 +421,7 @@ class HTTP(BaseHTTPRequestHandler):
        v[k]=val
      for k in ('mileage','service_km'):
       if k in x:
+       if k=='mileage' and mileage.enabled(v):raise ValueError('累计里程请通过每周实车核对登记')
        val=int(x[k]) if x[k] not in ('',None) else None
        if val is not None and (val<0 or k=='mileage' and v.get('mileage') is not None and val<v['mileage']):raise ValueError('里程无效或低于上次记录')
        v[k]=val
@@ -391,6 +454,7 @@ class HTTP(BaseHTTPRequestHandler):
      v[k]=val
     for k in ('mileage','service_km'):
      if k not in x:continue
+     if k=='mileage' and mileage.enabled(v):raise ValueError('累计里程请通过每周实车核对登记')
      val=x.get(k);v[k]=int(val) if val not in ('',None) else None
      if v[k] is not None and v[k]<0:raise ValueError('里程无效')
     if v['insurance_start'] and v['insurance_end'] and v['insurance_start']>v['insurance_end']:raise ValueError('保险起止日期无效')
@@ -416,6 +480,7 @@ class HTTP(BaseHTTPRequestHandler):
     result=document_images.save(c,v,name,namefile,ext,content,x)
    elif path=='/api/check':
     v=vehicle(c,x.get('vehicle'));m=x.get('mileage');m=int(m) if m not in (None,'') else None
+    if m is not None and mileage.enabled(v):raise ValueError('累计里程请通过每周实车核对登记')
     if m is not None and (m<0 or v.get('mileage') is not None and m<v['mileage']):raise ValueError('里程不能低于上次记录')
     if m is not None:v['mileage']=m;c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']))
     c.execute('INSERT INTO checks VALUES(?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],name,stamp(),m,str(x.get('note',''))[:1000]));log(c,name,'check',{'id':v['id']});result={}

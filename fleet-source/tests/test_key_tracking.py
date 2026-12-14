@@ -20,13 +20,13 @@ with tempfile.TemporaryDirectory() as temp:
  def vehicle(who='Admin'):return req('api/state',who=who)['vehicles'][0]
  def booking(who='Admin'):return next(b for b in req('api/state',who=who)['bookings'] if b['id']==bid)
  def now():return dt.datetime.now(ZoneInfo('Asia/Shanghai')).replace(tzinfo=None,microsecond=0)
- def plan(direct=False):return dict(vehicle='6',office=True,direct=direct,checked=direct,start=(now()+dt.timedelta(minutes=5)).isoformat(),end=(now()+dt.timedelta(hours=2)).isoformat())
- def act(id,a,who='A',status=200,**kw):return req('api/action',dict(id=id,action=a,**kw),who,status)
+ def plan(direct=False):return dict(vehicle='6',office=True,direct=direct,checked=direct,mileage=100 if direct else None,start=(now()+dt.timedelta(minutes=5)).isoformat(),end=(now()+dt.timedelta(hours=2)).isoformat())
+ def act(id,a,who='A',status=200,**kw):return req('api/action',dict(id=id,action=a,mileage=kw.pop('mileage',100),**kw),who,status)
  try:
   for _ in range(40):
    try:req('health');break
    except OSError:time.sleep(.1)
-  assert req('health')['version']=='1.2.0';assert vehicle()['key_status']=='unknown'
+  assert req('health')['version']=='1.2.1';assert vehicle()['key_status']=='unknown'
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'),'A',400)
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'))
   assert vehicle('A')['key_location']=='柜06' and vehicle('C')['key_location']==''

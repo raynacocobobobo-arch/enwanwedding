@@ -1,5 +1,5 @@
 """Idempotent notifications; no automatic AI decisions or production DB writes outside fleet."""
-import maintenance,recognition,business,app,datetime as dt,urllib.request,urllib.parse,json,os,sys,pathlib
+import maintenance,recognition,business,app,mileage,datetime as dt,urllib.request,urllib.parse,json,os,sys,pathlib
 from app import db,now,stamp,vehicles,read,HOME,BASE
 DRY=os.getenv('FLEET_NOTIFY','0')!='1' or '--dry' in sys.argv
 
@@ -32,6 +32,8 @@ def generate():
    v=vs[i['vehicle']];m=v.get('manager');age=(today-app.parse(i['created']).date()).days
    bucket=age//3 if age>=0 else 0
    for person in maintenance.recipients(v):queue(c,f'issue:{i["id"]}:{bucket}:{person}',person,f'{v["name"]} {v["plate"]} 待处理：{i["description"]}。请核实并在车辆管理记录处理结果。')
+   if i['kind']=='里程' and business.person(i['reporter']) and app.users().get(i['reporter'],{}).get('role')!='admin':
+    queue(c,f'issue:{i["id"]}:{bucket}:{i["reporter"]}',i['reporter'],f'{v["name"]} {v["plate"]}：里程登记有差异，请配合管理员核实。')
    if v.get('key_issue_id')==i['id']:
     last=c.execute("SELECT * FROM bookings WHERE vehicle=? AND started IS NOT NULL ORDER BY started DESC LIMIT 1",(v['id'],)).fetchone()
     if last:
@@ -91,7 +93,7 @@ def deliver():
   except Exception:state='failed' if r['attempts']>=4 else 'retry'
   with db(True) as c:c.execute('UPDATE notices SET state=?,attempts=attempts+1,next=?,updated=? WHERE key=?',(state,(now()+dt.timedelta(minutes=15)).isoformat(),stamp(),r['key']))
 if __name__=='__main__':
- app.init();app.expire()
+ app.init();app.expire();mileage.process_routes()
  if DRY:print('通知未启用；不会生成待发送队列')
  else:generate();deliver()
  import document_images
