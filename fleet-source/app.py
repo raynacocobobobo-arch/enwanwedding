@@ -270,7 +270,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.6'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.7'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -287,10 +287,10 @@ class HTTP(BaseHTTPRequestHandler):
   if path=='/api/bookable_projects':self.send(200,bookable_projects(q.get('day',[now().date().isoformat()])[0],self.headers.get('Cookie','')));return
   with db() as c:
    if path=='/api/calendar':
+    if not u['admin']:self.send(200,{'events':[]});return
     import maintenance
     try: events=maintenance.events(c,q.get('month',[''])[0])
     except ValueError:raise ValueError('月份格式错误')
-    if not u['admin']:events=[]
     self.send(200,{'events':events});return
    if path=='/api/state':
     vv=vehicles(c);out=[]

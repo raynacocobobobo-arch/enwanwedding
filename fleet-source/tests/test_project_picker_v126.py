@@ -17,11 +17,15 @@ with sync_playwright() as pw:
    return {'/api/state':state,'/api/bookable_projects':base,'/api/projects':{'2026-12-14':[base[0]]},'/api/calendar':{'events':[{'vehicle':'7','kind':'insurance','title':'保险到期','date':'2026-12-14','phase':'due'}]}}.get(path,{})
   page.expose_function('backend',backend)
   adapter="window.fetch=async(path,opt)=>({ok:true,json:async()=>backend(path,opt?.body?JSON.parse(opt.body):null)});"
-  html=(static/'index.html').read_text().replace('<link rel="stylesheet" href="style.css?v=126">','<style>'+(static/'style.css').read_text()+'</style>').replace('<script src="app.js?v=126"></script>','<script>'+adapter+'</script><script>'+(static/'app.js').read_text()+'</script>')
+  html=(static/'index.html').read_text().replace('<link rel="stylesheet" href="style.css?v=127">','<style>'+(static/'style.css').read_text()+'</style>').replace('<script src="app.js?v=127"></script>','<script>'+adapter+'</script><script>'+(static/'app.js').read_text()+'</script>')
   page.set_content(html);page.wait_for_selector('.vehicle-tile');page.locator('.vehicle-tile').click();page.get_by_role('button',name='立即出车',exact=True).click();page.wait_for_function("typeof projects!=='undefined'&&projects.length===2")
   page.locator('#purpose').click();page.locator('#purposeSearch').fill('跨月');page.get_by_role('button',name='跨月进行中').click();assert page.locator('#purpose').inner_text().startswith('跨月进行中');assert page.locator('#projectDate').count()==0
   page.get_by_role('button',name='已验车并取钥匙，确认出车').click();page.wait_for_function("!document.querySelector('#dialog').open");assert posts[-1][1]['number']=='N2';assert posts[-1][1]['uid']=='number:N2'
-  page.get_by_role('button',name='日历',exact=True).click();page.wait_for_selector('.maintenance-event.project');assert page.locator('.calendar-filters').count()==int(admin);assert page.get_by_text('保险到期',exact=False).count()==int(admin);assert ('/api/calendar' in calls)==admin
-  page.get_by_role('button',name='预约车辆').click();page.wait_for_function("document.querySelector('#purpose')?.textContent.includes('当天拍摄')");assert not errors,errors
-  print('PASS browser', 'admin' if admin else 'employee', 'search cross-month, submit, scoped calendar, date preselection');page.close()
+  assert page.get_by_role('button',name='日历',exact=True).count()==int(admin)
+  if admin:
+   page.get_by_role('button',name='日历',exact=True).click();page.wait_for_selector('.maintenance-event.insurance');assert page.get_by_text('保险到期',exact=False).count()==1;assert page.locator('.maintenance-event.project').count()==0
+  else:
+   page.evaluate("go('calendar')");assert page.evaluate("page==='home'");assert page.get_by_text('车辆日历',exact=True).count()==0
+  assert ('/api/calendar' in calls)==admin;assert '/api/projects' not in calls;assert not errors,errors
+  print('PASS browser', 'admin' if admin else 'employee', 'search cross-month, submit, admin-only fleet calendar, no project calendar fetch');page.close()
  browser.close()
