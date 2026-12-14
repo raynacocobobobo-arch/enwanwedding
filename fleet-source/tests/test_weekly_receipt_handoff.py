@@ -40,7 +40,11 @@ with tempfile.TemporaryDirectory() as tmp:
         h.make_batches(c,dt.datetime(2026,12,13,20));h.make_batches(c,dt.datetime(2026,12,13,20))
         assert c.execute('SELECT COUNT(*) FROM receipt_batches').fetchone()[0]==1
         assert h.state(c,fin)['allowed'] and h.state(c,fin2)['allowed']
-        assert h.state(c,admin_only) is None
+        admin_state=h.state(c,admin_only)
+        assert admin_state is not None and not admin_state['allowed']
+        assert admin_state['batches'][0]['summary']['closed_expense']=='58.60'
+        ordinary={**admin_only,'admin':False,'name':'普通员工'}
+        assert h.state(c,ordinary) is None
         assert not h.state(c,readonly)['allowed'] and not h.state(c,nonrecipient)['allowed']
         with patch('app.account_rights',side_effect=rights.get):
             assert h.valid_notice(c,'20261213',fin['name'])
@@ -59,6 +63,9 @@ with tempfile.TemporaryDirectory() as tmp:
         z=zipfile.ZipFile(io.BytesIO(h.package(c,fin,'20261213',1)))
         assert len([n for n in z.namelist() if n.endswith('.png')])==2
         h.downloaded(c,fin,'20261213',1)
+        progress=h.state(c,admin_only)['batches'][0]['recipient_progress']
+        assert next(p['downloaded'] for p in progress if p['person']==fin['name'])==1
+        assert next(p['downloaded'] for p in progress if p['person']==fin2['name'])==0
         try:h.acknowledge(c,fin2,{'id':'20261213','saved':True})
         except ValueError:pass
         else:raise AssertionError('one recipient cannot use another recipient download records')

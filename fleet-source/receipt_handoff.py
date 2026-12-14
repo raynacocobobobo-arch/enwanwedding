@@ -95,17 +95,19 @@ def make_batches(c,n):
         c.execute('INSERT INTO receipt_batches(id,cutoff,created,summary,parts) VALUES(?,?,?,?,?)',(bid,end.isoformat(),app.stamp(),json.dumps(totals,ensure_ascii=False),part))
         c.executemany('INSERT INTO receipt_items(evidence_id,batch_id,part,path,sha,snapshot) VALUES(?,?,?,?,?,?)',items)
 def state(c,u):
-    if not business.finance(u):return None
-    if not allowed(u):return {'allowed':False,'configured':bool(recipient_names()),'batches':[]}
+    if not (business.finance(u) or u.get('admin')):return None
+    can=allowed(u)
+    configured=sorted(recipient_names())
     result=[]
     for r in c.execute('SELECT * FROM receipt_batches ORDER BY (ack_at!=\'\'),cutoff DESC,id DESC'):
         b=dict(r);b['summary']=json.loads(b['summary'])
         b['downloaded']=[x[0] for x in c.execute('SELECT part FROM receipt_downloads WHERE batch_id=? AND person=? ORDER BY part',(b['id'],u['name']))]
+        b['recipient_progress']=[{'person':n,'downloaded':c.execute('SELECT COUNT(*) FROM receipt_downloads WHERE batch_id=? AND person=?',(b['id'],n)).fetchone()[0]} for n in configured]
         b['purged']=c.execute("SELECT COUNT(*) FROM receipt_items WHERE batch_id=? AND purge_state='purged'",(b['id'],)).fetchone()[0]
         b['held']=c.execute("SELECT COUNT(*) FROM receipt_items WHERE batch_id=? AND purge_state!='purged'",(b['id'],)).fetchone()[0]
         b['notice_states']=[dict(x) for x in c.execute("SELECT person,state,attempts FROM notices WHERE substr(key,1,?)=?",(len('receipts:'+b['id']+':'),'receipts:'+b['id']+':'))]
         result.append(b)
-    return {'allowed':True,'configured':True,'batches':result}
+    return {'allowed':can,'configured':bool(configured),'batches':result}
 def get_batch(c,bid):
     b=c.execute('SELECT * FROM receipt_batches WHERE id=?',(bid,)).fetchone()
     if not b:raise ValueError('移交批次不存在')
