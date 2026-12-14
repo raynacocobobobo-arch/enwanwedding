@@ -21,23 +21,25 @@ with tempfile.TemporaryDirectory() as temp:
  def vehicle(who='Admin'):return req('api/state',who=who)['vehicles'][0]
  def booking(who='Admin'):return next(b for b in req('api/state',who=who)['bookings'] if b['id']==bid)
  def now():return dt.datetime.now(ZoneInfo('Asia/Shanghai')).replace(tzinfo=None,microsecond=0)
- def plan(direct=False):return dict(vehicle='6',office=True,direct=direct,checked=direct,mileage=100 if direct else None,start=(now()+dt.timedelta(minutes=5)).isoformat(),end=(now()+dt.timedelta(hours=2)).isoformat())
+ def plan(direct=False):return dict(vehicle='6',office=True,purpose='搬运设备',direct=direct,checked=direct,mileage=None,start=(now()+dt.timedelta(minutes=5)).isoformat(),end=(now()+dt.timedelta(hours=2)).isoformat())
  def act(id,a,who='A',status=200,**kw):return req('api/action',dict(id=id,action=a,mileage=kw.pop('mileage',100),**kw),who,status)
  try:
   for _ in range(40):
    try:req('health');break
    except OSError:time.sleep(.1)
-  assert req('health')['version']=='1.2.6';assert vehicle()['key_status']=='unknown'
+  assert req('health')['version']=='1.2.9';assert vehicle()['key_status']=='unknown'
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'),'A',400)
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'))
   assert vehicle('A')['key_location']=='柜06' and vehicle('C')['key_location']==''
-  bid=req('api/book',plan(), 'A')['id'];assert vehicle('A')['key_status']=='stored';act(bid,'cancel')
+  for bad in (None,'','日常办公','其他','   '):req('api/book',plan()|{'purpose':bad},'A',400)
+  bid=req('api/book',plan(), 'A')['id'];assert booking()['project']['name']=='搬运设备';assert vehicle('A')['key_status']=='stored';act(bid,'cancel')
   bid=req('api/book',plan(True),'A')['id'];assert vehicle('B')['key_holder']=='A' and vehicle('C')['key_holder']==''
   req('api/key_setup',dict(vehicle='6',home='柜06',location='柜06'),status=400)
   req('api/key_missing',dict(vehicle='6',reason='未找到'),'B',400)
   time.sleep(1.1);req('api/handover',dict(id=bid,person='B'),'A');assert vehicle('A')['key_holder']=='B'
   act(bid,'return','A',400,keys=True,parking='公司',charged=True,key_location='柜06')
   act(bid,'return','B',400,keys=True,parking='公司',charged=True,key_location='')
+  act(bid,'return','B',400,mileage=None,keys=True,parking='库房',charged=True,key_location='库房钥匙柜');assert booking()['status']=='active' and vehicle()['key_holder']=='B'
   act(bid,'return','B',keys=True,parking='库房',charged=True,key_location='库房钥匙柜')
   assert vehicle()['key_location']=='库房钥匙柜' and vehicle()['key_home']=='柜06' and vehicle()['parking']=='库房'
   assert booking()['key_location']=='库房钥匙柜' and booking('C')['key_location']==''

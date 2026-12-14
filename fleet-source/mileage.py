@@ -13,6 +13,7 @@ def init(c):
     c.execute("CREATE TABLE IF NOT EXISTS mileage_route_meta(booking TEXT PRIMARY KEY,original TEXT,extra TEXT NOT NULL DEFAULT '[]',attempts INTEGER NOT NULL DEFAULT 0,retry_at TEXT,reviewed INTEGER NOT NULL DEFAULT 0)")
     c.execute('CREATE VIEW IF NOT EXISTS mileage_reading_details AS SELECT r.*,r.rowid AS rid_order,COALESCE(f.accepted,1) AS accepted FROM mileage_readings r LEFT JOIN mileage_reading_flags f ON f.id=r.id')
     c.execute("CREATE VIEW IF NOT EXISTS mileage_route_details AS SELECT r.*,m.original,COALESCE(m.extra,'[]') AS extra,COALESCE(m.attempts,0) AS attempts,m.retry_at,COALESCE(m.reviewed,0) AS reviewed FROM mileage_routes r LEFT JOIN mileage_route_meta m ON m.booking=r.booking")
+    c.execute("CREATE TABLE IF NOT EXISTS mileage_start_baselines(booking TEXT PRIMARY KEY,km INTEGER,source TEXT NOT NULL,reading_id TEXT,at TEXT)")
     c.execute("INSERT OR IGNORE INTO settings VALUES('mileage_started',?)",(app.stamp(),))
 
 
@@ -72,7 +73,12 @@ def prepare(c,v,bid,person,km,addresses,origin=""):
     else:origin=requested or known
     dest=[places.snapshot(c,a) for a in destination_list(addresses)]
     if not dest:dest=['未定位']
-    reading(c,v,person,'start',km,bid)
+    # Freeze the last accepted reading without claiming an on-site measurement.
+    prev=latest(c,v['id']);baseline=prev['km'] if prev else v.get('mileage')
+    if isinstance(baseline,bool) or not isinstance(baseline,int) or baseline<0:baseline=None
+    source=prev['kind'] if prev else ('legacy' if baseline is not None else 'unknown')
+    c.execute('INSERT INTO mileage_start_baselines VALUES(?,?,?,?,?)',(bid,baseline,source,prev['id'] if prev else None,prev['at'] if prev else None))
+    if baseline is None or not prev:issue(c,v['id'],bid+'-baseline','出车基准缺少有效实测记录，请管理员核对仪表盘',person,'里程资料')
     original=app.dump({'origin':origin,'destinations':dest})
     c.execute('INSERT INTO mileage_routes VALUES(?,?,?,?,?,?,?,?,?)',(bid,origin,app.dump(dest),None,'open',None,None,'',app.stamp()))
     c.execute('INSERT INTO mileage_route_meta(booking,original) VALUES(?,?)',(bid,original))
@@ -81,10 +87,12 @@ def prepare(c,v,bid,person,km,addresses,origin=""):
 def finish(c,v,b,person,km,parking,extra=''):
     if not enabled(v):return
     end=reading(c,v,person,'return',km,b['id']);start=c.execute("SELECT km FROM mileage_readings WHERE booking=? AND kind='start'",(b['id'],)).fetchone()
+    baseline=c.execute('SELECT * FROM mileage_start_baselines WHERE booking=?',(b['id'],)).fetchone()
+    if not start and baseline and baseline['km'] is not None:start=baseline
     row=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(b['id'],)).fetchone()
     places.touch(c,parking,person)
-    if not start or not row or end<start['km'] or not c.execute("SELECT accepted FROM mileage_reading_details WHERE booking=? AND kind='return'",(b['id'],)).fetchone()[0]:
-        issue(c,v['id'],b['id'],'本次用车里程无法完整核算（出车记录缺失或里程倒退），请核实',person)
+    if not start or not row or (baseline and baseline['source'] in ('legacy','unknown')) or end<start['km'] or not c.execute("SELECT accepted FROM mileage_reading_details WHERE booking=? AND kind='return'",(b['id'],)).fetchone()[0]:
+        issue(c,v['id'],b['id'],'本次用车里程无法完整核算（缺少有效出车基准或里程倒退），请核实',person)
         c.execute("UPDATE mileage_routes SET status='unverified',reason='起止里程不完整',updated=? WHERE booking=?",(app.stamp(),b['id']))
         return
     additions=[places.snapshot(c,a) for a in destination_list(extra)]
@@ -106,7 +114,7 @@ def weekly_required(c,v):
 def state(c,v):
     if not enabled(v):return {'mileage_required':False}
     r=latest(c,v['id']);a=latest(c,v['id'],'weekly')
-    return {'mileage_required':True,'last_mileage':r['km'] if r else None,'last_weekly':a['at'] if a else None,'weekly_due':weekly_due(c,v),'weekly_required':weekly_required(c,v)}
+    return {'mileage_required':True,'last_mileage':r['km'] if r else v.get('mileage'),'last_mileage_source':r['kind'] if r else 'legacy','last_mileage_at':r['at'] if r else None,'last_weekly':a['at'] if a else None,'weekly_due':weekly_due(c,v),'weekly_required':weekly_required(c,v)}
 
 class MapTemporary(ValueError):pass
 
@@ -125,19 +133,59 @@ def coordinate(address):
     if p:return p['location']
     raise ValueError('地点尚未通过高德确认')
 
-def estimate(row):
+def estimate_details(row,geometry=False):
     destinations=json.loads(row['destinations'])
     if not row['origin'] or not row['parking'] or not destinations:raise ValueError('出发地、目的地或还车地点待补')
     pts=[coordinate(x) for x in [row['origin'],*destinations,row['parking']]]
-    total=0
-    for a,b in zip(pts,pts[1:]):
+    total=0;seconds=0;duration_known=True;outbound_metres=0;outbound_seconds=0;outbound_known=True;lines=[];complete=True
+    for i,(a,b) in enumerate(zip(pts,pts[1:])):
         if a==b:continue
-        j=amap('v3/direction/driving',{'origin':a,'destination':b,'strategy':0,'extensions':'base'})
+        j=amap('v3/direction/driving',{'origin':a,'destination':b,'strategy':0,'extensions':'all' if geometry else 'base'})
         p=j.get('route',{}).get('paths',[])
         if not p:raise ValueError('无法规划驾车路线')
-        total+=int(p[0]['distance'])
+        metres=int(p[0]['distance'])
+        if metres<0:raise ValueError('规划距离无效')
+        total+=metres
+        outbound=i<len(pts)-2
+        if outbound:outbound_metres+=metres
+        try:
+            duration=int(p[0]['duration']);assert duration>=0;seconds+=duration
+            if outbound:outbound_seconds+=duration
+        except (KeyError,TypeError,ValueError,AssertionError):
+            duration_known=False
+            if outbound:outbound_known=False
+        if geometry:
+            coords=[places.location(x) for step in p[0].get('steps',[]) for x in str(step.get('polyline','')).split(';')]
+            coords=[x for x in coords if x]
+            if len(coords)<2:complete=False
+            else:lines.extend(coords)
     if total<=0:raise ValueError('规划里程为零，需核实地址')
-    return total
+    result={'metres':total,'seconds':seconds if duration_known else None}
+    if geometry:
+        result.update(outbound_metres=outbound_metres,outbound_seconds=outbound_seconds if outbound_known else None)
+        # AMap static-map overlay is only drawn from returned road geometry, never invented straight lines.
+        if complete and len(lines)>=2:
+            count=min(110,len(lines));sample=[lines[round(i*(len(lines)-1)/(count-1))] for i in range(count)]
+            marks=[f'mid,0x1B8762,A:{pts[0]}']+[f'mid,0x2762B6,{i}:{coord}' for i,coord in enumerate(pts[1:-1],1)]
+            result['map_params']={'size':'600*300','traffic':'1','markers':'|'.join(marks),'paths':'5,0x2864C5,0.85,,:'+';'.join(sample)}
+    return result
+
+def route_image(params):
+    # Static-map permission is optional. Never expose the Web-service key to the browser.
+    key=os.getenv('FLEET_AMAP_KEY','').strip()
+    if not key or not params:return None
+    try:
+        import base64
+        url='https://restapi.amap.com/v3/staticmap?'+urllib.parse.urlencode(dict(params,key=key))
+        with urllib.request.urlopen(url,timeout=4) as r:
+            raw=r.read(600001)
+        if len(raw)>600000:return None
+        mime='image/png' if raw.startswith(b'\x89PNG\r\n\x1a\n') else 'image/jpeg' if raw.startswith(b'\xff\xd8\xff') else None
+        if mime:return 'data:'+mime+';base64,'+base64.b64encode(raw).decode('ascii')
+    except Exception:pass
+    return None
+
+def estimate(row):return estimate_details(row)['metres']
 
 def process_routes(limit=5):
     # Network requests are deliberately outside SQLite write transactions.
@@ -164,8 +212,8 @@ def process_routes(limit=5):
                 c.execute("UPDATE issues SET status='closed',result='重新核算在合理范围内',closed=? WHERE id=? AND status='open'",(app.stamp(),iid))
             if status=='excess':
                 excess=r['actual_km']-metres*1.1/1000
-                issue(c,r['vehicle'],r['booking']+'-route',f'本次用车 {r["actual_km"]} km，规划 {metres/1000:.1f} km，超出10%范围 {excess:.1f} km，待核实',r['person'])
-                c.execute("UPDATE issues SET kind='里程',description=?,status='open',result='',closed='' WHERE id=?",(f'本次用车 {r["actual_km"]} km，规划 {metres/1000:.1f} km，超出10%范围 {excess:.1f} km，待核实',iid))
+                issue(c,r['vehicle'],r['booking']+'-route',f'自出车基准累计 {r["actual_km"]} km（可能含此前未登记行驶），规划 {metres/1000:.1f} km，超出10%范围 {excess:.1f} km，待核实',r['person'])
+                c.execute("UPDATE issues SET kind='里程',description=?,status='open',result='',closed='' WHERE id=?",(f'自出车基准累计 {r["actual_km"]} km（可能含此前未登记行驶），规划 {metres/1000:.1f} km，超出10%范围 {excess:.1f} km，待核实',iid))
             elif status=='unverified':
                 issue(c,r['vehicle'],r['booking']+'-route',reason,r['person'],'里程资料')
                 c.execute("UPDATE issues SET kind='里程资料',description=?,status='open',result='',closed='' WHERE id=?",(reason,iid))

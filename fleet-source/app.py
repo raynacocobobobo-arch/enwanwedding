@@ -80,7 +80,7 @@ def booking_recipients(v):
  return [name for name,u in accounts.items() if u.get('role')=='admin' and fleet_access(u)!='hidden']
 def booking_notice(c,bid,v,name,s,e,pr,direct):
  pn=(pr or {}).get('number','');pi=(pr or {}).get('name','');what='已出车' if direct else '预约'
- msg=f'{name} {what} {v["name"]} {v.get("plate") or ""}：{s:%m-%d %H:%M} 至 {e:%m-%d %H:%M}'+(f'（项目 {pn} {pi}）' if pn else '')
+ msg=f'{name} {what} {v["name"]} {v.get("plate") or ""}：{s:%m-%d %H:%M} 至 {e:%m-%d %H:%M}'+(f'（项目 {pn} {pi}）' if pn else f'（事由：{pi}）' if pi else '')
  for person in booking_recipients(v):
   c.execute('INSERT OR IGNORE INTO notices(key,person,message,state,next,updated) VALUES(?,?,?,?,?,?)',('book:'+bid+':'+person,person,msg,'pending',stamp(),stamp()))
 def expire():
@@ -247,6 +247,12 @@ def bookable_projects(day,cookie):
   out.append(today.get(number,{'uid':r['uid'],'number':number,'name':r['name'],'day':day,'start':'','end':'','addresses':[addr] if addr else []})|{'scheduled':number in today})
  return sorted(out,key=lambda p:(not p['scheduled'],p['name'],p['number']))
 
+def custom_purpose(value):
+ if not isinstance(value,str):raise ValueError('请填写具体用车事由')
+ reason=' '.join(value.split())
+ if not 2<=len(reason)<=120 or reason in ('日常办公','办公','自定义','其他','其它','公务','用车','无','待定') or not any(ch.isalnum() for ch in reason):raise ValueError('请填写具体用车事由（例如：搬运设备、银行办理业务）')
+ return reason
+
 def booking_project(day,cookie,uid,number=''):
  # Never accept the client-side project name or status; re-read current upstream data.
  rows=bookable_projects(day,cookie)
@@ -270,7 +276,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.7'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.9'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -282,6 +288,20 @@ class HTTP(BaseHTTPRequestHandler):
   if path=='/api/places_search':
    if not u['write']:self.send(403,{'error':'无地点搜索权限'});return
    self.send(200,{'places':places.search(q.get('q',[''])[0],q.get('city',[os.getenv('FLEET_AMAP_CITY','任丘市')])[0],u['name'])});return
+  if path=='/api/route_preview':
+   if not u['write']:self.send(403,{'error':'无路线查询权限'});return
+   with db() as c:
+    v=vehicle(c,q.get('vehicle',[''])[0])
+    if not (u['admin'] or authorized(c,v,u['name'])):self.send(403,{'error':'无车辆使用权限'});return
+    known=places.snapshot(c,v.get('parking_ref') or v.get('parking') or '')
+    origin=known if places.REF.fullmatch(known or '') else places.snapshot(c,q.get('origin',[''])[0])
+    dest=[places.snapshot(c,a) for a in mileage.destination_list(q.get('destinations',[''])[0])]
+   if not places.REF.fullmatch(origin or '') or not dest or not all(places.REF.fullmatch(a) for a in dest):self.send(200,{'status':'unverified'});return
+   try:estimate=mileage.estimate_details({'origin':origin,'destinations':dump(dest),'parking':origin},geometry=True)
+   except (ValueError,TypeError,KeyError,OverflowError):self.send(200,{'status':'unverified'});return
+   map_params=estimate.pop('map_params',None)
+   image=mileage.route_image(map_params) if map_params else None
+   self.send(200,{'status':'ok',**estimate,'map_image':image,'truck_reference':v['kind']=='truck'});return
   if path=='/api/state':expire()
   if path=='/api/projects':self.send(200,get_projects(q.get('month',[''])[0],self.headers.get('Cookie','')));return
   if path=='/api/bookable_projects':self.send(200,bookable_projects(q.get('day',[now().date().isoformat()])[0],self.headers.get('Cookie','')));return
@@ -371,7 +391,7 @@ class HTTP(BaseHTTPRequestHandler):
   import business, mileage, places
   name=u['name']; pr=None
   if path=='/api/book':
-   if x.get('office'):pr={'name':'日常办公','number':'','uid':'','day':str(x.get('start',''))[:10]}
+   if x.get('office') is True:pr={'name':custom_purpose(x.get('purpose')),'kind':'custom','number':'','uid':'','day':str(x.get('start',''))[:10]}
    else:
     day=now().date().isoformat() if x.get('direct') is True else parse(x.get('start')).date().isoformat();pr=booking_project(day,self.headers.get('Cookie',''),x.get('uid'),x.get('number',''))
   if path=='/api/action' and x.get('action')=='start':
