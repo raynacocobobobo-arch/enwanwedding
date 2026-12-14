@@ -276,7 +276,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.11'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.12'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -410,7 +410,7 @@ class HTTP(BaseHTTPRequestHandler):
     v=vehicle(c,x.get('vehicle'));n=now();direct=x.get('direct') is True;s=n if direct else parse(x.get('start'));e=parse(x.get('end'))
     if direct and x.get('checked') is not True:raise ValueError('请先实际检查车辆及领取钥匙')
     if direct and c.execute("SELECT 1 FROM bookings WHERE vehicle=? AND status='active'",(v['id'],)).fetchone():raise ValueError('上一位尚未还车')
-    if e<=s or e<=n or s<n-dt.timedelta(minutes=15) or e-s>dt.timedelta(days=30):raise ValueError('用车时段不正确')
+    if e<=s or s<n-dt.timedelta(hours=2) or e-s>dt.timedelta(hours=24):raise ValueError('用车时段不正确')
     why=blocked(c,v,name)
     if why:raise ValueError(why)
     if not insured_until(c,v,e):raise ValueError('预约期间证件可能到期')
@@ -456,7 +456,7 @@ class HTTP(BaseHTTPRequestHandler):
     elif a=='cancel' and b['status']=='reserved':c.execute("UPDATE bookings SET status='cancelled' WHERE id=?",(b['id'],))
     elif a=='extend' and b['status'] in ('reserved','active'):
      e=parse(x.get('end'));v=vehicle(c,b['vehicle']);
-     if e<=parse(b['end']) or e<=now() or e-parse(b['start'])>dt.timedelta(days=30) or conflict(c,b['vehicle'],b['start'],e.isoformat(),b['id']):raise ValueError('续用时间无效或与其他预约冲突')
+     if e<=parse(b['end']) or e<=now() or e-parse(b['start'])>dt.timedelta(hours=24) or conflict(c,b['vehicle'],b['start'],e.isoformat(),b['id']):raise ValueError('续用时间无效或与其他预约冲突')
      if blocked(c,v,business.current(c,b)) or not insured_until(c,v,e):raise ValueError('车辆状态不允许续用')
      c.execute('UPDATE bookings SET end=? WHERE id=?',(e.isoformat(),b['id']))
     else:raise ValueError('当前状态不能执行此操作')
