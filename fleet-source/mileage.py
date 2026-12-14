@@ -86,9 +86,11 @@ def prepare(c,v,bid,person,km,addresses,origin=""):
 
 def finish(c,v,b,person,km,parking,extra=''):
     if not enabled(v):return
-    end=reading(c,v,person,'return',km,b['id']);start=c.execute("SELECT km FROM mileage_readings WHERE booking=? AND kind='start'",(b['id'],)).fetchone()
+    end=parse_km(km);start=c.execute("SELECT km FROM mileage_readings WHERE booking=? AND kind='start'",(b['id'],)).fetchone()
     baseline=c.execute('SELECT * FROM mileage_start_baselines WHERE booking=?',(b['id'],)).fetchone()
     if not start and baseline and baseline['km'] is not None:start=baseline
+    if start and start['km'] is not None and end<start['km']:raise ValueError('还车里程不能低于出车里程，请核对仪表盘累计里程')
+    end=reading(c,v,person,'return',end,b['id'])
     row=c.execute('SELECT * FROM mileage_routes WHERE booking=?',(b['id'],)).fetchone()
     places.touch(c,parking,person)
     if not start or not row or (baseline and baseline['source'] in ('legacy','unknown')) or end<start['km'] or not c.execute("SELECT accepted FROM mileage_reading_details WHERE booking=? AND kind='return'",(b['id'],)).fetchone()[0]:
