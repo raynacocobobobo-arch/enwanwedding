@@ -276,7 +276,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.11-enwan1'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.12-no-photo'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -390,6 +390,15 @@ class HTTP(BaseHTTPRequestHandler):
  def mutate(self,path,u,x):
   import business, mileage, places
   name=u['name']; pr=None
+  x.pop('_fleet_ocr',None)
+  if x.get('file') and ((path=='/api/case' and x.get('action')=='create' and x.get('kind') in ('expense','insurance') and (business.finance(u) or (x.get('kind')=='insurance' and u['admin']))) or (path=='/api/violation_preview' and u['admin'])):
+   import receipt_ocr
+   _,ext,raw=business.decode_file(x['file'])
+   if path=='/api/violation_preview':
+    try:x['_fleet_ocr']={'text':receipt_ocr.read_text(raw,ext)}
+    except ValueError as e:x['_fleet_ocr']={'error':str(e)}
+   elif not (x.get('kind')=='insurance' and ext=='.pdf'):
+    x['_fleet_ocr']=receipt_ocr.propose(x['kind'],raw,ext)
   if path=='/api/book':
    if x.get('office') is True:pr={'name':custom_purpose(x.get('purpose')),'kind':'custom','number':'','uid':'','day':str(x.get('start',''))[:10]}
    else:

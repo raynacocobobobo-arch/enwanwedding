@@ -23,6 +23,7 @@ def seed_documents(data, seed, rows):
             if digest(target) != digest(source): raise RuntimeError('历史档案迁移校验失败')
 
 def evidence_path(data, evidence, case):
+    if not evidence['local_path']:raise ValueError('仅保留识别记录及哈希，请向财务核对原件')
     source = data/evidence['local_path']
     if case['status'] == 'closed':
         archive = json.loads(case['data']).get('archive')
@@ -42,7 +43,8 @@ def verify(data):
             counts['documents']+=1
         for k in c.execute('SELECT * FROM cases'):
             for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(k['id'],)):
-                evidence_path(data,e,k); counts['evidence']+=1
+                if e['local_path']:evidence_path(data,e,k)
+                counts['evidence']+=1
             if k['status']=='closed':
                 d=json.loads(k['data']); manifest=data/d['archive']/'manifest.json'
                 m=json.loads(manifest.read_text());

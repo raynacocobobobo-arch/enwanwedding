@@ -67,20 +67,30 @@ def extract(c,raw):
 def amount(v):
  try:d=decimal.Decimal(str(v));need(d.is_finite() and 0<=d<=10000000 and d==d.quantize(decimal.Decimal('.01')),'金额不正确');return str(d.quantize(decimal.Decimal('.01')))
  except (decimal.InvalidOperation,TypeError):raise ValueError('金额不正确')
-def file_save(c,i,x,n,category):
- f=x.get('file');need(isinstance(f,dict),'请上传原始凭证');name=pathlib.Path(text(f.get('name'),200)).name;ext=pathlib.Path(name).suffix.lower();sigs={'.pdf':b'%PDF','.jpg':b'\xff\xd8','.jpeg':b'\xff\xd8','.png':b'\x89PNG'};need(ext in sigs,'仅支持PDF/JPG/PNG')
+def decode_file(f):
+ need(isinstance(f,dict),'请上传原始凭证');name=pathlib.Path(text(f.get('name'),200)).name;ext=pathlib.Path(name).suffix.lower();sigs={'.pdf':b'%PDF','.jpg':b'\xff\xd8','.jpeg':b'\xff\xd8','.png':b'\x89PNG'};need(ext in sigs,'仅支持PDF/JPG/PNG')
  try:raw=base64.b64decode(f.get('data',''),validate=True)
  except:raise ValueError('文件编码错误')
- need(0<len(raw)<=10_000_000 and raw.startswith(sigs[ext]),'文件类型或大小不正确');sha=hashlib.sha256(raw).hexdigest();existing=c.execute('SELECT id FROM evidence WHERE case_id=? AND sha=?',(i,sha)).fetchone()
+ need(0<len(raw)<=10_000_000 and raw.startswith(sigs[ext]),'文件类型或大小不正确')
+ return name,ext,raw
+
+def file_save(c,i,x,n,category):
+ name,ext,raw=decode_file(x.get('file'));sha=hashlib.sha256(raw).hexdigest();existing=c.execute('SELECT id FROM evidence WHERE case_id=? AND sha=?',(i,sha)).fetchone()
  if existing:return existing[0]
- key=ident();p=DATA/'evidence'/i/(sha+ext);p.parent.mkdir(parents=True,exist_ok=True);local_storage.atomic_bytes(p,raw);need(hashlib.sha256(p.read_bytes()).hexdigest()==sha,'文件保存失败');c.execute('INSERT INTO evidence VALUES(?,?,?,?,?,?,?,?)',(key,i,name,sha,category,stamp(),n,str(p.relative_to(DATA))));return key
+ key=ident();local_path=''
+ # Only formal insurance PDFs retain original bytes; all other evidence is hash-only.
+ if row(c,'cases',i)['kind']=='insurance' and ext=='.pdf':
+  p=DATA/'evidence'/i/(sha+ext);local_storage.atomic_bytes(p,raw);need(hashlib.sha256(p.read_bytes()).hexdigest()==sha,'文件保存失败');local_path=str(p.relative_to(DATA))
+ c.execute('INSERT INTO evidence VALUES(?,?,?,?,?,?,?,?)',(key,i,name,sha,category,stamp(),n,local_path));return key
 
 def archive(c,i):
  # Local financial archive is the authoritative archive.
  r=row(c,'cases',i);base=DATA/'finance_archive'/r['vehicle']/r['kind']/i;base.mkdir(parents=True,exist_ok=True);files=[]
  for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(i,)):
+  if not e['local_path']:
+   files.append({'id':e['id'],'sha256':e['sha'],'category':e['category'],'retention':'hash_only'});continue
   src=DATA/e['local_path'];need(src.is_file() and hashlib.sha256(src.read_bytes()).hexdigest()==e['sha'],'凭证缺失或校验失败');dest=base/(e['sha']+src.suffix);local_storage.atomic_bytes(dest,src.read_bytes());need(hashlib.sha256(dest.read_bytes()).hexdigest()==e['sha'],'归档校验失败');files.append({'id':e['id'],'name':e['name'],'sha256':e['sha'],'file':dest.name})
- need(files or r['kind']=='violation','缺少归档原件');payload={'case':r,'evidence':files,'events':[dict(e) for e in c.execute('SELECT * FROM extra_events WHERE case_id=? ORDER BY at,rowid',(i,))]};local_storage.atomic_bytes(base/'manifest.json',dump(payload).encode());return str(base.relative_to(DATA))
+ payload={'case':r,'evidence':files,'events':[dict(e) for e in c.execute('SELECT * FROM extra_events WHERE case_id=? ORDER BY at,rowid',(i,))]};local_storage.atomic_bytes(base/'manifest.json',dump(payload).encode());return str(base.relative_to(DATA))
 
 def state(c,u):
  n=u['name'];cs=[]
@@ -88,7 +98,7 @@ def state(c,u):
   k=dict(r);d=json.loads(k['data']);allowed=finance(u) if k['kind'] in ('expense','insurance') else u['admin'] or k['owner']==n or d.get('assigned')==n
   if allowed:
    if k['kind']=='violation' and not u['admin']:d={a:b for a,b in d.items() if a not in ('matches','assignment_reason','dedup')}
-   k['data']=d;k['files']=[{a:e[a] for a in ('id','name','category')} for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(k['id'],))];cs.append(k)
+   k['data']=d;k['files']=[{a:e[a] for a in ('id','name','category')} for e in c.execute("SELECT * FROM evidence WHERE case_id=? AND local_path!=''",(k['id'],))];cs.append(k)
  return {'cases':cs,'finance':finance(u),'custody':[dict(r) for r in c.execute('SELECT * FROM custody')] if finance(u) else [],'loans':[dict(r) for r in c.execute('SELECT * FROM loans ORDER BY out_at DESC')] if finance(u) else [],'people':[n for n in app.users() if person(n)]}
 
 def mutate(c,path,u,x):
@@ -105,19 +115,23 @@ def mutate(c,path,u,x):
    need(r['status']=='借出' and loc,'请确认实物已归还及存放位置');need(c.execute('UPDATE loans SET back_at=?,location=? WHERE asset=? AND back_at IS NULL',(stamp(),loc,i)).rowcount==1,'借还记录异常');c.execute('UPDATE custody SET holder=?,status=?,location=?,updated=? WHERE id=?',('','财务保管',loc,stamp(),i))
   else:raise ValueError('未知证件操作')
   log(c,n,'custody_'+a,{'id':i});return {}
- if path=='/api/violation_preview':need(admin,'仅管理者可录入');return {'draft':extract(c,text(x.get('raw'),10000))}
+ if path=='/api/violation_preview':
+  need(admin,'仅管理者可录入');extra=x.get('_fleet_ocr') or {};return {'draft':extract(c,text(x.get('raw'),10000)+'\n'+extra.get('text','')),'error':extra.get('error','')}
  if path=='/api/case':
   if a=='create':
    kind=x.get('kind');need(kind in ('violation','expense','insurance'),'事项类型不正确');need((kind=='expense' and fin) or (kind!='expense' and (admin or (kind=='insurance' and fin))),'无录入权限');v=vehicle(c,x.get('vehicle'));d={};owner=n;status='review';i=ident()
    if kind=='violation':
-    raw=text(x.get('raw'),10000);when=text(x.get('when'),30);need(raw or x.get('file'),'须保存原始违法通知');when=parse(when).isoformat() if 'T' in when else dt.date.fromisoformat(when).isoformat();need(when[:10]<=now().date().isoformat(),'违法时间不能在未来');desc=text(x.get('description'));need(desc,'请核实违法行为');amt=amount(x.get('amount'));official=text(x.get('official'),100);dup=hashlib.sha256((v['id']+'|'+(official or when+'|'+desc+'|'+amt)).encode()).hexdigest();need(not any(json.loads(r[0]).get('dedup')==dup for r in c.execute("SELECT data FROM cases WHERE kind='violation' AND vehicle=?",(v['id'],))),'疑似重复违法记录，请核对原记录');matches,basis=match(c,v['id'],when);assigned=matches[0]['person'] if basis=='exact' and person(matches[0]['person']) else '';d={'raw':raw,'when':when,'description':desc,'amount':amt,'official':official,'location':text(x.get('location')),'points':text(x.get('points'),10),'matches':matches,'basis':basis,'assigned':assigned,'dedup':dup};status='driver_confirm' if assigned else 'trace'
+    raw=text(x.get('raw'),10000);when=text(x.get('when'),30);need(raw or x.get('file') or text(x.get('official'),100),'请填写原始通知、违法编号或选择截图');when=parse(when).isoformat() if 'T' in when else dt.date.fromisoformat(when).isoformat();need(when[:10]<=now().date().isoformat(),'违法时间不能在未来');desc=text(x.get('description'));need(desc,'请核实违法行为');amt=amount(x.get('amount'));official=text(x.get('official'),100);dup=hashlib.sha256((v['id']+'|'+(official or when+'|'+desc+'|'+amt)).encode()).hexdigest();need(not any(json.loads(r[0]).get('dedup')==dup for r in c.execute("SELECT data FROM cases WHERE kind='violation' AND vehicle=?",(v['id'],))),'疑似重复违法记录，请核对原记录');matches,basis=match(c,v['id'],when);assigned=matches[0]['person'] if basis=='exact' and person(matches[0]['person']) else '';d={'raw':raw,'when':when,'description':desc,'amount':amt,'official':official,'location':text(x.get('location')),'points':text(x.get('points'),10),'matches':matches,'basis':basis,'assigned':assigned,'dedup':dup};status='driver_confirm' if assigned else 'trace'
    elif kind=='expense':
     b=row(c,'bookings',x.get('booking')) if x.get('booking') else None;need(not b or b['vehicle']==v['id'] and (fin or involved(c,b,n)),'用车关联无效');category=x.get('category');need(category in ('加油','充电','停车','通行','保险','维修保养','年检','其他','待核验'),'费用类别无效');date=dt.date.fromisoformat(x['date']).isoformat() if x.get('date') else '';need(not date or date<=now().date().isoformat(),'费用日期不能在未来');d={'amount':amount(x['amount']) if x.get('amount') not in (None,'') else '', 'category':category,'date':date,'booking':b['id'] if b else '', 'project':json.loads(b['project']) if b else {},'note':text(x.get('note'))}
    else:
     d={'note':text(x.get('note')),'kind':text(x.get('policy_kind')),'number':text(x.get('number')),'starts':text(x.get('starts')),'ends':text(x.get('ends')),'premium':text(x.get('amount'))};need(d['kind'] in ('交强险','商业险','其他'),'险种无效')
    c.execute('INSERT INTO cases VALUES(?,?,?,?,?,?,?,?)',(i,v['id'],kind,status,dump(d),stamp(),stamp(),owner));
    if x.get('file'):file_save(c,i,x,n,'原始资料')
-   elif kind!='violation':raise ValueError('请上传原始凭证')
+   elif kind=='expense':need(d['category']!='待核验' and d['amount']!='' and d['date'],'无照片时须填写费用类别、金额和日期')
+   elif kind=='insurance':raise ValueError('请选择保单PDF或识别照片')
+   if x.get('_fleet_ocr') and kind in ('expense','insurance'):
+    d['recognition']={**x['_fleet_ocr'],'at':stamp()};c.execute('UPDATE cases SET data=? WHERE id=?',(dump(d),i))
    if kind=='expense':
     hashes=[r[0] for r in c.execute('SELECT sha FROM evidence WHERE case_id=?',(i,))];d['duplicate']=any(c.execute('SELECT 1 FROM evidence e JOIN cases k ON e.case_id=k.id WHERE e.sha=? AND k.kind=\'expense\' AND e.case_id!=?',(h,i)).fetchone() for h in hashes);c.execute('UPDATE cases SET data=? WHERE id=?',(dump(d),i))
    event(c,i,n,'created');return {'id':i}
@@ -128,7 +142,9 @@ def mutate(c,path,u,x):
    elif a in ('confirm','dispute'):
     need(st=='driver_confirm' and n==d.get('assigned'),'仅关联驾驶人可确认');d['driver_reply']=text(x.get('reason'));case_update(c,i,d,'handling' if a=='confirm' else 'dispute',n,a)
    elif a=='proof':
-    need(st=='handling' and (admin or n==d.get('assigned')),'尚未确认驾驶人');file_save(c,i,x,n,'处理凭证');case_update(c,i,d,'proof_review',n,a)
+    need(st=='handling' and (admin or n==d.get('assigned')),'尚未确认驾驶人');need(x.get('file') or text(x.get('proof_note')),'请填写处理说明或选择凭证')
+    if x.get('file'):file_save(c,i,x,n,'处理凭证')
+    d['proof_note']=text(x.get('proof_note'));case_update(c,i,d,'proof_review',n,a)
    elif a=='finish':
     need(admin and st=='proof_review' and x.get('verified') is True,'请核验官方处理结果');d['resolution']=text(x.get('reason'));need(d['resolution'],'请说明处理结果');case_update(c,i,d,'closed',n,a);d['archive']=archive(c,i);c.execute('UPDATE cases SET data=? WHERE id=?',(dump(d),i))
    else:raise ValueError('未知违法操作')
@@ -143,6 +159,7 @@ def mutate(c,path,u,x):
      for key in ('kind','number','starts','ends','premium'):
       if key in x:d[key]=text(x[key]);
      start,end=parse(d['starts']),parse(d['ends']);need(start<end and d['number'] and d['kind'] in ('交强险','商业险','其他'),'保单信息无效');d['premium']=amount(d['premium']);need(not c.execute('SELECT 1 FROM policies WHERE vehicle=? AND kind=? AND number=?',(r['vehicle'],d['kind'],d['number'])).fetchone(),'保单已存在');c.execute('INSERT INTO policies VALUES(?,?,?,?,?,?,?,?)',(ident(),r['vehicle'],d['kind'],d['number'],start.isoformat(),end.isoformat(),d['premium'],i))
+    d['finance_received']=True;d['verified_by']=n;d['verified_at']=stamp()
     case_update(c,i,d,'closed',n,a);d['archive']=archive(c,i);c.execute('UPDATE cases SET data=? WHERE id=?',(dump(d),i))
     if k=='insurance':insurance.refresh(c,stamp(),r['vehicle'])
    else:raise ValueError('未知审核操作')

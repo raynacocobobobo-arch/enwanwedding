@@ -24,7 +24,7 @@ def run():
  with app.db() as c:
   jobs=[dict(r) for r in c.execute("SELECT * FROM cases WHERE status='review' AND kind IN ('expense','insurance') ORDER BY created") if not json.loads(r['data']).get('recognition')][:5]
  for k in jobs:
-  with app.db() as c:e=c.execute("SELECT * FROM evidence WHERE case_id=? AND category='原始资料' ORDER BY created LIMIT 1",(k['id'],)).fetchone()
+  with app.db() as c:e=c.execute("SELECT * FROM evidence WHERE case_id=? AND category='原始资料' AND local_path!='' ORDER BY created LIMIT 1",(k['id'],)).fetchone()
   if not e:continue
   try:proposal=candidate(k,dict(e))
   except Exception as ex:proposal={'fields':{},'error':str(ex)[:200] if isinstance(ex,ValueError) else '识别服务失败，人工核验仍可继续','at':app.stamp()}
