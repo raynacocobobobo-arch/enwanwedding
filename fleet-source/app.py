@@ -146,6 +146,17 @@ def insured_until(c,v,end):
  return until>=end.isoformat()
 def conflict(c,v,start,end,ignore=''):
  return c.execute("SELECT 1 FROM bookings WHERE id!=? AND vehicle=? AND status IN ('reserved','active') AND start<? AND end>?",(ignore,v,end,start)).fetchone() is not None
+def scheduled_slot(t,month):
+ if not isinstance(t,dict):return None
+ day=t.get('date');a=t.get('start');b=t.get('end')
+ if not isinstance(day,str) or not day.startswith(month+'-') or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',day):return None
+ try:dt.date.fromisoformat(day)
+ except ValueError:return None
+ if not isinstance(a,str) or not isinstance(b,str):return None
+ a=a.strip().zfill(5);b=b.strip().zfill(5)
+ if not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',a) or not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',b) or a>=b:return None
+ return day,a,b
+
 def get_projects(month,cookie):
  if not re.fullmatch(r'\d{4}-\d{2}',month):raise ValueError('月份格式错误')
  if DEMO:j=read(ROOT/'tests/schedule-sample.json')
@@ -155,29 +166,26 @@ def get_projects(month,cookie):
    with urllib.request.urlopen(q,timeout=8) as r:j=json.load(r)
   except:raise ValueError('日程接口暂不可用，请稍后重试')
  if not isinstance(j.get('months'),dict):raise ValueError('日程接口返回结构异常')
- m=j['months'].get(month,{}) or {}; out={}
+ m=j['months'].get(month,{}) or {};out={};staff_slots={}
+ # Only explicit time slots qualify. A date in a memo or staff_by_date alone is not a booking candidate.
+ for staff in m.get('staff',[]):
+  for a in staff.get('assignments',[]):
+   slot=scheduled_slot(a,month)
+   if slot and a.get('project_row') not in (None,''):staff_slots.setdefault(str(a['project_row']),[]).append(slot)
  for p in m.get('projects',[]):
   if p.get('stage') in ('已取消','取消','作废'):continue
-  uid=p.get('project_uid') or ('row:'+str(p.get('row')))
-  days={str(t.get('date')) for t in p.get('timeline',[]) if isinstance(t,dict) and t.get('date')}
-  if isinstance(p.get('staff_by_date'),dict):days.update(p['staff_by_date'])
-  slots={}
+  uid=p.get('project_uid') or ('row:'+str(p.get('row')));slots={};addresses={}
   for t in p.get('timeline',[]):
-   if not isinstance(t,dict):continue
-   a,b=str(t.get('start','')).zfill(5),str(t.get('end','')).zfill(5)
-   if t.get('date') and re.fullmatch(r'\d{2}:\d{2}',a) and re.fullmatch(r'\d{2}:\d{2}',b) and a<b:slots.setdefault(t['date'],[]).append([a,b])
-  for staff in m.get('staff',[]):
-   for a in staff.get('assignments',[]):
-    if str(a.get('project_row'))==str(p.get('row')) and a.get('date'):
-     day=a['date'];days.add(day)
-     if re.fullmatch(r'\d{1,2}:\d{2}',str(a.get('start',''))) and re.fullmatch(r'\d{1,2}:\d{2}',str(a.get('end',''))):
-      pair=[a['start'].zfill(5),a['end'].zfill(5)]
-      if pair[0]<pair[1]:slots.setdefault(day,[]).append(pair)
-  for day in sorted(days):
-   if not day.startswith(month+'-'):continue
-   addresses=[t.get('address') for t in p.get('timeline',[]) if isinstance(t,dict) and t.get('date')==day and isinstance(t.get('address'),str) and t['address'].strip()]
-   if not addresses and isinstance(p.get('address'),str) and p['address'].strip():addresses=[p['address']]
-   ss=slots.get(day,[]);out.setdefault(day,[]).append({'addresses':list(dict.fromkeys(addresses)),'uid':uid,'number':str(p.get('project_no') or '').strip(),'name':str(p.get('name') or ''),'day':day,'start':min(x[0] for x in ss) if ss else '', 'end':max(x[1] for x in ss) if ss else ''})
+   slot=scheduled_slot(t,month)
+   if not slot:continue
+   day,a,b=slot;slots.setdefault(day,[]).append((a,b))
+   if isinstance(t.get('address'),str) and t['address'].strip():addresses.setdefault(day,[]).append(t['address'].strip())
+  if p.get('row') not in (None,''):
+   for day,a,b in staff_slots.get(str(p['row']),[]):slots.setdefault(day,[]).append((a,b))
+  for day,ss in sorted(slots.items()):
+   addr=addresses.get(day,[])
+   if not addr and isinstance(p.get('address'),str) and p['address'].strip():addr=[p['address'].strip()]
+   out.setdefault(day,[]).append({'addresses':list(dict.fromkeys(addr)),'uid':uid,'number':str(p.get('project_no') or '').strip(),'name':str(p.get('name') or ''),'day':day,'start':min(x[0] for x in ss),'end':max(x[1] for x in ss)})
  return out
 class HTTP(BaseHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -194,7 +202,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.4'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.5'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
