@@ -49,6 +49,9 @@ def verify(data):
                 d=json.loads(k['data']); manifest=data/d['archive']/'manifest.json'
                 m=json.loads(manifest.read_text());
                 if m['case']['id']!=k['id']:raise RuntimeError('归档索引不匹配')
+                hash_only={e['id']:e['sha'] for e in c.execute("SELECT id,sha FROM evidence WHERE case_id=? AND local_path=''",(k['id'],))}
+                archived={e['id']:e['sha256'] for e in m.get('evidence',[]) if e.get('retention')=='hash_only'}
+                if hash_only!=archived:raise RuntimeError('仅识别凭证哈希归档不匹配')
                 counts['closed_archives']+=1
         return counts
 

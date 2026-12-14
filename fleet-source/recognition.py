@@ -22,7 +22,7 @@ def run():
  if os.getenv('FLEET_RECOGNITION_ENABLE')!='1':print('识别未启用；业务及人工核验不受影响');return
  app.init()
  with app.db() as c:
-  jobs=[dict(r) for r in c.execute("SELECT * FROM cases WHERE status='review' AND kind IN ('expense','insurance') ORDER BY created") if not json.loads(r['data']).get('recognition')][:5]
+  jobs=[dict(r) for r in c.execute("SELECT * FROM cases WHERE status='review' AND kind IN ('expense','insurance') AND EXISTS (SELECT 1 FROM evidence e WHERE e.case_id=cases.id AND e.category='原始资料' AND e.local_path!='') ORDER BY created") if not json.loads(r['data']).get('recognition')][:5]
  for k in jobs:
   with app.db() as c:e=c.execute("SELECT * FROM evidence WHERE case_id=? AND category='原始资料' AND local_path!='' ORDER BY created LIMIT 1",(k['id'],)).fetchone()
   if not e:continue
