@@ -14,7 +14,7 @@ def init(c):
 def recipient_names():
     return {s.strip() for s in os.getenv('FLEET_RECEIPT_RECIPIENTS','').split(',') if s.strip()}
 def allowed(u):
-    return bool(u and u.get('write') and u.get('admin') and business.finance(u) and u.get('name') in recipient_names())
+    return bool(u and u.get('write') and business.finance(u) and u.get('name') in recipient_names())
 def recipients():
     return sorted(n for n in recipient_names() if allowed(app.account_rights(n)))
 def recovery_root(data):
@@ -95,7 +95,7 @@ def make_batches(c,n):
         c.execute('INSERT INTO receipt_batches(id,cutoff,created,summary,parts) VALUES(?,?,?,?,?)',(bid,end.isoformat(),app.stamp(),json.dumps(totals,ensure_ascii=False),part))
         c.executemany('INSERT INTO receipt_items(evidence_id,batch_id,part,path,sha,snapshot) VALUES(?,?,?,?,?,?)',items)
 def state(c,u):
-    if not (u.get('admin') and business.finance(u)):return None
+    if not business.finance(u):return None
     if not allowed(u):return {'allowed':False,'configured':bool(recipient_names()),'batches':[]}
     result=[]
     for r in c.execute('SELECT * FROM receipt_batches ORDER BY (ack_at!=\'\'),cutoff DESC,id DESC'):
