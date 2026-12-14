@@ -53,7 +53,7 @@ def events(c,month):
     return sorted(out,key=lambda e:(e['date'],e['vehicle'],e['kind'],e['phase']))
 
 def recipients(v):
-    if v.get('manager') and v['manager'] in app.users() and not app.users()[v['manager']].get('disabled') and app.users()[v['manager']].get('active') is not False:return [v['manager']]
-    fallback=os.getenv('FLEET_REMINDER_OWNER','').strip()
-    admins=[n for n,u in app.users().items() if u.get('role')=='admin' and not u.get('disabled') and u.get('active') is not False and u.get('permissions',{}).get('fleet') not in ('hidden','r')]
-    return [fallback] if fallback in admins else admins
+    accounts=app.users();manager=v.get('manager');fallback=os.getenv('FLEET_REMINDER_OWNER',os.getenv('FLEETREMINDEROWNER','')).strip()
+    for name in (manager,fallback):
+        if app.fleet_access(accounts.get(name))!='hidden':return [name]
+    return app.role_members('admin')

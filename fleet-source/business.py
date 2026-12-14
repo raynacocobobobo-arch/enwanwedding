@@ -7,9 +7,9 @@ def ident():return secrets.token_hex(12)
 def need(ok,msg):
  if not ok:raise ValueError(msg)
 def text(x,n=1000):return str(x or '').strip()[:n]
-def finance(u):return u['admin'] or u.get('finance',False)
+def finance(u):return bool(u.get('real_admin',False) or u.get('finance',False))
 def person(n):
- v=app.users().get(n,{});return v.get('role') in ('viewer','admin') and not v.get('disabled') and v.get('active') is not False and v.get('permissions',{}).get('fleet') not in ('hidden','r')
+ return app.fleet_access(app.users().get(n))=='rw'
 def row(c,table,i):
  r=c.execute(f'SELECT * FROM {table} WHERE id=?',(i,)).fetchone();need(r,'记录不存在');return dict(r)
 def init(c):
@@ -85,7 +85,7 @@ def archive(c,i):
 def state(c,u):
  n=u['name'];cs=[]
  for r in c.execute('SELECT * FROM cases ORDER BY created DESC'):
-  k=dict(r);d=json.loads(k['data']);allowed=u['admin'] or (finance(u) and k['kind'] in ('expense','insurance')) or k['owner']==n or (k['kind']=='violation' and d.get('assigned')==n)
+  k=dict(r);d=json.loads(k['data']);allowed=finance(u) if k['kind'] in ('expense','insurance') else u['admin'] or k['owner']==n or d.get('assigned')==n
   if allowed:
    if k['kind']=='violation' and not u['admin']:d={a:b for a,b in d.items() if a not in ('matches','assignment_reason','dedup')}
    k['data']=d;k['files']=[{a:e[a] for a in ('id','name','category')} for e in c.execute('SELECT * FROM evidence WHERE case_id=?',(k['id'],))];cs.append(k)
@@ -108,11 +108,11 @@ def mutate(c,path,u,x):
  if path=='/api/violation_preview':need(admin,'仅管理者可录入');return {'draft':extract(c,text(x.get('raw'),10000))}
  if path=='/api/case':
   if a=='create':
-   kind=x.get('kind');need(kind in ('violation','expense','insurance'),'事项类型不正确');need(kind=='expense' or admin or (kind=='insurance' and fin),'无录入权限');v=vehicle(c,x.get('vehicle'));d={};owner=n;status='review';i=ident()
+   kind=x.get('kind');need(kind in ('violation','expense','insurance'),'事项类型不正确');need((kind=='expense' and fin) or (kind!='expense' and (admin or (kind=='insurance' and fin))),'无录入权限');v=vehicle(c,x.get('vehicle'));d={};owner=n;status='review';i=ident()
    if kind=='violation':
     raw=text(x.get('raw'),10000);when=text(x.get('when'),30);need(raw or x.get('file'),'须保存原始违法通知');when=parse(when).isoformat() if 'T' in when else dt.date.fromisoformat(when).isoformat();need(when[:10]<=now().date().isoformat(),'违法时间不能在未来');desc=text(x.get('description'));need(desc,'请核实违法行为');amt=amount(x.get('amount'));official=text(x.get('official'),100);dup=hashlib.sha256((v['id']+'|'+(official or when+'|'+desc+'|'+amt)).encode()).hexdigest();need(not any(json.loads(r[0]).get('dedup')==dup for r in c.execute("SELECT data FROM cases WHERE kind='violation' AND vehicle=?",(v['id'],))),'疑似重复违法记录，请核对原记录');matches,basis=match(c,v['id'],when);assigned=matches[0]['person'] if basis=='exact' and person(matches[0]['person']) else '';d={'raw':raw,'when':when,'description':desc,'amount':amt,'official':official,'location':text(x.get('location')),'points':text(x.get('points'),10),'matches':matches,'basis':basis,'assigned':assigned,'dedup':dup};status='driver_confirm' if assigned else 'trace'
    elif kind=='expense':
-    b=row(c,'bookings',x.get('booking')) if x.get('booking') else None;need(not b or b['vehicle']==v['id'] and (admin or involved(c,b,n)),'用车关联无效');category=x.get('category');need(category in ('加油','充电','停车','通行','保险','维修保养','年检','其他','待核验'),'费用类别无效');date=dt.date.fromisoformat(x['date']).isoformat() if x.get('date') else '';need(not date or date<=now().date().isoformat(),'费用日期不能在未来');d={'amount':amount(x['amount']) if x.get('amount') not in (None,'') else '', 'category':category,'date':date,'booking':b['id'] if b else '', 'project':json.loads(b['project']) if b else {},'note':text(x.get('note'))}
+    b=row(c,'bookings',x.get('booking')) if x.get('booking') else None;need(not b or b['vehicle']==v['id'] and (fin or involved(c,b,n)),'用车关联无效');category=x.get('category');need(category in ('加油','充电','停车','通行','保险','维修保养','年检','其他','待核验'),'费用类别无效');date=dt.date.fromisoformat(x['date']).isoformat() if x.get('date') else '';need(not date or date<=now().date().isoformat(),'费用日期不能在未来');d={'amount':amount(x['amount']) if x.get('amount') not in (None,'') else '', 'category':category,'date':date,'booking':b['id'] if b else '', 'project':json.loads(b['project']) if b else {},'note':text(x.get('note'))}
    else:
     d={'note':text(x.get('note')),'kind':text(x.get('policy_kind')),'number':text(x.get('number')),'starts':text(x.get('starts')),'ends':text(x.get('ends')),'premium':text(x.get('amount'))};need(d['kind'] in ('交强险','商业险','其他'),'险种无效')
    c.execute('INSERT INTO cases VALUES(?,?,?,?,?,?,?,?)',(i,v['id'],kind,status,dump(d),stamp(),stamp(),owner));

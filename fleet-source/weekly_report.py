@@ -7,9 +7,9 @@ def bounds(day=None):
     end=mileage.week_start(day or app.now().date());return end-dt.timedelta(days=7),end
 
 def admins():
-    return [n for n,u in app.users().items() if u.get('role')=='admin' and not u.get('disabled') and u.get('active') is not False and u.get('permissions',{}).get('fleet') not in ('hidden','r')]
+    return app.role_members('admin')
 
-def report(c,day=None):
+def report(c,day=None,include_finance=True):
     first,end=bounds(day);lo=first.isoformat()+'T00:00:00';hi=end.isoformat()+'T00:00:00'
     vs={v['id']:v for v in app.vehicles(c)}
     per=defaultdict(lambda:{'trips':0,'km':0,'excess':0,'unknown':0,'office':0,'expense':0.0,'hours':0.0})
@@ -53,4 +53,9 @@ def report(c,day=None):
     required=[v['id'] for v in vs.values() if mileage.weekly_required(c,v)]
     # Current open issues are intentionally reported separately from last week's completed trips.
     issues=c.execute("SELECT COUNT(*) FROM issues WHERE status='open' AND kind IN ('里程','里程资料')").fetchone()[0]
-    return {'start':first.isoformat(),'end':(end-dt.timedelta(days=1)).isoformat(),'vehicles':rows,'people':[{'name':n,**(d|{'hours':round(d['hours'],1)})} for n,d in sorted(people.items(),key=lambda x:-x[1]['hours'])],'recommendations':recommendations,'trips':sum(x['trips'] for x in rows),'km':sum(x['km'] for x in rows),'excess':round(sum(x['excess'] for x in rows),1),'unknown':sum(x['unknown'] for x in rows),'expense':round(sum(x['expense'] for x in rows),2),'checked':len(checks),'current_required':len(required),'open_issues':issues}
+    result={'start':first.isoformat(),'end':(end-dt.timedelta(days=1)).isoformat(),'vehicles':rows,'people':[{'name':n,**(d|{'hours':round(d['hours'],1)})} for n,d in sorted(people.items(),key=lambda x:-x[1]['hours'])],'recommendations':recommendations,'trips':sum(x['trips'] for x in rows),'km':sum(x['km'] for x in rows),'excess':round(sum(x['excess'] for x in rows),1),'unknown':sum(x['unknown'] for x in rows),'expense':round(sum(x['expense'] for x in rows),2),'checked':len(checks),'current_required':len(required),'open_issues':issues}
+
+    if not include_finance:
+        result.pop("expense",None)
+        for v in rows:v.pop("expense",None)
+    return result

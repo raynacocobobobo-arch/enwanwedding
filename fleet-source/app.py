@@ -39,16 +39,50 @@ def init():
   mileage.init(c)
   places.init(c)
   insurance.refresh(c,stamp())
-def users():return {'演示员工':{'role':'viewer'},'演示管理员':{'role':'admin'}} if DEMO else read(ACCOUNT/'users.json')['users']
+def users():return {'演示员工':{'role':'viewer','permissions':{'fleet':'rw'}},'演示管理员':{'role':'admin','permissions':{'fleet':'rw','fleet-admin':'rw','fleet-finance':'rw'}}} if DEMO else read(ACCOUNT/'users.json')['users']
+def fleet_access(u):
+ if not u or u.get('role') not in ('admin','viewer','client') or u.get('enabled',True) is not True or u.get('disabled') or u.get('active') is False:return 'hidden'
+ perm=(u.get('permissions') or {}).get('fleet','hidden')
+ return perm if perm in ('r','rw') else 'hidden'
+def unified_db():
+ path=os.getenv('FLEET_PERMISSIONS_PATH','/home/ubuntu/enwan-permissions-v1')
+ if path not in sys.path:sys.path.insert(0,path)
+ import enwanauth
+ import registry
+ return enwanauth,registry,enwanauth.read_db(str(ACCOUNT/'users.json'))
+def account_rights(name,accounts=None,context=None):
+ u=(accounts if accounts is not None else users()).get(name);perm=fleet_access(u)
+ if perm=='hidden':return None
+ real=u.get('role')=='admin'
+ if DEMO:admin=real;fin=real
+ else:
+  auth,reg,udb=context if context is not None else unified_db()
+  admin=bool(auth.allowed(udb,name,'fleet-admin',write=True))
+  fin=bool(auth.allowed(udb,name,'fleet-finance',write=True)) if 'fleet-finance' in reg.REGISTRY else False
+ return {'name':name,'admin':admin,'real_admin':real,'write':perm=='rw','finance':fin}
+def role_members(role):
+ accounts=users();context=None if DEMO else unified_db();out=[]
+ for name in accounts:
+  rights=account_rights(name,accounts,context)
+  if rights and rights['write'] and (rights['admin'] if role=='admin' else rights['real_admin'] or rights['finance']):out.append(name)
+ return out
 def identity(cookie):
- if DEMO:
-  employee='demo_employee=1' in cookie
-  return {'name':'演示员工' if employee else '演示管理员','admin':not employee,'write':True,'finance':not employee}
+ if DEMO:return account_rights('演示员工' if 'demo_employee=1' in cookie else '演示管理员')
  try:
-  ck=SimpleCookie();ck.load(cookie);token=ck['session'].value; s=read(ACCOUNT/'sessions.json')['sessions'].get(token);u=users().get(s['name']) if s else None
-  if not u or u.get('role') not in ('admin','viewer') or u.get('disabled') or u.get('active') is False or u.get('permissions',{}).get('fleet')=='hidden':return None
-  return {'name':s['name'],'admin':u.get('role')=='admin','write':u.get('permissions',{}).get('fleet','rw')!='r','finance':s['name'] in {n.strip() for n in os.getenv('FLEET_FINANCE_USERS','').split(',') if n.strip()}}
- except:return None
+  ck=SimpleCookie();ck.load(cookie);token=ck['session'].value;s=read(ACCOUNT/'sessions.json')['sessions'].get(token)
+  return account_rights(s['name']) if s else None
+ except Exception as exc:
+  print('fleet identity: '+type(exc).__name__,file=sys.stderr);return None
+def booking_recipients(v):
+ accounts=users();manager=str(v.get('manager') or '').strip();owner=os.getenv('FLEET_REMINDER_OWNER',os.getenv('FLEETREMINDEROWNER','')).strip()
+ for name in (manager,owner):
+  if fleet_access(accounts.get(name))!='hidden':return [name]
+ return [name for name,u in accounts.items() if u.get('role')=='admin' and fleet_access(u)!='hidden']
+def booking_notice(c,bid,v,name,s,e,pr,direct):
+ pn=(pr or {}).get('number','');pi=(pr or {}).get('name','');what='已出车' if direct else '预约'
+ msg=f'{name} {what} {v["name"]} {v.get("plate") or ""}：{s:%m-%d %H:%M} 至 {e:%m-%d %H:%M}'+(f'（项目 {pn} {pi}）' if pn else '')
+ for person in booking_recipients(v):
+  c.execute('INSERT OR IGNORE INTO notices(key,person,message,state,next,updated) VALUES(?,?,?,?,?,?)',('book:'+bid+':'+person,person,msg,'pending',stamp(),stamp()))
 def expire():
  with db(True) as c:c.execute("UPDATE bookings SET status='expired' WHERE status='reserved' AND end<=?",(stamp(),))
 def vehicles(c):return [insurance.view(c,json.loads(r[0]),stamp()) for r in c.execute('SELECT data FROM vehicles ORDER BY CAST(id AS INTEGER)')]
@@ -160,7 +194,7 @@ class HTTP(BaseHTTPRequestHandler):
  def get(self):
   import business, mileage, places
   p=self.route();path=p.path; q=urllib.parse.parse_qs(p.query)
-  if path=='/health':self.send(200,{'ok':True,'version':'1.2.2'});return
+  if path=='/health':self.send(200,{'ok':True,'version':'1.2.3'});return
   if re.fullmatch(r'/photos/[1-9]\.webp',path):
    f=ROOT/'static'/path[1:]
    if not f.is_file():self.send(404,{'error':'图片不存在'});return
@@ -201,7 +235,7 @@ class HTTP(BaseHTTPRequestHandler):
      if u['admin'] or b['involved']:b['drivers']=[dict(d) for d in c.execute('SELECT person,at,recorded FROM drivers WHERE booking=? ORDER BY at',(b['id'],))]
      else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',driver='其他同事',parking='',key_location='')
     result={'user':u,'vehicles':out,'bookings':bookings,'today':now().date().isoformat(),'time':stamp()}
-    if u['admin']:result.update(report=read(DATA/'report.json') if (DATA/'report.json').exists() else None,issues=[dict(r) for r in c.execute('SELECT * FROM issues ORDER BY created DESC')],employees=sorted(n for n,x in users().items() if x.get('role') in ('admin','viewer') and not x.get('disabled') and x.get('active') is not False),documents=[dict(r) for r in c.execute('SELECT * FROM documents')],history=read(ROOT/'seed/history.json'),checks=[dict(r) for r in c.execute('SELECT * FROM checks ORDER BY at DESC')],notices=[dict(r) for r in c.execute('SELECT person,state,attempts,updated FROM notices ORDER BY updated DESC LIMIT 50')])
+    if u['admin']:result.update(report=read(DATA/'report.json') if (DATA/'report.json').exists() else None,issues=[dict(r) for r in c.execute('SELECT * FROM issues ORDER BY created DESC')],employees=sorted(n for n,x in users().items() if fleet_access(x)=='rw'),history=read(ROOT/'seed/history.json') if business.finance(u) else [],checks=[dict(r) for r in c.execute('SELECT * FROM checks ORDER BY at DESC')],notices=[dict(r) for r in c.execute('SELECT person,state,attempts,updated FROM notices ORDER BY updated DESC LIMIT 50')])
     result.update(business.state(c,u));
     result['places']=places.favorites(c)
     result['place_city']=os.getenv('FLEET_AMAP_CITY','任丘市')
@@ -217,7 +251,7 @@ class HTTP(BaseHTTPRequestHandler):
     result['places'].extend(places.get(c,ref) for ref in sorted(refs-known) if places.REF.fullmatch(ref))
     if u['admin']:
      import weekly_report
-     result['weekly_report']=weekly_report.report(c)
+     result['weekly_report']=weekly_report.report(c,include_finance=business.finance(u))
      result['driver_permissions']=driver_permissions(c)
      result['mileage_readings']=[dict(r) for r in c.execute('SELECT * FROM mileage_readings ORDER BY at DESC,rowid DESC LIMIT 1000')]
     if u['admin']:
@@ -242,11 +276,7 @@ class HTTP(BaseHTTPRequestHandler):
      p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking'],r['key_location']]; readings={a['kind']:a['km'] for a in c.execute('SELECT kind,km FROM mileage_readings WHERE booking=?',(r['id'],))};route=c.execute('SELECT * FROM mileage_route_details WHERE booking=?',(r['id'],)).fetchone(); vals.extend([readings.get('start'),readings.get('return'),route['actual_km'] if route else None,route['metres']/1000 if route and route['metres'] is not None else None,route['status'] if route else '']);w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
     self.send(200,('\ufeff'+f.getvalue()).encode(),'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename=fleet-bookings.csv'});return
    if path.startswith('/api/doc/'):
-    key=path.split('/')[-1];r=c.execute('SELECT * FROM documents WHERE id=?',(key,)).fetchone()
-    if not r or not re.fullmatch(r'[a-f0-9]{24}\.(pdf|jpg|jpeg|png|zip|webp)',key):raise ValueError('档案不存在')
-    f=DATA/'docs'/key;
-    if not f.is_file():raise ValueError('本地档案缺失，请联系管理员恢复备份')
-    self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
+    self.send(403,{'error':'无档案访问权限'});return
    self.send(404,{'error':'接口不存在'})
  def do_POST(self):
   try:
@@ -288,6 +318,7 @@ class HTTP(BaseHTTPRequestHandler):
     if direct:
      mileage.prepare(c,v,bid,name,x.get('mileage'),x.get('destinations','\n'.join(pr.get('addresses',[]))),x.get('origin',''))
      business.start_driver(c,bid,name,n.isoformat())
+    booking_notice(c,bid,v,name,s,e,pr,direct)
    elif path=='/api/action':
     b=c.execute('SELECT * FROM bookings WHERE id=?',(x.get('id'),)).fetchone()
     if not b or ((business.current(c,b) if b['status']=='active' else b['person'])!=name and not u['admin']):raise ValueError('无此用车记录或权限')
@@ -347,6 +378,7 @@ class HTTP(BaseHTTPRequestHandler):
     v=vehicle(c,x.get('vehicle'));desc=str(x.get('description','')).strip();kind=x.get('kind')
     if not desc or kind not in ('安全','普通'):raise ValueError('请选择类型并描述问题')
     c.execute('INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)',(secrets.token_hex(12),v['id'],kind,desc[:1000],name,stamp(),'open','',''));log(c,name,'issue',{'vehicle':v['id']});result={}
+   elif path in ('/api/doc','/api/vehicle_insurance') and not business.finance(u):raise ValueError('仅财务或管理层可操作')
    elif not u['admin'] and not (path in ('/api/doc','/api/vehicle_insurance') and business.finance(u)):raise ValueError('仅管理员可操作')
    elif path=='/api/place_add_favorite':
     result=places.add_favorite(c,x.get('place',''),name)
@@ -450,7 +482,7 @@ class HTTP(BaseHTTPRequestHandler):
     c.execute('UPDATE vehicles SET data=? WHERE id=?',(dump(v),v['id']));log(c,name,path.rsplit('/',1)[-1],{'id':v['id'],'fields':sorted(set(x)-{'id'})});result={}
    elif path=='/api/vehicle':
     v=vehicle(c,x.get('id'));people=users();au=x.get('authorized',v.get('authorized',[]));manager=x.get('manager',v.get('manager',''))
-    if not isinstance(au,list) or any(n not in people or people[n].get('role') not in ('viewer','admin') for n in au) or manager and (manager not in people or people[manager].get('role') not in ('admin','viewer')):raise ValueError('员工选择无效')
+    if not isinstance(au,list) or any(fleet_access(people.get(n))!='rw' for n in au) or manager and fleet_access(people.get(manager))!='rw':raise ValueError('员工选择无效')
     mode=x.get('authorization_mode', ('individual' if au else 'shared') if 'authorized' in x else authorization_mode(v))
     if mode not in ('shared','individual'):raise ValueError('授权方式无效')
     v.update(authorized=sorted(set(au)),authorization_mode=mode,manager=manager,enabled=x.get('enabled',v['enabled']) is True,verified=x.get('verified',v['verified']) is True)
@@ -460,6 +492,7 @@ class HTTP(BaseHTTPRequestHandler):
      val=x['check_cycle']; allowed=('', '每月1-15号检查并跟进','每月15-30号检查并跟进')
      if val not in allowed:raise ValueError('验车周期无效')
      v['check_cycle']=val or None
+    if not business.finance(u) and set(x)&{'insurance_start','insurance_end'}:raise ValueError('仅财务或管理层可修改保险')
     for k in ('insurance_start','insurance_end','inspection_end','service_date'):
      if k not in x or k.startswith('insurance_') and v.get('insurance_source')=='policies':continue
      val=x.get(k) or None

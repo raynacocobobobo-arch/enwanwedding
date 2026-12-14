@@ -7,6 +7,9 @@ def queue(c,key,person,msg):
  if person:c.execute('INSERT OR IGNORE INTO notices(key,person,message,state,next,updated) VALUES(?,?,?,?,?,?)',(key,person,msg,'pending',stamp(),stamp()))
 def repeat_key(e,person):
  return 'maint-repeat|'+e['id'].rsplit(':',1)[0]+'|'+person+'|'
+def weekly_message(report,person):
+ rights=app.account_rights(person);money=f'，已归档费用 {report["expense"]:.2f} 元' if rights and business.finance(rights) else ''
+ return f'上周车辆总结（{report["start"]}—{report["end"]}）：完成 {report["trips"]} 次，登记 {report["km"]} km，超额待核算 {report["excess"]} km，路线未核实 {report["unknown"]} 次，已核对 {report["checked"]} 辆{money}。高频地点建议 {len(report["recommendations"])} 个，打开管理查看。'
 def generate():
  n=now();today=n.date();ds=today.isoformat();month=ds[:7]
  with db(True) as c:
@@ -24,9 +27,10 @@ def generate():
    if due:
     for person in admins:queue(c,'weekly-check:'+start.isoformat()+':'+person,person,'本周里程核对：尚有 '+str(len(due))+' 辆待现场确认。请打开安全与保养。')
   report=weekly_report.report(c,today)
-  for person in admins:queue(c,'weekly-report:'+report['start']+':'+person,person,f'上周车辆总结（{report["start"]}—{report["end"]}）：完成 {report["trips"]} 次，登记 {report["km"]} km，超额待核算 {report["excess"]} km，路线未核实 {report["unknown"]} 次，已核对 {report["checked"]} 辆，已归档费用 {report["expense"]:.2f} 元。高频地点建议 {len(report["recommendations"])} 个，打开管理查看。')
+  for person in admins:
+   queue(c,'weekly-report:'+report['start']+':'+person,person,weekly_message(report,person))
   for e in maintenance.events(c,month):
-   if e['date']!=ds or e['phase']=='done' or e['kind'] in ('safety','mileage'):continue
+   if e['date']!=ds or e['phase']=='done' or e.get('unverified') or e['kind'] in ('safety','mileage'):continue
    v=vs[e['vehicle']]
    for person in maintenance.recipients(v):
     msg=v['name']+' '+v['plate']+'：'+e['title']+('，资料待确认' if e['unverified'] else '')+'。请在车辆日历查看。'
@@ -51,22 +55,27 @@ def generate():
    if k['kind']=='violation':
     if st in ('driver_confirm','handling'):targets=[d.get('assigned')]
     elif st in ('trace','dispute','proof_review'):targets=maintenance.recipients(v)
-   elif st=='review':targets=[p.strip() for p in os.getenv('FLEET_FINANCE_USERS','').split(',') if p.strip()] or maintenance.recipients(v)
+   elif st=='review':targets=app.role_members('finance')
    for target in targets:
     if target:queue(c,f"case:{k['id']}:{st}:{target}:{ds}",target,f"{v['plate']} · {'交通违法' if k['kind']=='violation' else '车辆资料/费用'} 有待您确认的事项，请打开记录处理。")
   for l in c.execute("SELECT * FROM loans WHERE back_at IS NULL AND due<=?",(stamp(),)).fetchall():
    queue(c,f"loan:{l['id']}:{ds}",l['person'],'车辆证件已超过预计归还时间，请将实物交回财务。')
 def valid_notice(c,r):
  key=r['key'];parts=key.split(':')
+ if app.fleet_access(app.users().get(r['person']))=='hidden':return False
+ if parts[0]=='book':
+  b=c.execute('SELECT * FROM bookings WHERE id=?',(parts[1],)).fetchone()
+  return bool(b and b['status'] not in ('cancelled','expired') and r['person'] in app.booking_recipients(app.vehicle(c,b['vehicle'])))
  if parts[0]=='weekly-report':return r['person'] in weekly_report.admins() and parts[1]==weekly_report.bounds()[0].isoformat()
  if parts[0]=='weekly-check':return r['person'] in weekly_report.admins() and parts[1]==mileage.week_start(now().date()).isoformat() and any(mileage.weekly_required(c,v) and mileage.weekly_due(c,v)<=now().date().isoformat() for v in vehicles(c))
  if key.startswith('maint-repeat|'):
-  return any(key.startswith(repeat_key(e,r['person'])) and e['date']==now().date().isoformat() and e['phase'] in ('attention','overdue') and r['person'] in maintenance.recipients(app.vehicle(c,e['vehicle'])) for e in maintenance.events(c,now().strftime('%Y-%m')))
+  return any(key.startswith(repeat_key(e,r['person'])) and not e.get('unverified') and e['date']==now().date().isoformat() and e['phase'] in ('attention','overdue') and r['person'] in maintenance.recipients(app.vehicle(c,e['vehicle'])) for e in maintenance.events(c,now().strftime('%Y-%m')))
  if key.startswith('maint|'):
-  return any(key=='maint|'+e['id']+'|'+r['person'] and e['date']==now().date().isoformat() and r['person'] in maintenance.recipients(app.vehicle(c,e['vehicle'])) for e in maintenance.events(c,now().strftime('%Y-%m')))
+  return any(key=='maint|'+e['id']+'|'+r['person'] and not e.get('unverified') and e['date']==now().date().isoformat() and e['phase']!='done' and r['person'] in maintenance.recipients(app.vehicle(c,e['vehicle'])) for e in maintenance.events(c,now().strftime('%Y-%m')))
  if parts[0].isdigit() and len(parts)>1 and parts[1] in ('insurance_end','inspection_end','service_date','km'):return False
  if parts[0]=='case':
-  k=c.execute('SELECT status,data FROM cases WHERE id=?',(parts[1],)).fetchone()
+  k=c.execute('SELECT status,data,kind FROM cases WHERE id=?',(parts[1],)).fetchone()
+  if k and k['kind'] in ('expense','insurance') and r['person'] not in app.role_members('finance'):return False
   return bool(k and k['status']==parts[2] and (parts[2] not in ('driver_confirm','handling') or json.loads(k['data']).get('assigned')==r['person']))
  if parts[0]=='loan':return bool(c.execute('SELECT 1 FROM loans WHERE id=? AND back_at IS NULL AND due<=?',(parts[1],stamp())).fetchone())
  if parts[0] in ('return','overdue','collision'):
@@ -94,6 +103,8 @@ def deliver():
    if not valid_notice(c,r):
     c.execute("UPDATE notices SET state='obsolete',updated=? WHERE key=?",(stamp(),r['key']));continue
   try:
+   if r['key'].startswith('weekly-report:'):
+    with db() as c:r['message']=weekly_message(weekly_report.report(c),r['person'])
    uid=nm.get(r['person'],set())
    if len(uid)!=1:raise ValueError('员工映射不存在或不唯一')
    res=request('https://qyapi.weixin.qq.com/cgi-bin/message/send?'+urllib.parse.urlencode({'access_token':tk}),{'touser':next(iter(uid)),'msgtype':'text','agentid':1000026,'text':{'content':'【恩万车辆】\n'+r['message']+'\n'+BASE+('?' + urllib.parse.urlencode({'case':r['key'].split(':')[1]}) if r['key'].startswith('case:') else '')}})
