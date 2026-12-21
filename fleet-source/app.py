@@ -27,6 +27,9 @@ def init():
   c.executescript('''PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS vehicles(id TEXT PRIMARY KEY,data TEXT NOT NULL);CREATE TABLE IF NOT EXISTS bookings(id TEXT PRIMARY KEY, vehicle TEXT, person TEXT, start TEXT,end TEXT,project TEXT, status TEXT, started TEXT,returned TEXT,charged INTEGER, note TEXT DEFAULT '', created TEXT); CREATE TABLE IF NOT EXISTS issues(id TEXT PRIMARY KEY,vehicle TEXT,kind TEXT,description TEXT,reporter TEXT,created TEXT,status TEXT,result TEXT DEFAULT '',closed TEXT DEFAULT '');CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,at TEXT,person TEXT,action TEXT,detail TEXT);CREATE TABLE IF NOT EXISTS notices(key TEXT PRIMARY KEY,person TEXT,message TEXT,state TEXT,attempts INTEGER DEFAULT 0,next TEXT,updated TEXT);CREATE TABLE IF NOT EXISTS checks(id TEXT PRIMARY KEY,vehicle TEXT,person TEXT,at TEXT,mileage INTEGER,note TEXT);CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY,vehicle TEXT,name TEXT,source TEXT,review INTEGER);CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);''')
   if 'parking' not in {r[1] for r in c.execute('PRAGMA table_info(bookings)')}:c.execute("ALTER TABLE bookings ADD COLUMN parking TEXT DEFAULT ''")
   if 'key_location' not in {r[1] for r in c.execute('PRAGMA table_info(bookings)')}:c.execute("ALTER TABLE bookings ADD COLUMN key_location TEXT DEFAULT ''")
+   cols={r[1] for r in c.execute('PRAGMA table_info(bookings)')}
+   if 'actual_person' not in cols:c.execute("ALTER TABLE bookings ADD COLUMN actual_person TEXT DEFAULT ''")
+   if 'handover_person' not in cols:c.execute("ALTER TABLE bookings ADD COLUMN handover_person TEXT DEFAULT ''")
   if not c.execute("SELECT 1 FROM settings WHERE key='seeded'").fetchone():
    for v in read(ROOT/'seed/vehicles.json'):
     if DEMO:v.update(enabled=not bool(v['problem']),verified=True,authorized=['演示员工','演示管理员'],manager='演示管理员')
@@ -61,7 +64,9 @@ def account_rights(name,accounts=None,context=None):
   auth,reg,udb=context if context is not None else unified_db()
   admin=bool(auth.allowed(udb,name,'fleet-admin',write=True))
   fin=bool(auth.allowed(udb,name,'fleet-finance',write=True)) if 'fleet-finance' in reg.REGISTRY else False
- return {'name':name,'admin':admin,'real_admin':real,'write':perm=='rw','finance':fin}
+ labor=(name=='劳务')
+  if labor:admin=False;fin=False
+  return {'name':name,'admin':admin,'real_admin':real and not labor,'write':perm=='rw','finance':fin,'labor':labor}
 def role_members(role):
  accounts=users();context=None if DEMO else unified_db();out=[]
  for name in accounts:
@@ -334,18 +339,19 @@ class HTTP(BaseHTTPRequestHandler):
      if u['admin'] or authorized(c,v,u['name']):x.update(mileage.state(c,v))
      else:x['mileage_required']=mileage.enabled(v)
      out.append(v|x if u['admin'] else x)
-    bookings=[dict(r) for r in c.execute('SELECT * FROM bookings ORDER BY start DESC')]
+    bookings=[dict(r) for r in (c.execute("SELECT * FROM bookings WHERE person=? AND status IN ('reserved','active') ORDER BY start DESC",(u['name'],)) if u.get('labor') else c.execute('SELECT * FROM bookings ORDER BY start DESC'))]
     for b in bookings:
-     b['project']=json.loads(b['project']);b['driver']=business.current(c,b);b['involved']=business.involved(c,b,u['name']);b['can_act']=(b['driver']==u['name'] if b['status']=='active' else b['person']==u['name']);
+     b['project']=json.loads(b['project']);b['actual_person']=b.get('actual_person') or b['person'];b['driver']=business.current(c,b);b['involved']=business.involved(c,b,u['name']);b['can_act']=(b['driver']==u['name'] or u.get('labor') and b['person']==u['name'] if b['status']=='active' else b['person']==u['name']);
      if u['admin'] or b['involved']:
       b['mileage']={r['kind']:r['km'] for r in c.execute('SELECT kind,km FROM mileage_readings WHERE booking=?',(b['id'],))}
       route=c.execute('SELECT * FROM mileage_route_details WHERE booking=?',(b['id'],)).fetchone()
       if route:b['mileage_route']=dict(route)
      if u['admin'] or b['involved']:b['drivers']=[dict(d) for d in c.execute('SELECT person,at,recorded FROM drivers WHERE booking=? ORDER BY at',(b['id'],))]
-     else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',driver='其他同事',parking='',key_location='')
+     else:b.update(note='',project={'name':'已预约','number':''},person='其他同事',actual_person='其他同事',handover_person='',driver='其他同事',parking='',key_location='')
     result={'user':u,'vehicles':out,'bookings':bookings,'today':now().date().isoformat(),'time':stamp()}
     if u['admin']:result.update(report=read(DATA/'report.json') if (DATA/'report.json').exists() else None,issues=[dict(r) for r in c.execute('SELECT * FROM issues ORDER BY created DESC')],employees=sorted(n for n,x in users().items() if fleet_access(x)=='rw'),history=read(ROOT/'seed/history.json') if business.finance(u) else [],checks=[dict(r) for r in c.execute('SELECT * FROM checks ORDER BY at DESC')],notices=[dict(r) for r in c.execute('SELECT person,state,attempts,updated FROM notices ORDER BY updated DESC LIMIT 50')])
-    result.update(business.state(c,u));
+    result.update(business.state(c,u))
+     if u.get('labor'):result['people']=[]
     result['places']=places.favorites(c)
     result['place_city']=os.getenv('FLEET_AMAP_CITY','任丘市')
     result['company_query']=os.getenv('FLEET_COMPANY_QUERY','') if u['admin'] else ''
@@ -382,9 +388,9 @@ class HTTP(BaseHTTPRequestHandler):
     self.send(200,f.read_bytes(),'application/octet-stream',{'Content-Disposition':"attachment; filename*=UTF-8''"+urllib.parse.quote(r['name'])});return
    if not u['admin']:self.send(403,{'error':'无管理权限'});return
    if path=='/api/export':
-    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','员工','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置','钥匙归还位置','出车里程','还车里程','实际行驶km','规划里程km','里程状态']);
+    f=io.StringIO();w=csv.writer(f);w.writerow(['车辆','登录账号','实际使用人','交接人','开始','结束','项目编号','项目','状态','实际领车','实际还车','实际停车位置','钥匙归还位置','出车里程','还车里程','实际行驶km','规划里程km','里程状态']);
     for r in c.execute('SELECT * FROM bookings ORDER BY start'):
-     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking'],r['key_location']]; readings={a['kind']:a['km'] for a in c.execute('SELECT kind,km FROM mileage_readings WHERE booking=?',(r['id'],))};route=c.execute('SELECT * FROM mileage_route_details WHERE booking=?',(r['id'],)).fetchone(); vals.extend([readings.get('start'),readings.get('return'),route['actual_km'] if route else None,route['metres']/1000 if route and route['metres'] is not None else None,route['status'] if route else '']);w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
+     p=json.loads(r['project']); vals=[vehicle(c,r['vehicle'])['plate'],r['person'],r['actual_person'] or r['person'],r['handover_person'] or '',r['start'],r['end'],p.get('number'),p.get('name'),r['status'],r['started'],r['returned'],r['parking'],r['key_location']]; readings={a['kind']:a['km'] for a in c.execute('SELECT kind,km FROM mileage_readings WHERE booking=?',(r['id'],))};route=c.execute('SELECT * FROM mileage_route_details WHERE booking=?',(r['id'],)).fetchone(); vals.extend([readings.get('start'),readings.get('return'),route['actual_km'] if route else None,route['metres']/1000 if route and route['metres'] is not None else None,route['status'] if route else '']);w.writerow(["'"+x if isinstance(x,str) and x.lstrip().startswith(('=','+','-','@')) else x for x in vals])
     self.send(200,('\ufeff'+f.getvalue()).encode(),'text/csv; charset=utf-8',{'Content-Disposition':'attachment; filename=fleet-bookings.csv'});return
    if path.startswith('/api/doc/'):
     self.send(403,{'error':'无档案访问权限'});return
@@ -433,7 +439,9 @@ class HTTP(BaseHTTPRequestHandler):
     if not insured_until(c,v,e):raise ValueError('预约期间证件可能到期')
     if conflict(c,v['id'],s.isoformat(),e.isoformat()):raise ValueError('该时段已被预约')
     if mileage.enabled(v):pr['declared_destinations']=[places.snapshot(c,a) for a in mileage.destination_list(x.get('destinations','\n'.join(pr.get('addresses',[]))))]
-    bid=secrets.token_hex(12);c.execute('INSERT INTO bookings(id,vehicle,person,start,end,project,status,started,returned,charged,note,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(bid,v['id'],name,s.isoformat(),e.isoformat(),dump(pr),'active' if direct else 'reserved',n.isoformat() if direct else None,None,None,'',stamp()));log(c,name,'direct_start' if direct else 'book',{'id':bid});result={'id':bid}
+    actual_person=str(x.get('actual_person') or '').strip()[:100] if u.get('labor') else name
+     if u.get('labor') and not actual_person:raise ValueError('请填写实际使用人姓名')
+     bid=secrets.token_hex(12);c.execute('INSERT INTO bookings(id,vehicle,person,start,end,project,status,started,returned,charged,note,created,actual_person,handover_person) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(bid,v['id'],name,s.isoformat(),e.isoformat(),dump(pr),'active' if direct else 'reserved',n.isoformat() if direct else None,None,None,'',stamp(),actual_person,''));log(c,name,'direct_start' if direct else 'book',{'id':bid,'actual_person':actual_person});result={'id':bid}
     if direct:
      mileage.prepare(c,v,bid,name,x.get('mileage'),x.get('destinations','\n'.join(pr.get('addresses',[]))),x.get('origin',''))
      business.start_driver(c,bid,name,n.isoformat())
