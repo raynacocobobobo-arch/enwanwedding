@@ -103,6 +103,8 @@ def state(c,u):
 def mutate(c,path,u,x):
  n=u['name'];a=x.get('action');i=x.get('id');admin=u['admin'];fin=finance(u)
  if path=='/api/handover':
+  if u.get('labor'):
+   b=row(c,'bookings',i);need(b['person']==n and b['status']=='active','仅劳务账号当前用车可登记交接人');target=text(x.get('person'),100);need(target and target!=(b.get('actual_person') or ''),'请填写有效交接人姓名');c.execute('UPDATE bookings SET actual_person=?,handover_person=? WHERE id=?',(target,target,i));log(c,n,'labor_handover',{'booking':i,'handover_person':target});return {}
   b=row(c,'bookings',i);need(b['started'] and b['status'] in ('active','returned'),'仅实际用车可交接');need(admin or current(c,b)==n,'仅当前登记驾驶人或管理员可登记');target=text(x.get('person'),100);need(person(target) and target!=current(c,b),'接替人无效');v=vehicle(c,b['vehicle']);need(app.authorized(c,v,target),'接替人员未获得驾驶授权');at=parse(x.get('at') or stamp()).isoformat();last=c.execute('SELECT MAX(at) FROM drivers WHERE booking=?',(i,)).fetchone()[0];need(last<at<=(b['returned'] or stamp()),'交接时间须晚于上一段且不超过实际用车时段');c.execute('INSERT INTO drivers VALUES(?,?,?,?,?,?,?)',(ident(),i,target,at,stamp(),n,1));log(c,n,'handover',{'booking':i,'person':target,'at':at});return {}
  if path=='/api/custody':
   need(fin,'仅财务或管理员可操作');r=row(c,'custody',i);loc=text(x.get('location'),200)
