@@ -23,12 +23,13 @@ def report(c,day=None,include_finance=True):
         if stop>start:
             v['hours']+=(app.parse(stop)-app.parse(start)).total_seconds()/3600
             drivers=[(d['person'],d['at']) for d in c.execute('SELECT person,at FROM drivers WHERE booking=? ORDER BY at,recorded',(b['id'],))]
-            if not drivers:drivers=[(b['person'],b['started'])]
+            if b['person']=='劳务':drivers=[(b['actual_person'] or b['person'],b['started'])]
+            elif not drivers:drivers=[(b['person'],b['started'])]
             for i,(person,at) in enumerate(drivers):
                 a=max(at,start);z=min(drivers[i+1][1] if i+1<len(drivers) else stop,stop)
                 if z>a:people[person]['hours']+=(app.parse(z)-app.parse(a)).total_seconds()/3600
         if not b['returned'] or not lo<=b['returned']<hi:continue
-        v['trips']+=1;v['office']+=int(office);people[b['person']]['trips']+=1;people[b['person']]['office']+=int(office)
+        v['trips']+=1;v['office']+=int(office);actual=b['actual_person'] or b['person'];people[actual]['trips']+=1;people[actual]['office']+=int(office)
         if b['actual_km'] is not None:v['km']+=b['actual_km']
         if b['route_status']=='excess' and b['metres'] is not None:v['excess']+=max(0,b['actual_km']-b['metres']*1.1/1000)
         if vs.get(b['vehicle'],{}).get('kind')!='bike' and b['route_status'] not in ('normal','excess'):v['unknown']+=1
